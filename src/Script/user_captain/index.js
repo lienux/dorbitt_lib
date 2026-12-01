@@ -264,7 +264,6 @@ var app = {
             // .not('#fixed_cost, #variable_cost')
             .val('');
             $(".ummu-label-value").html('')
-            resetCrewFormValidation({ resetTab: true, resetFields: false });
         },
     },
 
