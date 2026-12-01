@@ -32,7 +32,7 @@
                 </label>
                 <div class="col">
                     <div class="input-group input-group-sm">
-                        <input type="text" class="form-control form-control-sm endis" id="phone_number" title="Phone Number" disabled>
+                        <input type="text" class="form-control form-control-sm endis" id="phone_number" title="Phone Number" disabled required data-label="Phone Number">
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
                 </label>
                 <div class="col">
                     <div class="input-group input-group-sm">
-                        <input type="text" class="form-control form-control-sm endis" id="password" title="Password" disabled>
+                        <input type="text" class="form-control form-control-sm endis" id="password" title="Password" disabled required data-label="Password">
                     </div>
                 </div>
             </div>
