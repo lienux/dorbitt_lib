@@ -66,13 +66,16 @@ var app = {
             // Personal
             const phone_number = $("#phone_number").val();
             const password = $("#password").val();
+            const employeeId = $ummu.url.getParam('employee_id');
 
             // =============================================================
             $ummu.vars.formData = new FormData();
+            $ummu.vars.formData.append("employee_id", employeeId);
             $ummu.vars.formData.append("phone_number", phone_number);
             $ummu.vars.formData.append("password", password);
 
             var payload = {
+                "employee_id": employeeId,
                 "phone_number": phone_number,
                 "password": password,
             };
@@ -158,7 +161,7 @@ var app = {
         },
 
         sbDelete: function(id) {
-            $("#modalDeleteConfirm").modal('hide')
+            /*$("#modalDeleteConfirm").modal('hide')
             var params = {
                 "function": "delete/" + id,
                 "method": "DELETE",
@@ -178,7 +181,7 @@ var app = {
             }).fail(function() {
                 // An error occurred
                 console.log(ummu)
-            });
+            });*/
         },
 
         sbClear: function() {
@@ -261,12 +264,6 @@ var app = {
             // .not('#fixed_cost, #variable_cost')
             .val('');
             $(".ummu-label-value").html('')
-            // $(".is-data-id").removeAttr('data-id').removeData('id');
-            // $("#crew_document_pdf_text").html('Pilih Berkas PDF...');
-            // $("#click_to_open_file").attr('href', "");
-            // $("#form_input #info-umur").html('<strong class="mr-1">Usia:</strong>. . . . . . . .');
-            // $('input[name="behavior"]').prop('checked', false);
-            // $('input[name="behavior"]').prop('disabled', true);
             resetCrewFormValidation({ resetTab: true, resetFields: false });
         },
     },
@@ -385,7 +382,7 @@ var app = {
                 ];
             },
 
-            on_reload_params: function (d) {
+            /*on_reload_params: function (d) {
                 // // filter wajib
                 // d.date_from = $("#date_from").val() || "";
                 // d.date_to   = $("#date_to").val()   || "";
@@ -402,7 +399,7 @@ var app = {
                 // var lcTo   = localStorage.getItem("date_to");
                 // if (lcFrom) d.date_from = lcFrom;
                 // if (lcTo)   d.date_to   = lcTo;
-            },
+            },*/
         },
     },
 };
@@ -410,344 +407,3 @@ var app = {
 $(document).ready(function () {
     app.config.autoload()
 });
-
-$(function () {
-    // ============================================================
-    // HITUNG JUMLAH FIELD WAJIB KOSONG PER TAB (badge merah)
-    // ============================================================
-    function updateTabBadges() {
-        if (window.__isResettingCrewForm) return; // <-- penting
-
-        jQuery('#crewFormTabContent .tab-pane').each(function () {
-            const $pane  = jQuery(this);
-            const paneId = $pane.attr('id');
-            let missing  = 0;
-
-            $pane.find('[required]').each(function () {
-                const $f = jQuery(this);
-                if ($f.prop('disabled')) return;
-                if (jQuery(this).closest('.select2, .flatpickr-calendar').length) return;
-                const v = String($f.val() || '').trim();
-                if (!v) missing++;
-            });
-
-            const $badge = jQuery('#crewFormTabs a[href="#' + paneId + '"] [data-tab-badge]');
-            if (missing > 0) {
-                $badge.text(missing).removeClass('d-none');
-            } else {
-                $badge.addClass('d-none');
-            }
-        });
-    }
-
-    // ============================================================
-    // VALIDASI FORM -> AUTO-PINDAH KE TAB YANG ERROR
-    // Return true jika valid, false jika ada yang kosong
-    // ============================================================
-    window.validateCrewForm = function () {
-        if (window.__isResettingCrewForm) return true;
-
-        let firstInvalidPane  = null;
-        let firstInvalidField = null;
-
-        jQuery('#crewFormTabContent [required]').removeClass('is-invalid');
-
-        jQuery('#crewFormTabContent .tab-pane').each(function () {
-            if (firstInvalidPane) return;
-            const $pane  = jQuery(this);
-            const paneId = $pane.attr('id');
-
-            $pane.find('[required]').each(function () {
-                if (firstInvalidField) return;
-                const $f = jQuery(this);
-                if ($f.prop('disabled')) return;
-                if ($f.closest('.select2, .flatpickr-calendar').length) return;
-                const v = String($f.val() || '').trim();
-                if (!v) {
-                    $f.addClass('is-invalid');
-                    firstInvalidPane  = paneId;
-                    firstInvalidField = $f.attr('id');
-                }
-            });
-        });
-
-        if (firstInvalidPane) {
-            jQuery('#crewFormTabs a[href="#' + firstInvalidPane + '"]').tab('show');
-
-            setTimeout(function () {
-                const el = document.getElementById(firstInvalidField);
-                if (el) {
-                    el.focus();
-                    if (el.scrollIntoView) {
-                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                }
-                updateTabBadges();
-            }, 350);
-
-            return false;
-        }
-
-        updateTabBadges();
-        return true;
-    };
-
-    // ============================================================
-    // LIVE UPDATE: setiap input berubah -> refresh badge & error
-    // ============================================================
-    $(document).on('input change blur',
-        '#crewFormTabContent [required]',
-        function () {
-            const $f = $(this);
-            if ($f.prop('disabled')) return;
-            const v = String($f.val() || '').trim();
-            $f.toggleClass('is-invalid', !v);
-            updateTabBadges();
-        }
-    );
-
-    // refresh ketika tab diklik (supaya badge akurat)
-    $('#crewFormTabs a').on('shown.bs.tab', updateTabBadges);
-
-    // inisialisasi awal
-    setTimeout(updateTabBadges, 500);
-});
-
-// ============================================================
-// RESET SEMUA STATE VALIDASI (badge, is-invalid, tab aktif)
-// RESET SEMUA STATE VALIDASI + SEMUA WIDGET
-// ============================================================
-window.resetCrewFormValidation = function (options) {
-    const opts = Object.assign({
-        resetTab: true,      // balik ke tab pertama?
-        resetFields: false,  // kosongkan nilai field juga?
-        clearWidgets: true   // reset datepicker/select2/dll
-    }, options || {});
-
-    // aktifkan flag supaya validasi tidak jalan selama proses reset
-    window.__isResettingCrewForm = true;
-
-    try {
-
-        // --------------------------------------------------
-        // 1. HAPUS SEMUA TANDA ERROR
-        // --------------------------------------------------
-        const $container = jQuery('#crewFormTabContent');
-        $container.find('.is-invalid').removeClass('is-invalid');
-        $container.find('[required]').removeClass('is-invalid');
-
-        // --------------------------------------------------
-        // 2. SEMBUNYIKAN SEMUA BADGE
-        // --------------------------------------------------
-        jQuery('#crewFormTabs [data-tab-badge]')
-            .addClass('d-none')
-            .text('0');
-
-        // --------------------------------------------------
-        // 3. (OPSIONAL) KOSONGKAN SEMUA FIELD + WIDGET
-        // --------------------------------------------------
-        if (opts.resetFields) {
-            $container.find('input, select, textarea').each(function () {
-                const el  = this;
-                const $f  = jQuery(el);
-                const type = (el.type || '').toLowerCase();
-
-                // skip tombol2 internal widget
-                if ($f.hasClass('btn-endis') || $f.hasClass('btn-show-datepicker')) return;
-                if ($f.closest('.select2, .flatpickr-calendar, .ui-datepicker').length) return;
-
-                // file input
-                if (type === 'file') {
-                    try { el.value = ''; } catch (e) {}
-                    return;
-                }
-
-                // summernote
-                if ($f.hasClass('summernote') || $f.hasClass('summernote-simple')) {
-                    _resetSummernote(el);
-                    return;
-                }
-
-                // clockpicker (class khusus)
-                if ($f.hasClass('ummu-clockpicker') || $f.hasClass('bootstrap-clockpicker')) {
-                    _resetClockPicker(el);
-                    return;
-                }
-
-                // datepicker (flatpickr / jquery ui)
-                if ($f.hasClass('ummu-datepicker') ||
-                    $f.hasClass('ummu-birth-datepicker') ||
-                    $f.hasClass('hasDatepicker')) {
-                    _resetDatePicker(el);
-                    return;
-                }
-
-                // select2 / select biasa
-                if (type === 'select-one' || type === 'select-multiple' ||
-                    $f.hasClass('select2') ||
-                    $f.data('select2')) {
-                    _resetSelect2(el);
-                    // set default ke opsi pertama
-                    try { el.selectedIndex = 0; } catch (e) {}
-                    return;
-                }
-
-                // input with is-data-id (misal tugboat, crew_ranks)
-                if ($f.hasClass('is-data-id')) {
-                    $f.val('').removeData('id').removeData('label');
-                    return;
-                }
-
-                // default
-                $f.val('').removeClass('is-invalid');
-            });
-
-            // ----------------------------------------------
-            // 3a. Reset label custom-file
-            // ----------------------------------------------
-            jQuery('#crew_document_pdf_text').text('Pilih Berkas PDF...');
-
-            // ----------------------------------------------
-            // 3b. Re-init bs-custom-file-input agar label sinkron
-            // ----------------------------------------------
-            if (window.bsCustomFileInput && typeof bsCustomFileInput.init === 'function') {
-                try { bsCustomFileInput.init(); } catch (e) {}
-            }
-
-            // ----------------------------------------------
-            // 3c. Reset info umur
-            // ----------------------------------------------
-            jQuery('#info-umur').html('<strong class="mr-1">Usia:</strong>. . . . . . . .');
-
-            // ----------------------------------------------
-            // 3d. Reset link file & sembunyikan
-            // ----------------------------------------------
-            jQuery('#click_to_open_file').attr('href', '').hide();
-
-            // ----------------------------------------------
-            // 3e. Reset semua checkbox / radio (kalau ada)
-            // ----------------------------------------------
-            $container.find('input[type="checkbox"], input[type="radio"]').prop('checked', false);
-        }
-
-        // --------------------------------------------------
-        // 4. BALIK KE TAB PERTAMA
-        // --------------------------------------------------
-        if (opts.resetTab) {
-            const $first = jQuery('#crewFormTabs a').first();
-            if ($first.length) {
-                try { $first.tab('show'); } catch (e) {}
-            }
-        }
-
-        // --------------------------------------------------
-        // 5. SEMBUNYIKAN TOOLTIP / POPOVER ERROR
-        // --------------------------------------------------
-        if (window.jQuery && jQuery.fn.tooltip) {
-            $container.find('[data-toggle="tooltip"]').tooltip('hide');
-        }
-
-    } finally {
-        // matikan flag setelah reset selesai
-        // pakai setTimeout(0) supaya event 'change' dari select2
-        // yang mungkin async sudah selesai
-        setTimeout(function () {
-            window.__isResettingCrewForm = false;
-        }, 50);
-    }
-};
-
-// ============================================================
-// FLAG: saat true, semua validasi & badge di-skip sementara
-// ============================================================
-window.__isResettingCrewForm = false;
-
-// ============================================================
-// RESET SATU WIDGET DATE / TIME PICKER
-// ============================================================
-function _resetDatePicker(el) {
-    if (!el) return;
-
-    // 1) flatpickr (dipakai ummu-datepicker, ummu-birth-datepicker)
-    try {
-        const fp = (window.flatpickr && flatpickr.getInstance)
-            ? flatpickr.getInstance(el)
-            : (el._flatpickr || null);
-        if (fp && typeof fp.clear === 'function') {
-            fp.clear();
-            return;
-        }
-    } catch (e) { /* ignore */ }
-
-    // 2) jQuery UI datepicker
-    if (window.jQuery && jQuery(el).hasClass('hasDatepicker')) {
-        try { jQuery(el).datepicker('setDate', null); } catch (e) {}
-        jQuery(el).val('');
-        return;
-    }
-
-    // 3) fallback
-    el.value = '';
-}
-
-// ============================================================
-// RESET SATU WIDGET SELECT2
-// ============================================================
-function _resetSelect2(el) {
-    if (!el) return;
-
-    const $el = window.jQuery ? jQuery(el) : null;
-    if (!$el) return;
-
-    const hasS2 = $el.data('select2') || $el.hasClass('select2-hidden-accessible');
-
-    // matikan validasi sementara supaya 'change' tidak memicu badge
-    const flagBackup = window.__isResettingCrewForm;
-    window.__isResettingCrewForm = true;
-
-    try {
-        if (hasS2) {
-            $el.val(null).trigger('change.select2');
-        } else {
-            $el.val('');
-        }
-    } catch (e) {
-        try { $el.val(''); } catch (e2) {}
-    } finally {
-        window.__isResettingCrewForm = flagBackup;
-    }
-}
-
-// ============================================================
-// RESET SATU WIDGET CLOCKPICKER (bootstrap-clockpicker)
-// ============================================================
-function _resetClockPicker(el) {
-    if (!el) return;
-    try {
-        // clockpicker biasanya cuma mengisi value input
-        el.value = '';
-        // kalau ada instance-nya di jQuery data:
-        if (window.jQuery) {
-            const $el = jQuery(el);
-            if ($el.data('clockpicker')) {
-                // beberapa versi pakai objek dengan method .val
-                if (typeof $el.data('clockpicker').val === 'function') {
-                    $el.data('clockpicker').val('');
-                }
-            }
-        }
-    } catch (e) { /* ignore */ }
-}
-
-// ============================================================
-// RESET SATU WIDGET SUMMERNOTE
-// ============================================================
-function _resetSummernote(el) {
-    if (!el || !window.jQuery) return;
-    const $el = jQuery(el);
-    if ($el.data('summernote')) {
-        try { $el.summernote('reset'); } catch (e) {
-            try { $el.summernote('code', ''); } catch (e2) {}
-        }
-    }
-}
