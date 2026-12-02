@@ -312,6 +312,44 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 mb-0 pb-0 font-weight-bold small" for="bank_id">
+                            Nama Bank <!-- <span class="text-danger"> *</span> -->
+                        </label>
+                        <div class="col">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm font-weight-bold border-info text-info is-data-id" id="bank_id" placeholder="Pilih Bank" data-label="Bank" required disabled>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary endis show-left-modal btn-endis" id="btn_show_bank" type="button" disabled data-inputid="bank_id" data-modaltitle="Master Bank">
+                                        <i class="fas fa-list-ul"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 mb-0 pb-0 font-weight-bold small" for="nama_rekening">
+                            Nama Rekening
+                        </label>
+                        <div class="col">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control form-control-sm endis" id="nama_rekening" placeholder="" title="Nama Rekening" disabled>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <label class="col-sm-4 mb-0 pb-0 font-weight-bold small" for="nomor_rekening">
+                            Nomor Rekening
+                        </label>
+                        <div class="col">
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control form-control-sm endis" id="nomor_rekening" placeholder="" title="Nomor Rekening" disabled>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

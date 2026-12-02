@@ -202,6 +202,27 @@ class CrewController extends ResourceController
         return $this->respond($this->get_keahlian(), 200);
     }
 
+    public function show_bank()
+    {
+        $payload = $this->umHelp->dt_payload2();
+        // $payload = array_merge($payload, [
+        //     "date" => [
+        //         "from" => "",
+        //         "to" => ""
+        //     ],
+        //     "selects" => "*"
+        // ]);
+
+        $queryString = http_build_query($payload);
+
+        $path = $this->pathAPI . "/bank";
+        $headers = $this->cH->headers3($this->module_kode);
+
+        $builder = $this->cH->ummuGet($path, $headers);
+
+        return $this->respond($builder, 200);
+    }
+
     private function payload()
     {
         $full_name = $this->request->getPost('full_name');
@@ -221,6 +242,9 @@ class CrewController extends ResourceController
         $vaccination_info = $this->request->getPost('vaccination_info');
         $basic_salary = $this->request->getPost('basic_salary');
         $tunjangan = $this->request->getPost('tunjangan');
+        $bank_id = $this->request->getPost('bank_id');
+        $nama_rekening = $this->request->getPost('nama_rekening');
+        $nomor_rekening = $this->request->getPost('nomor_rekening');
 
         $tugboat_id = $this->request->getPost('tugboat_id');
         $base_rank_id = $this->request->getPost('base_rank_id');
@@ -270,6 +294,9 @@ class CrewController extends ResourceController
             'vaccination_info' => $vaccination_info,
             'basic_salary' => $basic_salary,
             'tunjangan' => $tunjangan,
+            'bank_id' => $bank_id,
+            'nama_rekening' => $nama_rekening,
+            'nomor_rekening' => $nomor_rekening,
 
             'tugboat_id' => $tugboat_id,
             'base_rank_id' => $base_rank_id,
