@@ -75,6 +75,31 @@ var app = {
                 }
             });
 
+            $ummu.dt.modal_list.register("bank_id", {
+                url: "bank",
+                inputId: "bank_id",
+                inputValueField: "bank_name",
+                columns: [
+                    {
+                        title: "ID",
+                        data: "id",
+                        render: function (data, type, row) {
+                            return (
+                                '<a href="javascript:void(0);"><div><span class="">' +
+                                data +
+                                '</span> <i class="fas fa-external-link-alt ml-2"></i></div></a>'
+                            );
+                        },
+                    },
+                    // { title: "Code", data: "rank_code" },
+                    { title: "Nama Bank", data: "nama_bank" },
+                    { title: "Nama Singkat", data: "nama_singkat" },
+                ],
+                onSelect: function (row) {
+                    console.log("rank_id dipilih:", row);
+                }
+            });
+
             $('#btn_submit_tr_sign').on('click', function(){
                 app.controllers.tr_sign_crew();
             });
@@ -151,6 +176,9 @@ var app = {
             const vaccination_info = $('#vaccination_info').val();
             const basic_salary = $ummu.formatter.input_rupiah.parseRupiahNumber(jQuery('#basic_salary').val());
             const tunjangan = $ummu.formatter.input_rupiah.parseRupiahNumber(jQuery('#tunjangan').val());
+            const bank_id = $("#bank_id").data('id');
+            const nama_rekening = $('#nama_rekening').val();
+            const nomor_rekening = $('#nomor_rekening').val();
 
             // Jabatan & Penempatan
             const tugboat_id = $("#tugboat").data('id');
@@ -206,6 +234,9 @@ var app = {
             $ummu.vars.formData.append("vaccination_info", vaccination_info);
             $ummu.vars.formData.append("basic_salary", basic_salary);
             $ummu.vars.formData.append("tunjangan", tunjangan);
+            $ummu.vars.formData.append("bank_id", bank_id);
+            $ummu.vars.formData.append("nama_rekening", nama_rekening);
+            $ummu.vars.formData.append("nomor_rekening", nomor_rekening);
 
             $ummu.vars.formData.append("tugboat_id", tugboat_id);
             $ummu.vars.formData.append("base_rank_id", base_rank_id);
@@ -410,6 +441,8 @@ var app = {
                 $ummu.dt.modal_list.show("vessel_id");
             }else if (id == 'rank_id') {
                 $ummu.dt.modal_list.show("rank_id");
+            }else if (id == 'bank_id') {
+                $ummu.dt.modal_list.show("bank_id");
             }
         },
 
@@ -434,6 +467,11 @@ var app = {
         on_click_tbody_trtd_child_rank_id: function(row) {
             // console.log(row)
             $("#rank_id").val(row.rank_name_en).attr('data-id', row.id)
+        },
+
+        on_click_tbody_trtd_child_bank_id: function(row) {
+            // console.log(row)
+            $("#bank_id").val(row.nama_singkat).attr('data-id', row.id)
         },
 
         tr_sign_crew: function () {
@@ -654,6 +692,9 @@ var app = {
             $("#vaccination_info").val(row.vaccination_info);
             $("#basic_salary").val($ummu.formatter.input_rupiah.formatRupiah2(row.basic_salary));
             $("#tunjangan").val($ummu.formatter.input_rupiah.formatRupiah2(row.tunjangan));
+            $("#bank_id").val(row.nama_bank).attr('data-id', row.bank_id);
+            $("#nama_rekening").val(row.nama_rekening);
+            $("#nomor_rekening").val(row.nomor_rekening);
 
             $("#tugboat").val(row.vessel_name).attr('data-id', row.vessel_id);
             $("#crew_ranks").val(row.rank_name_id).attr('data-id', row.base_rank_id);
