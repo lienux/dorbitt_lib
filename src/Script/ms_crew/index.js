@@ -913,22 +913,22 @@ var app = {
                             return html;
                         }
                     },
-                    { 
-                        title: "Tunjangan",
-                        data: null,
-                        className: 'align-middle text-right',
-                        render: function(data, type, row) {
-                            const tunjangan = row.tunjangan;
-                            const currency = row.currency;
-                            const tunjangan_format = $ummu.formatter.input_rupiah.formatRupiah2(row.tunjangan);
-                            var html = '';
+                    // { 
+                    //     title: "Tunjangan",
+                    //     data: null,
+                    //     className: 'align-middle text-right',
+                    //     render: function(data, type, row) {
+                    //         const tunjangan = row.tunjangan;
+                    //         const currency = row.currency;
+                    //         const tunjangan_format = $ummu.formatter.input_rupiah.formatRupiah2(row.tunjangan);
+                    //         var html = '';
 
-                            if (tunjangan) {
-                                var html = tunjangan_format
-                            }
-                            return html;
-                        }
-                    },
+                    //         if (tunjangan) {
+                    //             var html = tunjangan_format
+                    //         }
+                    //         return html;
+                    //     }
+                    // },
                     { 
                         title: "Seafarer Code",
                         data: "seafarer_code",
