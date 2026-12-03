@@ -121,6 +121,7 @@
                         <th>Jarak</th>
                         <th>ETA</th>
                         <th>Remarks</th>
+                        <th>Cargo</th>
                         <th>Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -195,6 +196,123 @@
                             <small class="text-muted" id="activityCount"></small>
                         </div>
                     </div>
+
+                    <!-- ================= TOTAL CARGO (kondisional) ================= -->
+                    <div id="form_total_cargo_wrap" style="display:none;">
+                        <div class="form-section-title">
+                            <i class="fas fa-boxes text-warning mr-1"></i> Total Cargo
+                            <small class="text-muted font-weight-normal" id="cargoActivityHint"></small>
+                        </div>
+
+                        <div class="form-row">
+                            <!-- Persentase -->
+                            <div class="form-group col-md-6">
+                                <label>Total Cargo (%)</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="0.01" min="0" max="100"
+                                           class="form-control" name="cargo_percent" id="cargoPercent"
+                                           placeholder="0.00">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                </div>
+                                <small class="text-muted">Terisi otomatis jika input Bag/Ton</small>
+                            </div>
+
+                            <!-- Satuan utama -->
+                            <div class="form-group col-md-6">
+                                <label>Satuan Utama</label>
+                                <select class="form-control form-control-sm" name="cargo_unit" id="cargoUnit">
+                                    <option value="">-- Pilih Satuan --</option>
+                                    <option value="TON">TON</option>
+                                    <option value="MT">MT (Metric Ton)</option>
+                                    <option value="KG">KG</option>
+                                    <option value="M3">M3</option>
+                                    <option value="LITER">LITER</option>
+                                    <option value="BAG">BAG</option>
+                                    <option value="SAK">SAK</option>
+                                    <option value="PCS">PCS</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <!-- Total (angka utama) -->
+                            <div class="form-group col-md-6">
+                                <label>Total Cargo</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="0.01" min="0"
+                                           class="form-control" name="cargo_total" id="cargoTotal"
+                                           placeholder="0.00">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text" id="cargoTotalUnitLabel">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bag / Sak -->
+                            <div class="form-group col-md-6">
+                                <label>Jumlah Bag / Sak</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="1" min="0"
+                                           class="form-control" name="cargo_bag" id="cargoBag"
+                                           placeholder="0">
+                                    <div class="input-group-append">
+                                        <select class="form-control form-control-sm" name="cargo_bag_unit" id="cargoBagUnit" style="width:auto;">
+                                            <option value="BAG">BAG</option>
+                                            <option value="SAK">SAK</option>
+                                            <option value="PCS">PCS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <!-- Volume -->
+                            <div class="form-group col-md-6">
+                                <label>Volume Cargo</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="0.001" min="0"
+                                           class="form-control" name="cargo_volume" id="cargoVolume"
+                                           placeholder="0.000">
+                                    <div class="input-group-append">
+                                        <select class="form-control form-control-sm" name="cargo_volume_unit" id="cargoVolumeUnit" style="width:auto;">
+                                            <option value="M3">M3</option>
+                                            <option value="LITER">LITER</option>
+                                            <option value="BBL">BBL</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Berat -->
+                            <div class="form-group col-md-6">
+                                <label>Berat Cargo</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="number" step="0.001" min="0"
+                                           class="form-control" name="cargo_weight" id="cargoWeight"
+                                           placeholder="0.000">
+                                    <div class="input-group-append">
+                                        <select class="form-control form-control-sm" name="cargo_weight_unit" id="cargoWeightUnit" style="width:auto;">
+                                            <option value="TON">TON</option>
+                                            <option value="MT">MT</option>
+                                            <option value="KG">KG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Catatan cargo -->
+                        <div class="form-group mb-2">
+                            <label>Catatan Cargo</label>
+                            <input type="text" class="form-control form-control-sm"
+                                   name="cargo_remarks" id="cargoRemarks"
+                                   placeholder="Contoh: Total cargo on board 2.995 bag / Short 8.260 liter">
+                        </div>
+                    </div>
+                    <!-- ================= /TOTAL CARGO ================= -->
 
                     <div class="form-group collapse" id="form_rute">
                         <label>Rute</label>

@@ -1078,4 +1078,84 @@ class UmmuHelper
 
         return trim($text);
     }
+
+    /**
+     * Format cargo untuk laporan WA.
+     * Prioritas: percent > total > bag > volume > weight.
+     * Mengembalikan string ringkas, mis: "100% (2.995 BAG)".
+     */
+    private function formatCargoForWa($row): string
+    {
+        if (!$row) return '-';
+
+        $percent = isset($row->cargo_percent) ? (float)$row->cargo_percent : null;
+        $total   = isset($row->cargo_total)   ? (float)$row->cargo_total   : null;
+        $bag     = isset($row->cargo_bag)     ? (float)$row->cargo_bag     : null;
+        $vol     = isset($row->cargo_volume)  ? (float)$row->cargo_volume  : null;
+        $wt      = isset($row->cargo_weight)  ? (float)$row->cargo_weight  : null;
+
+        $unit    = $row->cargo_unit        ?? '';
+        $bagU    = $row->cargo_bag_unit    ?? 'BAG';
+        $volU    = $row->cargo_volume_unit ?? '';
+        $wtU     = $row->cargo_weight_unit ?? '';
+
+        $parts = [];
+        if ($percent !== null && $percent > 0) {
+            $parts[] = number_format($percent, 2) . '%';
+        }
+        if ($total !== null && $total > 0) {
+            $parts[] = number_format($total, 2, ',', '.') . ($unit ? ' ' . $unit : '');
+        }
+        if ($bag !== null && $bag > 0) {
+            $parts[] = number_format($bag, 0, ',', '.') . ' ' . $bagU;
+        }
+        if ($vol !== null && $vol > 0) {
+            $parts[] = number_format($vol, 3, ',', '.') . ($volU ? ' ' . $volU : '');
+        }
+        if ($wt !== null && $wt > 0) {
+            $parts[] = number_format($wt, 3, ',', '.') . ($wtU ? ' ' . $wtU : '');
+        }
+
+        return $parts ? implode(' / ', $parts) : '-';
+    }
+
+    /**
+     * Agregasi cargo dari seluruh $rows (Opsi B).
+     * - percent : ambil nilai maksimum (biasanya sama di semua baris cargo)
+     * - total   : jumlahkan (kecuali null)
+     * - bag     : jumlahkan
+     * - volume  : jumlahkan
+     * - weight  : jumlahkan
+     * - unit    : ambil dari baris pertama yang punya nilai
+     */
+    private function aggregateCargoForWa(array $rows): string
+    {
+        if (empty($rows)) return '-';
+
+        $percent = 0; $total = 0; $bag = 0; $vol = 0; $wt = 0;
+        $unit = ''; $bagU = ''; $volU = ''; $wtU = '';
+
+        foreach ($rows as $r) {
+            $r = (object) $r;
+            if (!empty($r->cargo_percent)) $percent = max($percent, (float)$r->cargo_percent);
+            if (!empty($r->cargo_total))   $total   += (float)$r->cargo_total;
+            if (!empty($r->cargo_bag))     $bag     += (float)$r->cargo_bag;
+            if (!empty($r->cargo_volume))  $vol     += (float)$r->cargo_volume;
+            if (!empty($r->cargo_weight))  $wt      += (float)$r->cargo_weight;
+
+            if ($unit === '' && !empty($r->cargo_unit))         $unit = $r->cargo_unit;
+            if ($bagU === '' && !empty($r->cargo_bag_unit))     $bagU = $r->cargo_bag_unit;
+            if ($volU === '' && !empty($r->cargo_volume_unit))  $volU = $r->cargo_volume_unit;
+            if ($wtU  === '' && !empty($r->cargo_weight_unit))  $wtU  = $r->cargo_weight_unit;
+        }
+
+        $parts = [];
+        if ($percent > 0) $parts[] = number_format($percent, 2) . '%';
+        if ($total > 0)   $parts[] = number_format($total, 2, ',', '.') . ($unit ? ' ' . $unit : '');
+        if ($bag > 0)     $parts[] = number_format($bag, 0, ',', '.') . ($bagU ? ' ' . $bagU : ' BAG');
+        if ($vol > 0)     $parts[] = number_format($vol, 3, ',', '.') . ($volU ? ' ' . $volU : '');
+        if ($wt > 0)      $parts[] = number_format($wt, 3, ',', '.') . ($wtU ? ' ' . $wtU : '');
+
+        return $parts ? implode(' / ', $parts) : '-';
+    }
 }
