@@ -8,15 +8,6 @@ var app = {
             $ummu.func.location_hash()
             $ummu.localStorage.dt_default($localStrgKey);
             $ummu.dt.layout.buttonAll($ummu.dt.init);
-
-            // $ummu.dt.init.on("click", "tbody tr td:nth-child(2)", function () {
-            //     var row = $ummu.dt.init.row(this).data();
-            //     // console.log(row)
-            //     $ummu.url.setParamFromRow(row)
-            //     // $ummu.vars.is_row = true;
-            //     // app.controllers.detail(row);
-            //     app.views.setRow_toForm(row);
-            // });
         },
     },
 
@@ -24,72 +15,6 @@ var app = {
         initTable2: null,
         runing_id: null,
         init: null,
-
-        // general_information: function() {
-        //     return {
-        //         "type": $("#form_input #type").val(),
-        //         "kode": $("#form_input #kode").val(),
-        //         "name": $("#form_input #name").val(),
-        //         "flag_registry": $("#form_input #flag_registry").val(),
-        //         "classification": $("#form_input #classification").val(),
-        //         "yearBuild_place": $("#form_input #yearBuild_place").val(),
-        //     }
-        // },
-
-        // machinary_propulsion: function() {
-        //     return {
-        //         "MainEngines": $("#form_input #MainEngines").val(),
-        //         "BrandMainEngines": $("#form_input #BrandMainEngines").val(),
-        //         "AuxiliaryEngines": $("#form_input #AuxiliaryEngines").val(),
-        //         "BrandAuxiliaryEngines": $("#form_input #BrandAuxiliaryEngines").val(),
-        //         "HorsePower": $("#form_input #HorsePower").val(),
-        //         "lightship": $("#form_input #lightship").val(),
-        //         "propulsion": $("#form_input #propulsion").val(),
-        //         "ServiceSpeed": $("#form_input #ServiceSpeed").val(),
-        //     }
-        // },
-
-        // tank_capacity:function() {
-        //     return {
-        //         "fot": $("#form_input #fot").val(),
-        //         "fwt": $("#form_input #fwt").val(),
-        //     }
-        // },
-
-        // dimension_capacity:function() {
-        //     return {
-        //         "loa": $("#form_input #loa").val(),
-        //         "breadth": $("#form_input #breadth").val(),
-        //         "depth": $("#form_input #depth").val(),
-        //         "MaxDraft": $("#form_input #MaxDraft").val(),
-        //         "Sideboard": $("#form_input #Sideboard").val(),
-        //         "GrossTonnage": $("#form_input #GrossTonnage").val(),
-        //         "Deadweight": $("#form_input #Deadweight").val(),
-        //         "DeckStrength": $("#form_input #DeckStrength").val(),
-        //         "NetTonnage": $("#form_input #NetTonnage").val(),
-        //     }
-        // },
-
-        // fuel_consumtion:function() {
-        //     return {
-        //         "fuelConsumtion_laden_river": $("#form_input #fuelConsumtion_laden_river").val(),
-        //         "fuelConsumtion_laden_sea": $("#form_input #fuelConsumtion_laden_sea").val(),
-        //         "fuelConsumtion_ballast_river": $("#form_input #fuelConsumtion_ballast_river").val(),
-        //         "fuelConsumtion_ballast_sea": $("#form_input #fuelConsumtion_ballast_sea").val(),
-        //         "fuelConsumtion_runningfree": $("#form_input #fuelConsumtion_runningfree").val(),
-        //         "fuelConsumtion_standby": $("#form_input #fuelConsumtion_standby").val(),
-        //     }
-        // },
-
-        // speed:function() {
-        //     return {
-        //         "speed_laden_river": $("#form_input #speed_laden_river").val(),
-        //         "speed_laden_sea": $("#form_input #speed_laden_sea").val(),
-        //         "speed_ballast_river": $("#form_input #speed_ballast_river").val(),
-        //         "speed_ballast_sea": $("#form_input #speed_ballast_sea").val(),
-        //         "speed_runningfree": $("#form_input #speed_runningfree").val(),
-        //     }
-        // },
     },
 
     controllers: {
@@ -97,12 +22,10 @@ var app = {
             $ummu.dt.controllers.index();
         },
 
-        // Digunakan untuk mengambil data dari database / API, dan terdapat pengaturannya setelah proses xhr selesai.
         show: function () {
             $ummu.dt.controllers.reload()
 
             $ummu.dt.init.on('xhr.dt', function (e, settings, json, xhr) {
-                // Gunakan parameter 'json' langsung, bukan .ajax.json()
                 if (json && json.status === true) {
                     if (localStorage.getItem('isDataLocalStorage') == 'true') {
                         localStorage.setItem($ummu.vars.module_kode, JSON.stringify(json));
@@ -115,253 +38,8 @@ var app = {
             });
         },
 
-        // sbNew: function () {
-        //     app.views.forClear()
-        //     $("#status").html('<span class="badge badge-secondary">Draft</span>')
-        //     $("#from_dept").val($ummu.vars.employee.department).attr('data-id', $ummu.vars.employee.department_id)
-        // },
-
-        // sbSave: function () {
-        //     var spal_id = $("#spal").attr('data-id');
-        //     var spal_number = $("#spal").val();
-        //     var tgl = $("#iDate").val();
-        //     var number = $("#number").val();
-        //     var from_dept_id = $("#from_dept").attr('data-id');
-        //     var to_dept_id = $("#to_dept").attr('data-id');
-
-        //     var client_id = $("#client").attr('data-id');
-        //     var tugboat_id = $("#tugboat").attr('data-id');
-        //     var barge_id = $("#barge").attr('data-id');
-        //     var ukuran_barge = $("#ukuran_barge").val();
-        //     var tonnage = $("#tonnage").val();
-        //     var uom_id = $("#uom").attr('data-id');
-
-        //     var eta_loading_port = $("#eta_loading_port").attr('data-from');
-        //     var eta_loading_port_to = $("#eta_loading_port").attr('data-to');
-        //     var eta_discharge_port = $("#eta_discharge_port").val();
-
-        //     var loading_port = $("#loading_port").val();
-        //     var discharge_port = $("#discharge_port").val();
-
-        //     $ummu.vars.formData.append("spal_id", spal_id);
-        //     $ummu.vars.formData.append("spal_number", spal_number);
-        //     $ummu.vars.formData.append("tgl", tgl);
-        //     $ummu.vars.formData.append("number", number);
-        //     $ummu.vars.formData.append("from_dept_id", from_dept_id);
-        //     $ummu.vars.formData.append("to_dept_id", to_dept_id);
-
-        //     $ummu.vars.formData.append("client_id", client_id);
-        //     $ummu.vars.formData.append("tugboat_id", tugboat_id);
-        //     $ummu.vars.formData.append("barge_id", barge_id);
-        //     $ummu.vars.formData.append("barge_loa", ukuran_barge);
-        //     $ummu.vars.formData.append("tonnage", tonnage);
-        //     $ummu.vars.formData.append("uom_id", uom_id);
-
-        //     $ummu.vars.formData.append("eta_loading_port", eta_loading_port);
-        //     $ummu.vars.formData.append("eta_loading_port_to", eta_loading_port_to);
-        //     $ummu.vars.formData.append("eta_discharge_port", eta_discharge_port);
-
-        //     $ummu.vars.formData.append("loading_port", loading_port);
-        //     $ummu.vars.formData.append("discharge_port", discharge_port);
-
-        //     var payload = {
-        //         "spal_id": spal,
-        //         "spal_number": spal_number,
-        //         "tgl": tgl,
-        //         "number": number,
-        //         "from_dept_id": from_dept_id,
-        //         "to_dept_id": to_dept_id,
-
-        //         "client_id": client_id,
-        //         "tugboat_id": tugboat_id,
-        //         "barge_id": barge_id,
-        //         "barge_loa": ukuran_barge,
-        //         "tonnage": tonnage,
-        //         "uom_id": uom_id,
-
-        //         "eta_loading_port": eta_loading_port,
-        //         "eta_loading_port_to": eta_loading_port_to,
-        //         "eta_discharge_port": eta_discharge_port,
-
-        //         "loading_port": loading_port,
-        //         "discharge_port": discharge_port,
-        //     };
-
-        //     const id = $ummu.url.getParam('id');
-
-        //     if (id) {
-        //         var func = "update/" + id
-        //     }else{
-        //         var func = "create"
-        //     }
-
-        //     var params = {
-        //         "function": func,
-        //         "data": $ummu.vars.formData,
-        //         "loader": true,
-        //     };
-
-        //     const validation = app.validation.save();
-
-        //     if (validation.length > 0) {
-        //         $ummu.views.errors_msg(validation)
-        //         $(".btn-endis").removeClass('btn-outline-secondary').addClass('btn-primary')
-        //     }else{
-        //         var ummu = $ummu.ajax.ummu7(params);   
-        //         ummu.done(function(result) {
-        //             const response = JSON.parse(result);
-        //             $ummu.views.after_sbToolbar_save(response, func, id, payload);
-
-        //             if (response.status == true) {
-        //                 $("#file_url").attr("href", response.data.fileUrl)
-        //                 let is_release = response.data.is_release;
-        //                 if (is_release == null || is_release == '' || is_release == 0) {
-        //                     $ummu.button.sbBtnToolbar.addRemove_btnRelease('add');
-        //                 }else{
-        //                     $ummu.button.sbBtnToolbar.addRemove_btnRelease('rm');
-        //                 }
-        //             }else{
-        //                 $(".btn-endis").removeClass('btn-outline-secondary').addClass('btn-primary')
-        //             }
-        //         }).fail(function() {
-        //             // An error occurred
-        //             console.log(ummu)
-        //         });
-        //     }
-        // },
-
-        // sbCancle: function () {
-        //     if ($ummu.url.getParam('id')) {
-        //         // 
-        //     }else{
-        //         app.views.forClear()
-        //     }
-        // },
-
-        // sbEdit: function () {
-        //     // 
-        // },
-
-        // sbDelete: function(id) {
-        //     $("#modalDeleteConfirm").modal('hide')
-        //     var params = {
-        //         "function": "delete/" + id,
-        //         "method": "POST",
-        //         "data": [],
-        //         "cache": true,
-        //         "contentType": "application/json",
-        //         "dataType": "json",
-        //         "loader": true,
-        //         "textLoader": "Delete on progress..."
-        //     };
-
-        //     var ummu = $ummu.ajax.ummu8(params);   
-        //     ummu.done(function(result) {
-        //         $ummu.views.after_sbToolbar_delete(id, result);
-        //         app.views.forClear()
-        //     }).fail(function() {
-        //         // An error occurred
-        //         console.log(ummu)
-        //     });
-        // },
-
-        // sbClear: function() {
-        //     app.views.forClear()
-        // },
-
-        // sbRelease: function() {
-        //     $("#modalReleaseConfirm").modal('hide')
-        //     var id = $ummu.url.getParam('id');
-        //     var func = "release/" + id;
-        //     var payload = [];
-
-        //     var params = {
-        //         "function": func,
-        //         "method": "POST",
-        //         "data": [],
-        //         "cache": true,
-        //         "contentType": "application/json",
-        //         "dataType": "json",
-        //         "loader": true,
-        //         "textLoader": "Release on progress...",
-        //     };
-
-        //     var ummu = $ummu.ajax.ummu8(params);   
-        //     ummu.done(function(result) {
-        //         payload = result.data;
-        //         $ummu.views.after_sbToolbar_save(result, func, id, payload);
-        //         if (result.status == true) {
-        //             if (result.data.is_release == 1) {
-        //                 $ummu.button.sbBtnToolbar.addRemove_btnRelease('rm');
-        //             }
-        //         }
-        //     }).fail(function() {
-        //         // An error occurred
-        //         console.log(ummu)
-        //     });
-        // },
-
-        // on_showLeftModal: function(id) {
-        //     // console.log(id)
-        //     if (id == 'client') {
-        //         $ummu.controllers.show_clients(id);
-        //     }else if (id == 'tugboat') {
-        //         $ummu.controllers.show_tugboat(id);
-        //     }else if (id == 'barge') {
-        //         $ummu.controllers.show_barge(id);
-        //     }else if (id == 'uom') {
-        //         $ummu.controllers.show_uom(id);
-        //     }else if (id == 'shipment') {
-        //         $ummu.controllers.show_shippingInstruction(id);
-        //     }else if (id == 'spal') {
-        //         $ummu.controllers.show_spal(id);
-        //     }else if (id == 'to_dept') {
-        //         $ummu.controllers.show_dept(id);
-        //     }else if (id == 'ijo') {
-        //         $ummu.controllers.show_ijo(id);
-        //     }
-        // },
-
-        // on_click_tbody_trtd_child1: function(row) {
-        //     // console.log(row)
-        //     app.views.setRow_toForm_freightCharter(row)
-        // },
-
-        // on_click_tbody_trtd_child_spal: function(row) {
-        //     console.log(row)
-        //     $("#loading_port").val(row.loading_port)
-        //     $("#discharge_port").val(row.discharge_port)
-
-        //     $("#client").val(row.client_name).attr('data-id', row.client_id)
-        //     $("#tugboat").val(row.tugboat_name).attr('data-id', row.tugboat_id)
-        //     $("#barge").val(row.barge_name).attr('data-id', row.barge_id)
-        //     $("#ukuran_barge").val(row.barge_loa)
-        //     $("#tonnage").val(row.qty)
-        //     $("#uom").val(row.uom_kode).attr('data-id', row.uom_id)
-
-        //     $("#eta_loading_port").val(row.loading_availability_date_from + " - " + row.loading_availability_date_to)
-        //     .attr('data-from', row.loading_availability_date_from)
-        //     .attr('data-to', row.loading_availability_date_to)
-
-        //     $("#si_number").val(row.si_number)
-        //     $("#si_url").attr('href', row.si_fileUrl)
-        // },
-
-        // on_click_tbody_trtd_child_dept: function(row) {
-        //     // console.log(row)
-        //     $("#to_dept").val(row.name).attr('data-id', row.id);
-        // },
-
-        // on_click_tbody_trtd_child_ijo: function(row) {
-        //     $("#ijo").val(row.number).attr('data-id', row.id);
-        //     $("#client").val(row.client_name).attr('data-id', row.client_id);
-        //     $("#tugboat").val(row.tugboat_name).attr('data-id', row.tugboat_id);
-        //     $("#barge").val(row.barge_name).attr('data-id', row.barge_id);
-        // },
-
         on_btn_getData_click: function () {
             $ummu.views.after_sbToolbar_getData();
-            // app.views.forClear()
         },
     },
 
@@ -369,7 +47,6 @@ var app = {
         save: function() {
             var list = [];
             list = $ummu.validation.inputValidate();
-
             return list;
         }
     },
@@ -380,7 +57,6 @@ var app = {
         },
 
         setRow_toForm: function(row) {
-            // console.log(row)
             $("#spal").val(row.spal_number).attr('data-id', row.spal_id)
             $("#iDate").val(row.tgl)
             $("#number").val(row.number)
@@ -391,7 +67,6 @@ var app = {
             $("#tugboat").val(row.tugboat_name).attr('data-id', row.tugboat_id)
             $("#barge").val(row.barge_name).attr('data-id', row.barge_id)
             $("#ukuran_barge").val(row.barge_loa)
-            // $("#load_type").val(row.load_type)
             $("#tonnage").val($ummu.formatter.id(row.qty))
             $("#uom").val(row.uom_kode).attr('data-id', row.uom_id)
 
@@ -403,19 +78,16 @@ var app = {
             $("#file_url").attr("href", row.fileUrl)
 
             if (row.fileNameOrigin) {
-                // $("#form_input #file_url span").html(row.fileNameOrigin)
                 $("#file_url").attr("href", row.fileUrl)
             }else{
-                // $("#form_input #file_url span").html("File not available.")
                 $(".custom-file-label").html('No file...')
-
             }
 
             $ummu.views.setIdentitiyToForm(row)
 
             $("#ummu_nav_tab #nav-tab-listData").removeClass("active")
             $("#ummu_tab_contnet #nav-listData").removeClass("show active")
-            
+
             $("#ummu_nav_tab #nav-tab-form").addClass("active")
             $("#ummu_tab_contnet #nav-form").addClass("show active")
 
@@ -425,21 +97,19 @@ var app = {
                 $ummu.button.sbBtnToolbar.addRemove_btnRelease('add');
                 $ummu.button.sbBtnToolbar.addRemove_btnEdit('add')
                 $ummu.button.sbBtnToolbar.addRemove_btnDelete('add')
-
                 $("#status").html('<span class="badge badge-secondary">Draft</span>')
             }else{
                 $ummu.button.sbBtnToolbar.addRemove_btnRelease('rm');
-                // $('#btn_edit, #btn_delete').addClass('collapse')
                 $ummu.button.sbBtnToolbar.addRemove_btnEdit('rm')
                 $ummu.button.sbBtnToolbar.addRemove_btnDelete('rm')
 
                 if (row.is_release == 1) {
                     $("#status").html('<span class="badge badge-secondary">Draft</span>')
-                }else if (row.is_release == 2) {
+                } else if (row.is_release == 2) {
                     $("#status").html('<span class="badge badge-primary">Approve</span>')
-                }else if (row.is_release == 3) {
+                } else if (row.is_release == 3) {
                     $("#status").html('<span class="badge badge-warning">Progress</span>')
-                }else if (row.is_release == 4) {
+                } else if (row.is_release == 4) {
                     $("#status").html('<span class="badge badge-success">Done</span>')
                 }
             }
@@ -448,7 +118,6 @@ var app = {
         forClear: function() {
             $("#form_input input").val('');
             $("#status").html('')
-
             $("#created_at").html('');
             $("#updated_at").html('');
             $("#created_by").html('');
@@ -460,183 +129,65 @@ var app = {
         config: {
             columns: function () {
                 let columns = [
-                    { 
-                        data: null,
-                        orderable: false,
-                        render: DataTable.render.select()
-                    },
-                    { 
-                        title: "ID",
-                        data: "id",
-                        // className: 'align-middle',
-                        // render: function (data, type) {
-                        //     return (
-                        //         '<a href="javascript:void(0);">'+
-                        //             '<div><span>' + data + '</span> <i class="fas fa-external-link-alt ml-2"></i></div>'+
-                        //         '</a>'
-                        //     );
-                        // }
-                    },
-                    { 
-                        title: "Nomor IJO",
-                        data: "ijo_number",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Tugboat",
-                        data: "j_tugboat_name",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Barge",
-                        data: "j_barge_name",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Tanggal",
-                        data: "activity_date",
-                        // className: 'align-middle',
+                    { data: null, orderable: false, render: DataTable.render.select() },
+                    { title: "ID", data: "id" },
+                    { title: "Nomor IJO", data: "ijo_number" },
+                    { title: "Tugboat", data: "j_tugboat_name" },
+                    { title: "Barge", data: "j_barge_name" },
+                    {
+                        title: "Tanggal", data: "activity_date",
                         render: function(data, type, row) {
-                            var html = row.activity_date + ' ' + row.activity_time;
-                            return html;
+                            return row.activity_date + ' ' + row.activity_time;
                         }
                     },
-                    { 
-                        title: "Activity",
-                        data: "activity_name",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Lokasi / Posisi",
-                        data: "location",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Koordinat",
-                        data: null,
-                        // className: 'align-middle',
+                    { title: "Activity", data: "activity_name" },
+                    { title: "Lokasi / Posisi", data: "location" },
+                    {
+                        title: "Koordinat", data: null,
                         render: function (data, type, row) {
                             if (row.latitude == null || row.longitude == null) return '-';
-                            
                             var lat = row.latitude;
                             var lng = row.longitude;
-                            
                             return '<a href="#" class="btn-map" data-lat="' + lat + '" data-lng="' + lng + '">'
                                  + lat + ', ' + lng + '</a>';
                         }
                     },
-                    { 
-                        title: "Cuaca",
-                        data: "weather_condition",
-                        // className: 'align-middle',
-                        // render: function(data, type, row) {
-                        //     var html = "";
-                        //     var html = `<span class="badge badge-light border border-secondary text-secondary">${row.highest_coc_certificate}</span>`;
-
-                        //     return html;
-                        // }
-                    },
-                    { 
-                        title: "Speed",
-                        data: "speed_knot",
-                        // className: 'align-middle text-right',
-                        // render: function(data, type, row) {
-                        //     const basic_salary = row.basic_salary;
-                        //     const currency = row.currency;
-                        //     const basic_salary_format = $ummu.formatter.input_rupiah.formatRupiah2(row.basic_salary);
-                        //     var html = '';
-
-                        //     if (basic_salary) {
-                        //         // var html = `${currency} ${basic_salary_format}`
-                        //         var html = basic_salary_format
-                        //     }
-                        //     return html;
-                        // }
-                    },
-                    { 
-                        title: "Jarak Tempuh",
-                        data: "distance_nm",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "ETA",
-                        data: null,
-                        className: 'align-middle',
+                    { title: "Cuaca", data: "weather_condition" },
+                    { title: "Speed", data: "speed_knot" },
+                    { title: "Jarak Tempuh", data: "distance_nm" },
+                    {
+                        title: "ETA", data: null, className: 'align-middle',
                         render: function(data, type, row) {
-                            var html = row.eta_date + ' ' + row.eta_time;
-                            return html;
+                            return row.eta_date + ' ' + row.eta_time;
                         }
                     },
-                    { 
-                        title: "Remarks",
-                        data: "remarks",
-                        // className: 'align-middle',
-                    },
-                    { 
-                        title: "Create By",
-                        data: "created_by_name",
-                        // className: 'align-middle',
-                    },
+                    { title: "Remarks", data: "remarks" },
+                    { title: "Create By", data: "created_by_name" },
                 ];
-        
                 return columns;
             },
 
-            serverSide: function() {
-                return true;
-            },
+            serverSide: function() { return true; },
 
             onClick_nthChild_2: function(row) {
                 app.views.forClear()
-                // console.log(row)
-                // const row_for_urlParams = row;
-                // const queryString = $.param(row);
-                // console.log(queryString)
-                // $ummu.url.setParamFromRow(row);
                 $ummu.url.setParamFromObject(row);
                 app.views.setRow_toForm(row);
-
-                // console.log(ummu)
             },
 
             columnDefs: function() {
                 return [
-                    {
-                        targets: 0,
-                        orderable: false,
-                        width: '40px',
-                        render: DataTable.render.select(),
-                    },
-                    {
-                        targets: 1,
-                        orderable: true,
-                        width: '50px',
-                        class: 'text-center',
-                    }
-                    // { 
-                    //     targets: [26,27], 
-                    //     visible: false 
-                    // },
+                    { targets: 0, orderable: false, width: '40px', render: DataTable.render.select() },
+                    { targets: 1, orderable: true, width: '50px', class: 'text-center' }
                 ];
             },
 
             on_reload_params: function (d) {
-                // // filter wajib
-                // d.date_from = $("#date_from").val() || "";
-                // d.date_to   = $("#date_to").val()   || "";
-
-                // filter opsional
                 var vessel_id = $("#form_filter #vessel_id").data('id');
                 if (vessel_id) d.vessel_id = vessel_id;
 
                 var rank_id = $("#form_filter #rank_id").data('id');
                 if (rank_id) d.rank_id = rank_id;
-
-                // // filter dari modal_filter (via localStorage)
-                // var lcFrom = localStorage.getItem("date_from");
-                // var lcTo   = localStorage.getItem("date_to");
-                // if (lcFrom) d.date_from = lcFrom;
-                // if (lcTo)   d.date_to   = lcTo;
             },
         },
     },
@@ -649,7 +200,6 @@ $(document).ready(function () {
     let currentIjo   = null;
     let currentRows  = [];
     let waReportText = '';
-
     let currentFormat = 'DMS';
 
     // ==================== INIT ====================
@@ -666,13 +216,10 @@ $(document).ready(function () {
         dropdownParent: $('#timesheetModal')
     });
 
-    // FIX #5: tunggu IJO list selesai dulu, baru load activities + auto-select URL
     loadIjoList(function () {
         loadActivities();
     });
 
-    // FIX #1: binding pakai wrapper, bukan langsung handleIjoChange
-    // FIX #4: tambahkan juga handler 'change' sebagai fallback programmatic trigger
     $('#ijoSelect')
         .on('select2:select', function (e) {
             handleIjoChange(e.params.data.id);
@@ -682,7 +229,6 @@ $(document).ready(function () {
         })
         .on('change', function () {
             const v = $(this).val();
-            // hanya trigger kalau beda dari currentIjo (hindari double-call dari select2:select)
             if (v && (!currentIjo || String(currentIjo.id) !== String(v))) {
                 handleIjoChange(v);
             } else if (!v && currentIjo) {
@@ -750,7 +296,6 @@ $(document).ready(function () {
     });
 
     $('#btnReset').on('click', resetForm);
-
     $('#btnSubmitForm').on('click', function() { submitTimesheet('submit'); });
 
     // ==================== TAMBAH BARU ====================
@@ -792,7 +337,7 @@ $(document).ready(function () {
         else window.open('https://web.whatsapp.com/send?text=' + encoded, '_blank');
     });
 
-    // ==================== EXPORT EXCEL (AJAX) ====================
+    // ==================== EXPORT EXCEL ====================
     $('#btnExportExcel').on('click', function () {
         const ijoId = $('#ijoSelect').val();
         if (!ijoId) return alert('Pilih IJO terlebih dahulu!');
@@ -820,9 +365,7 @@ $(document).ready(function () {
                         try {
                             const json = JSON.parse(reader.result);
                             alert('Export gagal: ' + (json.message || 'Unknown error'));
-                        } catch (e) {
-                            alert('Export gagal.');
-                        }
+                        } catch (e) { alert('Export gagal.'); }
                     };
                     reader.readAsText(blob);
                     return;
@@ -842,12 +385,8 @@ $(document).ready(function () {
                 a.remove();
                 window.URL.revokeObjectURL(url);
             },
-            error: function (xhr) {
-                alert('Export gagal: HTTP ' + xhr.status);
-            },
-            complete: function () {
-                $btn.prop('disabled', false).html(origHtml);
-            }
+            error: function (xhr) { alert('Export gagal: HTTP ' + xhr.status); },
+            complete: function () { $btn.prop('disabled', false).html(origHtml); }
         });
     });
 
@@ -897,7 +436,6 @@ $(document).ready(function () {
         return d && d !== '0000-00-00' && !d.startsWith('0000');
     }
 
-    // FIX #3: helper untuk ambil ijo_id dari URL dengan guard $ummu
     function getUrlIjoId() {
         if (window.$ummu && $ummu.url && typeof $ummu.url.getParam === 'function') {
             return $ummu.url.getParam('ijo_id');
@@ -908,14 +446,11 @@ $(document).ready(function () {
         if (window.$ummu && $ummu.url && typeof $ummu.url.setParam === 'function') {
             $ummu.url.setParam('ijo_id', id);
         }
-        // fallback: tidak wajib, kalau $ummu tidak ada, biarkan
     }
 
-    // ==================== PILIH IJO (DEFENSIVE) ====================
-    // FIX #2: ekspos ke window supaya bisa dipanggil dari mana saja
+    // ==================== PILIH IJO ====================
     window.handleIjoChange = function (id) {
         const $sel = $('#ijoSelect');
-        // FIX #1: pakai assignment, bukan const redeclare
         if (id === undefined) id = $sel.val();
 
         const urlIjoId = getUrlIjoId();
@@ -929,11 +464,10 @@ $(document).ready(function () {
             currentIjo = null;
             $('#ijoInfoCard, #listCard').hide();
             $('#ijoMetaBadges').empty();
-            $('#timesheetList').html('<tr><td colspan="11" class="text-center text-muted py-4"><i class="fas fa-inbox fa-2x d-block mb-2"></i>Pilih IJO terlebih dahulu</td></tr>');
+            $('#timesheetList').html('<tr><td colspan="12" class="text-center text-muted py-4"><i class="fas fa-inbox fa-2x d-block mb-2"></i>Pilih IJO terlebih dahulu</td></tr>');
             return;
         }
 
-        // FIX #6: pakai .data() sebagai primary, fallback ke attr
         const $opt = $sel.find('option:selected');
         let dataIjo = $opt.data('ijo');
 
@@ -950,12 +484,11 @@ $(document).ready(function () {
         }
 
         if (!dataIjo) {
-            console.error('[IJO] data IJO tidak ditemukan pada option. Cek apakah option punya .data("ijo").');
+            console.error('[IJO] data IJO tidak ditemukan pada option.');
             alert('Data IJO tidak ditemukan. Coba reload halaman.');
             return;
         }
 
-        // kalau dataIjo ternyata string (dari attr), parse
         if (typeof dataIjo === 'string') {
             try { dataIjo = JSON.parse(dataIjo); }
             catch (e) {
@@ -993,8 +526,6 @@ $(document).ready(function () {
 
         $('#clientLabel').text(ijo.client_name || '-');
         $('#spalLabel').text(ijo.spal_number || '-');
-
-        // console.log(ijo.type)
 
         if (ijo.type == 'tc') {
             $('#form_rute').removeClass('collapse');
@@ -1054,7 +585,7 @@ $(document).ready(function () {
 
         $ummu.showLoader('Mengambil data...');
 
-        $('#timesheetList').html('<tr><td colspan="11" class="text-center py-4"><i class="fas fa-spinner fa-spin"></i> Memuat...</td></tr>');
+        $('#timesheetList').html('<tr><td colspan="12" class="text-center py-4"><i class="fas fa-spinner fa-spin"></i> Memuat...</td></tr>');
 
         $.ajax({
             url: `${BASE_URL}/show?${qs}`,
@@ -1063,7 +594,7 @@ $(document).ready(function () {
             success: function(res) {
                 $ummu.hideLoader();
                 if (!res.status) {
-                    $('#timesheetList').html('<tr><td colspan="11" class="text-center text-danger py-4">Gagal memuat data / Data tidak ditemukan.</td></tr>');
+                    $('#timesheetList').html('<tr><td colspan="12" class="text-center text-danger py-4">Gagal memuat data / Data tidak ditemukan.</td></tr>');
                     return;
                 }
                 currentRows = res.rows || [];
@@ -1072,9 +603,21 @@ $(document).ready(function () {
             },
             error: function() {
                 $ummu.hideLoader();
-                $('#timesheetList').html('<tr><td colspan="11" class="text-center text-danger py-4">Gagal menghubungi server.</td></tr>');
+                $('#timesheetList').html('<tr><td colspan="12" class="text-center text-danger py-4">Gagal menghubungi server.</td></tr>');
             }
         });
+    }
+
+    // ==================== FORMAT CARGO CELL ====================
+    function formatCargoCell(t) {
+        if (!t.cargo_percent && !t.cargo_total && !t.cargo_bag && !t.cargo_volume && !t.cargo_weight) return '-';
+        const parts = [];
+        if (t.cargo_percent) parts.push(parseFloat(t.cargo_percent).toFixed(2) + '%');
+        if (t.cargo_total)   parts.push(parseFloat(t.cargo_total).toLocaleString('id-ID') + ' ' + (t.cargo_unit || ''));
+        if (t.cargo_bag)     parts.push(parseInt(t.cargo_bag).toLocaleString('id-ID') + ' ' + (t.cargo_bag_unit || 'BAG'));
+        if (t.cargo_volume)  parts.push(parseFloat(t.cargo_volume).toLocaleString('id-ID') + ' ' + (t.cargo_volume_unit || ''));
+        if (t.cargo_weight)  parts.push(parseFloat(t.cargo_weight).toLocaleString('id-ID') + ' ' + (t.cargo_weight_unit || ''));
+        return parts.join(' / ');
     }
 
     function renderTimesheetTable(rows) {
@@ -1083,7 +626,7 @@ $(document).ready(function () {
         $('#countDisplay').text(rows.length);
 
         if (rows.length === 0) {
-            $tbody.html('<tr><td colspan="11" class="text-center text-muted py-4"><i class="fas fa-inbox fa-2x d-block mb-2"></i>Belum ada data timesheet untuk IJO ini</td></tr>');
+            $tbody.html('<tr><td colspan="12" class="text-center text-muted py-4"><i class="fas fa-inbox fa-2x d-block mb-2"></i>Belum ada data timesheet untuk IJO ini</td></tr>');
             return;
         }
 
@@ -1113,6 +656,7 @@ $(document).ready(function () {
                     <td>${t.distance_nm ? parseFloat(t.distance_nm).toFixed(2)+' NM' : '-'}</td>
                     <td class="text-nowrap">${etaText}</td>
                     <td><small>${escapeHtml(t.remarks || '-')}</small></td>
+                    <td><small>${escapeHtml(formatCargoCell(t))}</small></td>
                     <td><span class="badge badge-${badge} status-badge">${ucfirst(t.status || 'draft')}</span></td>
                     <td class="text-center text-nowrap">
                         <button class="btn btn-sm btn-outline-info btn-detail" data-id="${t.id}" title="Detail"><i class="fas fa-eye"></i></button>
@@ -1159,7 +703,6 @@ $(document).ready(function () {
                     rows.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
                     rows.forEach(r => {
                         const name = (r.name || '').trim();
-                        // const label = r.kode ? `${name} [${r.kode}]` : name;
                         const label = r.kode ? `${name}` : name;
                         $sel.append(`<option value="${r.id}" data-name="${name}" data-kode="${r.kode || ''}">${label}</option>`);
                     });
@@ -1167,12 +710,11 @@ $(document).ready(function () {
                 }
                 $sel.trigger('change.select2');
 
-                // FIX #4 & #5: auto-select ijo dari URL (list IJO sudah selesai load)
                 const ijoId = getUrlIjoId();
                 if (ijoId) {
                     const exists = $('#ijoSelect option[value="' + ijoId + '"]').length > 0;
                     if (exists) {
-                        $('#ijoSelect').val(ijoId).trigger('change');  // akan trigger handler 'change'
+                        $('#ijoSelect').val(ijoId).trigger('change');
                     } else {
                         console.warn('[IJO] ijo_id dari URL tidak ada di daftar:', ijoId);
                     }
@@ -1237,7 +779,11 @@ $(document).ready(function () {
         $('#coordStatus').removeClass('success error')
             .html('<i class="fas fa-info-circle mr-1"></i>Klik "GPS" untuk mengambil titik otomatis, atau ketik manual.');
 
-        // FIX #10: pakai format lokal, bukan toISOString() (hindari shift timezone)
+        // reset cargo form
+        $('#form_total_cargo_wrap').hide();
+        $('#cargoActivityHint').text('');
+        resetCargoFields();
+
         const now = new Date();
         const yyyy = now.getFullYear();
         const mm   = String(now.getMonth() + 1).padStart(2, '0');
@@ -1288,7 +834,13 @@ $(document).ready(function () {
             return;
         }
 
-        const formData = $form.serializeArray();
+        let formData = $form.serializeArray();
+
+        // Filter field cargo jika form cargo tidak visible
+        if (!$('#form_total_cargo_wrap').is(':visible')) {
+            formData = formData.filter(item => !item.name.startsWith('cargo_') && item.name !== 'total_cargo');
+        }
+
         formData.push({ name: 'activity_name', value: activityName });
         formData.push({ name: 'activity_kode', value: activityKode });
         formData.push({ name: 'save_as', value: saveAs });
@@ -1364,6 +916,7 @@ $(document).ready(function () {
             $('input[name="distance_nm"]').val(d.distance_nm || '');
             $('input[name="speed_knot"]').val(d.speed_knot || '');
             $('textarea[name="remarks"]').val(d.remarks || '');
+            $('input[name="rute"]').val(d.rute || '');
 
             if (d.eta_date) $('#etaDate').val(d.eta_date);
             if (d.eta_time) {
@@ -1388,6 +941,22 @@ $(document).ready(function () {
             }
 
             $('#activitySelect').val(d.activity_id).trigger('change');
+
+            // ===== Populate cargo fields =====
+            $('#cargoPercent').val(d.cargo_percent != null ? parseFloat(d.cargo_percent) : '');
+            $('#cargoTotal').val(d.cargo_total != null ? parseFloat(d.cargo_total) : '');
+            $('#cargoUnit').val(d.cargo_unit || '');
+            $('#cargoTotalUnitLabel').text(d.cargo_unit || '-');
+            $('#cargoBag').val(d.cargo_bag != null ? parseInt(d.cargo_bag) : '');
+            $('#cargoBagUnit').val(d.cargo_bag_unit || 'BAG');
+            $('#cargoVolume').val(d.cargo_volume != null ? parseFloat(d.cargo_volume) : '');
+            $('#cargoVolumeUnit').val(d.cargo_volume_unit || 'M3');
+            $('#cargoWeight').val(d.cargo_weight != null ? parseFloat(d.cargo_weight) : '');
+            $('#cargoWeightUnit').val(d.cargo_weight_unit || 'TON');
+            $('#cargoRemarks').val(d.cargo_remarks || '');
+
+            // pastikan toggle state konsisten (kalau activity tidak memicu cargo, form tetap hide)
+            toggleCargoForm($('#activitySelect option:selected').data('name') || '');
 
             if (d.latitude !== null && d.longitude !== null) {
                 setCoordinates(parseFloat(d.latitude).toFixed(6), parseFloat(d.longitude).toFixed(6), d.coord_source || 'manual');
@@ -1417,6 +986,7 @@ $(document).ready(function () {
             const d = res.rows[0];
             const etaText = (d.eta_date || d.eta_time) ? `${d.eta_date || '-'} ${d.eta_time || ''}`.trim() : '-';
             const coordText = formatCoordForWA(d.latitude, d.longitude, d.coord_format || 'DMS');
+            const cargoText = formatCargoCell(d);
             const msg = `
                 ID           : ${d.id}
                 Tanggal      : ${d.activity_date}
@@ -1429,6 +999,7 @@ $(document).ready(function () {
                 Speed (knot) : ${d.speed_knot || '-'}
                 ETA          : ${etaText}
                 Cuaca        : ${d.weather_condition || '-'}
+                Cargo        : ${cargoText}
                 Keterangan   : ${d.remarks || '-'}
                 Status       : ${d.status}
             `;
@@ -1571,7 +1142,6 @@ $(document).ready(function () {
     }
 
     // ==================== LOAD IJO LIST ====================
-    // FIX #5: tambah parameter onDone callback
     function loadIjoList(onDone) {
         const $sel = $('#ijoSelect');
         $sel.empty().append('<option value="">-- Memuat IJO... --</option>');
@@ -1611,7 +1181,6 @@ $(document).ready(function () {
                     $('#ijoHint').html(
                         `<i class="fas fa-info-circle mr-1"></i>${rows.length} IJO tersedia — pilih untuk menampilkan timesheet.`
                     );
-
                     $('#ijoLoadingText').text(`${rows.length} IJO berhasil dimuat.`);
                 } else {
                     $sel.empty().append('<option value="">-- Gagal memuat IJO --</option>');
@@ -1663,7 +1232,7 @@ $(document).ready(function () {
                         }else{
                             var label = `${r.number || ('ID '+r.id)} — ${tug} / ${barge} (${load} → ${disc})`;
                         }
-                        
+
                         const $option = $('<option>').val(r.id).text(label);
                         $option.data('ijo', r);
                         $sel.append($option);
@@ -1673,7 +1242,6 @@ $(document).ready(function () {
                     $('#ijoHint').html(
                         `<i class="fas fa-info-circle mr-1"></i>${rows.length} IJO tersedia — pilih untuk menampilkan timesheet.`
                     );
-
                     $('#ijoLoadingText').text(`${rows.length} IJO berhasil dimuat.`);
                 } else {
                     $sel.empty().append('<option value="">-- Gagal memuat IJO --</option>');
@@ -1694,4 +1262,77 @@ $(document).ready(function () {
             }
         });
     }
+
+    // ==================== TOTAL CARGO LOGIC ====================
+    const CARGO_ACTIVITY_KEYWORDS = [
+        'loading',
+        'complete loading',
+        'discharging',
+        'complete discharge',
+        'discharge',
+        'commence loading',
+        'commence discharge'
+    ];
+
+    function isCargoActivity(activityName) {
+        if (!activityName) return false;
+        const name = activityName.toLowerCase();
+        return CARGO_ACTIVITY_KEYWORDS.some(k => name.includes(k));
+    }
+
+    function toggleCargoForm(activityName) {
+        console.log('[CARGO] toggleCargoForm:', activityName, '→ isCargo?', isCargoActivity(activityName));
+        const $wrap = $('#form_total_cargo_wrap');
+        const $hint = $('#cargoActivityHint');
+
+        if (isCargoActivity(activityName)) {
+            $wrap.slideDown(150);
+            $hint.text('(' + activityName + ')');
+        } else {
+            $wrap.slideUp(150);
+            resetCargoFields();
+            $hint.text('');
+        }
+    }
+
+    function resetCargoFields() {
+        $('#form_total_cargo_wrap').find('input[type="number"], input[type="text"]').val('');
+        $('#cargoUnit').val('');
+        $('#cargoBagUnit').val('BAG');
+        $('#cargoVolumeUnit').val('M3');
+        $('#cargoWeightUnit').val('TON');
+        $('#cargoTotalUnitLabel').text('-');
+    }
+
+    $('#cargoUnit').on('change', function () {
+        const unit = $(this).val();
+        $('#cargoTotalUnitLabel').text(unit || '-');
+    });
+
+    // Auto-calc percent dari bag/total jika kapasitas diketahui dari IJO
+    function autoCalcCargoPercent() {
+        if (!currentIjo) return;
+        const capacity = parseFloat(currentIjo.tonnage || currentIjo.qty || 0);
+        if (!capacity) return;
+
+        const total = parseFloat($('#cargoTotal').val()) || 0;
+        const bag   = parseFloat($('#cargoBag').val()) || 0;
+
+        let actual = total;
+        if (!actual && bag && $('#cargoUnit').val() === 'BAG') actual = bag;
+
+        if (actual && capacity) {
+            const pct = (actual / capacity) * 100;
+            $('#cargoPercent').val(Math.min(pct, 100).toFixed(2));
+        }
+    }
+    $(document).on('input', '#cargoTotal, #cargoBag', autoCalcCargoPercent);
+    $(document).on('change', '#cargoUnit', autoCalcCargoPercent);
+
+    // Bind ke event change pada dropdown Activity
+    $(document).on('change', '#activitySelect', function () {
+        const $opt = $(this).find('option:selected');
+        const name = ($opt.data('name') || $opt.text() || '').trim();
+        toggleCargoForm(name);
+    });
 });

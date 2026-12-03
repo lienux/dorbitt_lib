@@ -15,7 +15,7 @@ class CrewController extends ResourceController
 {
     public function __construct()
     {
-        $this->pathAPI = "api/crewing/ms-crew";
+        $this->pathAPI = "api/crewing/ms_crew";
         $this->moduleKodeAPI = "ms_crew";
         $this->module_kode = 'ms_crew';
         $this->dir_view = 'pages/'. $this->module_kode .'/';

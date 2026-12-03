@@ -76,7 +76,6 @@ class TimeSheetController extends ResourceController
                     "active" => "active"
                 ]
             ],
-            // 'pager'         => $this->timesheetModel->pager,
             'pager'         => [],
             'filters'       => $filters,
             'cuaca'         => $this->dorbitt->table('voyage_condition')->where('category', 'Cuaca')->get()->getResultArray()
@@ -103,7 +102,6 @@ class TimeSheetController extends ResourceController
             "status"    => $status,
             "date_from" => $date_from,
             "date_to"   => $date_to
-            // "where"     => ["type_id", "1"],
         ]);
 
         $urlParams = $this->cH->payload_http_build_query($payload);
@@ -122,9 +120,72 @@ class TimeSheetController extends ResourceController
         ];
 
         $builder = $this->cH->ummu2($params);
-        // $builder = $urlParams;
 
         return $this->respond($builder, 200);
+    }
+
+    /**
+     * ✅ TAMBAH: Helper parsing & sanitasi field cargo dari POST.
+     * Dipakai di create() dan update().
+     */
+    private function buildCargoPayload(array $post): array
+    {
+        // Deteksi apakah activity termasuk cargo (sinkron dengan JS)
+        $activityName = strtolower(trim($post['activity_name'] ?? ''));
+        $keywords = [
+            'loading', 'complete loading', 'discharging',
+            'complete discharge', 'discharge',
+            'commence loading', 'commence discharge',
+        ];
+        $isCargoActivity = false;
+        foreach ($keywords as $kw) {
+            if ($activityName !== '' && strpos($activityName, $kw) !== false) {
+                $isCargoActivity = true;
+                break;
+            }
+        }
+
+        // Jika bukan activity cargo, kosongkan semua field cargo.
+        // Ini penting untuk mode EDIT: ketika user mengganti activity
+        // dari "LOADING" ke "WAITING BUNKER", cargo lama otomatis null.
+        if (!$isCargoActivity) {
+            return [
+                'cargo_total'       => null,
+                'cargo_unit'        => null,
+                'cargo_percent'     => null,
+                'cargo_bag'         => null,
+                'cargo_bag_unit'    => null,
+                'cargo_volume'      => null,
+                'cargo_volume_unit' => null,
+                'cargo_weight'      => null,
+                'cargo_weight_unit' => null,
+                'cargo_remarks'     => null,
+            ];
+        }
+
+        $num = function ($v) {
+            return (isset($v) && $v !== '' && is_numeric($v)) ? (float) $v : null;
+        };
+        $int = function ($v) {
+            return (isset($v) && $v !== '' && is_numeric($v)) ? (int) $v : null;
+        };
+        $str = function ($v, $max = 255) {
+            if (!isset($v) || $v === '') return null;
+            return mb_substr(trim((string) $v), 0, $max);
+        };
+
+        return [
+            'cargo_total'       => $num($post['cargo_total']       ?? null),
+            'cargo_unit'        => $str($post['cargo_unit']        ?? null, 20),
+            'cargo_percent'     => $num($post['cargo_percent']     ?? null),
+            'cargo_bag'         => $int($post['cargo_bag']         ?? null),
+            'cargo_bag_unit'    => $str($post['cargo_bag_unit']    ?? null, 20),
+            'cargo_volume'      => $num($post['cargo_volume']      ?? null),
+            'cargo_volume_unit' => $str($post['cargo_volume_unit'] ?? null, 20),
+            'cargo_weight'      => $num($post['cargo_weight']      ?? null),
+            'cargo_weight_unit' => $str($post['cargo_weight_unit'] ?? null, 20),
+            'cargo_remarks'     => $str($post['cargo_remarks']     ?? null),
+        ];
     }
 
     public function create()
@@ -165,9 +226,12 @@ class TimeSheetController extends ResourceController
             'eta_time'          => !empty($post['eta_time']) ? $post['eta_time'] : null,
             'eta_remarks'       => $post['eta_remarks'] ?? null,
             'status'            => 'submitted',
-            'rute'              => $post['rute'],
+            'rute'              => $post['rute'] ?? null,
             'rejection_reason'  => null,
         ];
+
+        // ✅ TAMBAH: field cargo (hanya terisi jika activity = loading/discharging)
+        $payload = array_merge($payload, $this->buildCargoPayload($post));
 
         $params = [
             "path"          => "api/". $this->module_kode,
@@ -177,7 +241,6 @@ class TimeSheetController extends ResourceController
         ];
 
         $builder = $this->cH->ummu2($params);
-        // $builder = $post;
 
         return $this->respond($builder, 200);
     }
@@ -220,67 +283,14 @@ class TimeSheetController extends ResourceController
             'eta_time'          => !empty($post['eta_time']) ? $post['eta_time'] : null,
             'eta_remarks'       => $post['eta_remarks'] ?? null,
             'status'            => 'submitted',
+            'rute'              => $post['rute'] ?? null, // ✅ UPDATE: dulu tidak ada di update()
             'rejection_reason'  => null,
         ];
 
-        // // ✅ TAMBAH: cek duplikat saat update (exclude record ini sendiri)
-        // if ($this->timesheetModel->isDuplicate(
-        //     $oa2_employee->id,
-        //     $data['activity_date'],
-        //     $data['activity_time'],
-        //     (int) $id
-        // )) {
-        //     return $this->response->setJSON([
-        //         'status'  => false,
-        //         'message' => 'Sudah ada timesheet lain di tanggal & jam yang sama.',
-        //     ])->setStatusCode(409);
-        // }
-
-        // if (!$this->timesheetModel->update($id, $data)) {
-        //     return $this->response->setJSON([
-        //         'status'  => false,
-        //         'message' => 'Gagal update.',
-        //         'errors'  => $this->timesheetModel->errors(),
-        //     ])->setStatusCode(422);
-        // }
-
-        // return $this->response->setJSON(['status' => true, 'message' => 'Timesheet berhasil diupdate.']);
-
-
-
-
-        // $ijo_id = $this->request->getPost('ijo_id');
-        // $ijo_number = $this->request->getPost('ijo_number');
-        // $vessel_id = $this->request->getPost('vessel_id');
-        // $vessel_name = $this->request->getPost('vessel_name');
-        // $barge_id = $this->request->getPost('barge_id');
-        // $barge_name = $this->request->getPost('barge_name');
+        // ✅ TAMBAH: field cargo (hanya terisi jika activity = loading/discharging)
+        $data = array_merge($data, $this->buildCargoPayload($post));
 
         $payload = $data;
-        // $payload = [
-        //     "si_id" => $this->request->getPost('si_id'),
-        //     "tgl" => $this->request->getPost('tgl_surat'),
-        //     "number" => $this->request->getPost('nomor_surat'),
-        //     "price" => str_replace(['.', ','], ['', '.'], $this->request->getPost('biaya_angkutan')),
-        //     "kondisi_perjanjian" => $this->request->getPost('kondisi_perjanjian'),
-
-        //     "client_id" => $this->request->getPost('client'),
-        //     "tugboat_id" => $this->request->getPost('tugboat'),
-        //     "barge_id" => $this->request->getPost('barge'),
-        //     "load_type" => $this->request->getPost('load_type'),
-        //     "qty" => str_replace(['.', ','], ['', '.'], $this->request->getPost('qty')),
-        //     "uom_id" => $this->request->getPost('uom_id'),
-
-        //     "loading_availability_date_from" => $this->request->getPost('loading_availability_date_from'),
-        //     "loading_availability_date_to" => $this->request->getPost('loading_availability_date_to'),
-
-        //     "loading_port" => $this->request->getPost('loading_port'),
-        //     "discharge_port" => $this->request->getPost('discharge_port'),
-        // ];
-
-        // if ($upload) {
-        //     $payload = array_merge($upload,$payload);
-        // }
 
         $params = [
             "path"          => "api/". $this->module_kode . '/' . $id,
@@ -290,7 +300,6 @@ class TimeSheetController extends ResourceController
         ];
 
         $builder = $this->cH->ummu2($params);
-        // $builder = $params;
 
         return $this->respond($builder, 200);
     }
@@ -347,8 +356,8 @@ class TimeSheetController extends ResourceController
         $date_to        = $this->request->getGet('date_to');
         $tugboat_name   = $this->request->getGet('tugboat_name');
         $barge_name     = $this->request->getGet('barge_name');
-        $client_name     = $this->request->getGet('client_name');
-        $ijo_type     = $this->request->getGet('ijo_type');
+        $client_name    = $this->request->getGet('client_name');
+        $ijo_type       = $this->request->getGet('ijo_type');
         $rows           = [];
 
         $payload = $this->umHelp->dt_payload2();
@@ -358,7 +367,6 @@ class TimeSheetController extends ResourceController
                 "to"    => ""
             ],
             "selects"   => "*",
-            // "limitAll"  => $limitAll,
             "ijo_id"    => $ijo_id,
             "date_from" => $date_from,
             "date_to"   => $date_to,
@@ -376,14 +384,12 @@ class TimeSheetController extends ResourceController
         ];
 
         $builder = $this->cH->ummu2($params);
-        // $builder = $params;
 
         $rows = $builder->rows;
 
         $meta = [
             'tugboat_name' => $tugboat_name ?? '',
             'barge_name'   => $barge_name ?? '',
-            // 'pic_name'     => $crew->pic_name ?? '',
             'client_name'  => $client_name ?? '',
             'ijo_type'     => $ijo_type ?? '',
         ];
@@ -401,11 +407,10 @@ class TimeSheetController extends ResourceController
 
     public function latestCoordinate()
     {
-        $crewId = session()->get('crew_id'); // sesuaikan dengan session Anda
-        $ijoId = session()->get('crew')->ijo_id; // sesuaikan dengan session Anda
-        
+        $crewId = session()->get('crew_id');
+        $ijoId = session()->get('crew')->ijo_id;
+
         $row = $this->timesheetModel
-            // ->where('crew_id', $crewId)
             ->where('ijo_id', $ijoId)
             ->where('latitude !=', null)
             ->where('longitude !=', null)
@@ -413,11 +418,11 @@ class TimeSheetController extends ResourceController
             ->orderBy('activity_time', 'DESC')
             ->orderBy('id', 'DESC')
             ->first();
-        
+
         if (!$row) {
             return $this->response->setJSON(['status' => false, 'message' => 'Tidak ada koordinat.']);
         }
-        
+
         return $this->response->setJSON([
             'status' => true,
             'data' => [
@@ -428,6 +433,20 @@ class TimeSheetController extends ResourceController
                 'activity_date'=> $row['activity_date'],
             ]
         ]);
+    }
+
+    /**
+     * ✅ TAMBAH: Helper format cargo untuk export Excel.
+     */
+    private function formatCargoCell($r): string
+    {
+        $parts = [];
+        if (!empty($r->cargo_percent)) $parts[] = number_format((float)$r->cargo_percent, 2) . '%';
+        if (!empty($r->cargo_total))   $parts[] = number_format((float)$r->cargo_total, 2, ',', '.') . ' ' . ($r->cargo_unit ?? '');
+        if (!empty($r->cargo_bag))     $parts[] = number_format((float)$r->cargo_bag, 0, ',', '.') . ' ' . ($r->cargo_bag_unit ?? 'BAG');
+        if (!empty($r->cargo_volume))  $parts[] = number_format((float)$r->cargo_volume, 3, ',', '.') . ' ' . ($r->cargo_volume_unit ?? '');
+        if (!empty($r->cargo_weight))  $parts[] = number_format((float)$r->cargo_weight, 3, ',', '.') . ' ' . ($r->cargo_weight_unit ?? '');
+        return $parts ? implode(' / ', $parts) : '-';
     }
 
     public function exportExcel()
@@ -467,7 +486,6 @@ class TimeSheetController extends ResourceController
         ];
 
         $builder = $this->cH->ummu2($params);
-        // $builder = $params;
 
         $rows = $builder->rows;
 
@@ -483,23 +501,25 @@ class TimeSheetController extends ResourceController
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Timesheet');
 
-        $sheet->mergeCells('A1:J1');
+        // ✅ UPDATE: range merge diperluas ke K (tambah kolom Cargo)
+        $sheet->mergeCells('A1:K1');
         $sheet->setCellValue('A1', 'LAPORAN TIMESHEET');
-        $sheet->mergeCells('A2:J2');
+        $sheet->mergeCells('A2:K2');
         $sheet->setCellValue('A2', 'IJO: ' . ($rows[0]->ijo_number ?? '-') . ' | Client: ' . ($rows[0]->j_client_name ?? '-'));
-        $sheet->mergeCells('A3:J3');
+        $sheet->mergeCells('A3:K3');
         $sheet->setCellValue('A3', 'Tugboat: ' . ($rows[0]->j_tugboat_name ?? '-') . ' | Barge: ' . ($rows[0]->j_barge_name ?? '-'));
 
-        $sheet->getStyle('A1:J1')->getFont()->setBold(true)->setSize(14);
-        $sheet->getStyle('A1:J3')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A1:K1')->getFont()->setBold(true)->setSize(14);
+        $sheet->getStyle('A1:K3')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
 
-        $headers = ['No','Tanggal','Jam','Activity','Lokasi / Posisi','Koordinat','Speed (Knot)','Jarak (NM)','ETA','Status'];
+        // ✅ UPDATE: tambah header "Cargo", Status geser ke K
+        $headers = ['No','Tanggal','Jam','Activity','Lokasi / Posisi','Koordinat','Speed (Knot)','Jarak (NM)','ETA','Cargo','Status'];
         $col = 'A';
         foreach ($headers as $h) {
             $sheet->setCellValue($col . '5', $h);
             $col++;
         }
-        $sheet->getStyle('A5:J5')->applyFromArray([
+        $sheet->getStyle('A5:K5')->applyFromArray([
             'font'      => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
             'fill'      => ['fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID, 'startColor' => ['rgb' => '4472C4']],
             'alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER],
@@ -523,15 +543,18 @@ class TimeSheetController extends ResourceController
             $sheet->setCellValue('G'.$rowNum, $r->speed_knot ?? 0);
             $sheet->setCellValue('H'.$rowNum, $r->distance_nm ?? 0);
             $sheet->setCellValue('I'.$rowNum, $eta);
-            $sheet->setCellValue('J'.$rowNum, ucfirst($r->status ?? '-'));
+            $sheet->setCellValue('J'.$rowNum, $this->formatCargoCell($r));   // ✅ Cargo
+            $sheet->setCellValue('K'.$rowNum, ucfirst($r->status ?? '-'));    // ✅ Status geser ke K
             $rowNum++;
         }
 
         $lastRow = $rowNum - 1;
-        $sheet->getStyle("A5:J{$lastRow}")->applyFromArray([
+        // ✅ UPDATE: border A5:K
+        $sheet->getStyle("A5:K{$lastRow}")->applyFromArray([
             'borders' => ['allBorders' => ['borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN]],
         ]);
-        foreach (range('A','J') as $c) $sheet->getColumnDimension($c)->setAutoSize(true);
+        // ✅ UPDATE: autosize A..K
+        foreach (range('A','K') as $c) $sheet->getColumnDimension($c)->setAutoSize(true);
         $sheet->freezePane('A6');
 
         // ============ SAVE KE TEMP FILE (untuk AJAX download) ============
@@ -546,7 +569,6 @@ class TimeSheetController extends ResourceController
         $spreadsheet->disconnectWorksheets();
         unset($spreadsheet);
 
-        // response()->download() -> CI4 kirim header Content-Disposition
         return $this->response->download($tmpPath, null)
             ->setFileName($filename);
     }
