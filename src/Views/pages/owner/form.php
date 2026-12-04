@@ -1,41 +1,48 @@
-<div class="form-row">
-    <div class="form-group col-md-4">
-        <label class="font-weight-bold">Kode Owner <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" placeholder="Contoh: OWN-001" required>
-    </div>
-    <div class="form-group col-md-8">
-        <label class="font-weight-bold">Nama Perusahaan / Owner <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" placeholder="Masukkan nama resmi perusahaan" required>
-    </div>
-    </div>
-
-    <div class="form-row">
-    <div class="form-group col-md-6">
-        <label class="font-weight-bold">Nama Person In Charge (PIC)</label>
-        <input type="text" class="form-control" placeholder="Nama penanggung jawab">
-    </div>
-    <div class="form-group col-md-6">
-        <label class="font-weight-bold">Status Kontak</label>
-        <select class="form-control">
-            <option value="Aktif">Aktif</option>
-            <option value="Non-Aktif">Non-Aktif</option>
-        </select>
+<!-- Form -->
+<div id="form_input"> 
+    <div class="row">
+        <div class="col">
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Nama Perusahaan / Owner<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <input type="text" name="name" id="name" class="form-control form-control-sm" required disabled>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Phone Number</label>
+                <div class="col-sm-9">
+                    <input type="text" name="phone" id="phone" class="form-control form-control-sm" required disabled>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Email</span></label>
+                <div class="col-sm-9">
+                    <input type="email" name="email" id="email" class="form-control form-control-sm" required disabled>
+                </div>
+            </div>
+            <div class="row mb-2">
+                <label class="col-sm-3 col-form-label">Address</label>
+                <div class="col-sm-9">
+                    <textarea type="text" id="address" class="form-control form-control-sm" required disabled></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Nama PIC<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <input type="text" name="pic" id="pic" class="form-control form-control-sm" required disabled>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Status Kontak<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <select class="form-control form-control-sm endis" id="status" required disabled>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Nonaktif">Non-Aktif</option>
+                    </select>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
-
-<div class="form-row">
-    <div class="form-group col-md-6">
-        <label class="font-weight-bold">No. Telepon <span class="text-danger">*</span></label>
-        <input type="tel" class="form-control" placeholder="Nomor telepon kantor / HP" required>
-    </div>
-    <div class="form-group col-md-6">
-        <label class="font-weight-bold">Email</label>
-        <input type="email" class="form-control" placeholder="email@perusahaan.com">
-    </div>
-</div>
-
-<div class="form-group">
-    <label class="font-weight-bold">Alamat Perusahaan</label>
-    <textarea class="form-control" rows="3" placeholder="Alamat lengkap lokasi kantor..."></textarea>
-</div>
-

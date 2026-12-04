@@ -27,7 +27,7 @@ class OwnerController extends ResourceController
 
     public function __construct()
     {
-        $this->pathAPI = "api/ms-owner";
+        $this->pathAPI = "api/master-data/owner";
         $this->moduleKodeAPI = "owner";
         $this->module_kode = 'owner';
         $this->dir_view = 'pages/'. $this->module_kode .'/';
@@ -62,14 +62,14 @@ class OwnerController extends ResourceController
                     "active" => "active"
                 ]
             ],
-            'page_content_title' => '<div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h3 class="text-primary mb-0">
-                        <i class="fas fa-building mr-2"></i>Master Owner
-                    </h3>
-                    <small class="text-muted">Kelola data pemilik kapal / vessel owner</small>
-                </div>
-            </div>',
+            // 'page_content_title' => '<div class="d-flex justify-content-between align-items-center mb-4">
+            //     <div>
+            //         <h3 class="text-primary mb-0">
+            //             <i class="fas fa-building mr-2"></i>Master Owner
+            //         </h3>
+            //         <small class="text-muted">Kelola data pemilik kapal / vessel owner</small>
+            //     </div>
+            // </div>',
         ];
         return view($this->vH->ummuViewPartialIndex(), $data);
     }
@@ -97,24 +97,21 @@ class OwnerController extends ResourceController
 
     public function create()
     {
-        $getVar = $this->request->getVar();
-        $file = $this->request->getFile('crew_document_pdf');
-        $fileName = null;
-        $ifleUrl = null;
+        $name = $this->request->getVar('name');
+        $phone_number = $this->request->getVar('phone_number');
+        $email = $this->request->getVar('email');
+        $address = $this->request->getVar('address');
+        $pic = $this->request->getVar('pic');
+        $status = $this->request->getVar('status');
 
-        // Proses save file
-        $upload = $this->fileH->upload2($file);
-        if ($upload['status'] == true) {
-            $fileName = $upload['originalName'];
-            $ifleUrl = $upload['fileUrl'];
-        }
-
-        $fileUpload = [
-            "file_name" => $fileName, 
-            "file_url" => $ifleUrl
+        $payload = [
+            "nama_owner" => $name,
+            "telepon" => $phone_number,
+            "email" => $email,
+            "alamat" => $address,
+            "penanggung_jawab" => $pic,
+            "status" => $status,
         ];
-
-        $payload = [...$getVar, ...$fileUpload];
 
         $params = [
             "path" => $this->pathAPI,
@@ -124,17 +121,27 @@ class OwnerController extends ResourceController
         ];
 
         // $builder = $this->cH->ummu2($params);
+        $builder = $params;
 
-        return $this->respond($params, 200);
+        return $this->respond($builder, 200);
     }
 
     public function update($id = null)
     {
+        $name = $this->request->getVar('name');
+        $phone_number = $this->request->getVar('phone_number');
+        $email = $this->request->getVar('email');
+        $address = $this->request->getVar('address');
+        $pic = $this->request->getVar('pic');
+        $status = $this->request->getVar('status');
+
         $payload = [
-            "type_id" => 1,
-            "name" => $this->request->getPost('name'),
-            "from_id" => $this->request->getPost('from_id'),
-            "to_id" => $this->request->getPost('to_id'),
+            "nama_owner" => $name,
+            "telepon" => $phone_number,
+            "email" => $email,
+            "alamat" => $address,
+            "penanggung_jawab" => $pic,
+            "status" => $status,
         ];
 
         $params = [
@@ -144,7 +151,8 @@ class OwnerController extends ResourceController
             "headers" => $this->cH->headers3($this->module_kode)
         ];
 
-        $builder = $this->cH->ummu2($params);
+        // $builder = $this->cH->ummu2($params);
+        $builder = $params;
 
         return $this->respond($builder, 200);
     }
