@@ -752,4 +752,18 @@ class CurlHelper
 
         return http_build_query($payload);
     }
+
+    public function delete($path, $module_kode)
+    {
+        $params = [
+            "path" => $path,
+            "method" => 'DELETE',
+            "payload" => [],
+            "headers" => $this->headers3($module_kode)
+        ];
+
+        $builder = $this->ummu2($params);
+
+        return $builder;
+    }
 }

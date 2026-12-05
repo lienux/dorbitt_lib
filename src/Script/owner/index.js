@@ -52,6 +52,8 @@ var app = {
                 "address": $("#form_input #address").val(),
                 "pic": $("#form_input #pic").val(),
                 "status": $("#form_input #status").val(),
+                "npwp": $("#form_input #npwp").val(),
+                "type": $("#form_input #type").val(),
             };
 
             const id = $ummu.url.getParam('id');
@@ -117,7 +119,7 @@ var app = {
 
     views: {
         formParams: function () {
-            return $("#name, #address, #email, #phone, #status, #pic");
+            return $("#name, #address, #email, #phone, #status, #pic, #npwp, #type");
         },
 
         setRow_toForm: function(row) {
@@ -127,6 +129,8 @@ var app = {
             $("#email").val(row.email)
             $("#address").val(row.alamat)
             $("#status").val(row.status)
+            $("#npwp").val(row.npwp)
+            $("#type").val(row.tipe_owner)
 
             $ummu.views.setIdentitiyToForm(row)
             $ummu.button.sbBtn_on_showData()
@@ -171,6 +175,14 @@ var app = {
 
                             return html;
                         }
+                    },
+                    { 
+                        title: "Tipe Owner",
+                        data: "tipe_owner"
+                    },
+                    { 
+                        title: "NPWP",
+                        data: "npwp"
                     },
                     { 
                         title: "Status",
