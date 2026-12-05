@@ -3,9 +3,9 @@
     <div class="row">
         <div class="col">
             <div class="row">
-                <label class="col-sm-3 col-form-label">Nama Perusahaan / Owner<span class="text-danger small"> *</span></label>
+                <label class="col-sm-3 col-form-label">Nama Owner<span class="text-danger small"> *</span></label>
                 <div class="col-sm-9">
-                    <input type="text" name="name" id="name" class="form-control form-control-sm" required disabled>
+                    <input type="text" name="name" id="name" class="form-control form-control-sm" placeholder="Nama Perusahaan/Owner" required disabled>
                 </div>
             </div>
             <div class="row">
@@ -29,13 +29,29 @@
         </div>
         <div class="col">
             <div class="row">
+                <label class="col-sm-3 col-form-label">Type<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <select class="form-control form-control-sm endis" id="type" required disabled>
+                        <option value="Internal">Internal</option>
+                        <option value="External/Charter">External/Charter</option>
+                        <option value="Joint Venture">Joint Venture</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-sm-3 col-form-label">NPWP<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <input type="text" name="npwp" id="npwp" class="form-control form-control-sm" required disabled>
+                </div>
+            </div>
+            <div class="row">
                 <label class="col-sm-3 col-form-label">Nama PIC<span class="text-danger small"> *</span></label>
                 <div class="col-sm-9">
                     <input type="text" name="pic" id="pic" class="form-control form-control-sm" required disabled>
                 </div>
             </div>
             <div class="row">
-                <label class="col-sm-3 col-form-label">Status Kontak<span class="text-danger small"> *</span></label>
+                <label class="col-sm-3 col-form-label">Status<span class="text-danger small"> *</span></label>
                 <div class="col-sm-9">
                     <select class="form-control form-control-sm endis" id="status" required disabled>
                         <option value="Aktif">Aktif</option>
