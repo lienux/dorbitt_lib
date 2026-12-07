@@ -20,29 +20,30 @@ var app = {
             $ummu.formatter.number($("#form_input #lightship"), 4);
             $ummu.formatter.number($("#form_input .speed"), 1);
             $ummu.formatter.number($("#form_input .fuelcons"), 3);
+            $ummu.formatter.number($("#form_input #MainEngines, #form_input #AuxiliaryEngines"), 1);
 
             // ============ BARU: Formatter untuk field baru ============
             // Running hours — biasanya integer, 0 desimal
-            $ummu.formatter.number($("#form_input #me_running_hours"), 0);
-            $ummu.formatter.number($("#form_input #ae_running_hours"), 0);
-            $ummu.formatter.number($("#form_input #generator_running_hours"), 0);
+            $ummu.formatter.number($("#form_input #me_running_hours"), 9);
+            $ummu.formatter.number($("#form_input #ae_running_hours"), 9);
+            $ummu.formatter.number($("#form_input #generator_running_hours"), 9);
             // Service interval — jam (integer) & bulan (integer)
-            $ummu.formatter.number($("#form_input #me_service_interval"), 0);
-            $ummu.formatter.number($("#form_input #me_service_interval_month"), 0);
-            $ummu.formatter.number($("#form_input #ae_service_interval"), 0);
-            $ummu.formatter.number($("#form_input #ae_service_interval_month"), 0);
-            $ummu.formatter.number($("#form_input #me_overhaul_interval"), 0);
-            $ummu.formatter.number($("#form_input #oil_change_interval"), 0);
-            $ummu.formatter.number($("#form_input #dry_docking_interval_month"), 0);
+            $ummu.formatter.number($("#form_input #me_service_interval"), 9);
+            $ummu.formatter.number($("#form_input #me_service_interval_month"), 9);
+            $ummu.formatter.number($("#form_input #ae_service_interval"), 9);
+            $ummu.formatter.number($("#form_input #ae_service_interval_month"), 9);
+            $ummu.formatter.number($("#form_input #me_overhaul_interval"), 9);
+            $ummu.formatter.number($("#form_input #oil_change_interval"), 9);
+            $ummu.formatter.number($("#form_input #dry_docking_interval_month"), 9);
             // RH last/next service — integer
-            $ummu.formatter.number($("#form_input #me_last_service_rh"), 0);
-            $ummu.formatter.number($("#form_input #me_next_service_rh"), 0);
-            $ummu.formatter.number($("#form_input #ae_last_service_rh"), 0);
-            $ummu.formatter.number($("#form_input #ae_next_service_rh"), 0);
+            $ummu.formatter.number($("#form_input #me_last_service_rh"), 9);
+            $ummu.formatter.number($("#form_input #me_next_service_rh"), 9);
+            $ummu.formatter.number($("#form_input #ae_last_service_rh"), 9);
+            $ummu.formatter.number($("#form_input #ae_next_service_rh"), 9);
             // Crew capacity — integer
-            $ummu.formatter.number($("#form_input #crew_capacity"), 0);
+            $ummu.formatter.number($("#form_input #crew_capacity"), 9);
             // Bow thruster HP
-            $ummu.formatter.number($("#form_input #bow_thruster_hp"), 0);
+            $ummu.formatter.number($("#form_input #bow_thruster_hp"), 9);
 
             // ============ BARU: Init datepicker untuk semua field date baru ============
             // Panggil ulang agar field baru (yang di-include via PHP) ter-init
@@ -272,13 +273,13 @@ var app = {
             }
 
             if (type_id ) {
-                // if (type_id == 1) {
-                //     var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
-                // }else if (type_id == 2) {
-                //     var payload = {...app.vars.general_information(), ...app.vars.dimension_capacity()}
-                // }else if (type_id == 3) {
-                //     var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.dimension_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
-                // }
+                /*if (type_id == 1) {
+                    var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
+                }else if (type_id == 2) {
+                    var payload = {...app.vars.general_information(), ...app.vars.dimension_capacity()}
+                }else if (type_id == 3) {
+                    var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.dimension_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
+                }*/
 
                 var payload = app.controllers.payload();
 
@@ -372,7 +373,7 @@ var app = {
         payload: function() {
             return {
                 // ============ GENERAL ============
-                "type": $("#form_input #type").val(),
+                "type_id": $("#form_input #type").val(),
                 "kode": $("#form_input #kode").val(),
                 "name": $("#form_input #name").val(),
                 "flag_registry": $("#form_input #flag_registry").val(),
@@ -612,7 +613,7 @@ var app = {
             }
 
             return $var;
-        }
+        },
     },
 
     views: {
@@ -743,12 +744,12 @@ var app = {
             $ummu.views.setIdentitiyToForm(row)
             $ummu.button.sbBtn_on_showData()
 
-            app.views.showHide_form(row.type_id)
+            // app.views.showHide_form(row.type_id)
         },
 
         showHide_form: function(type_id)
         {
-            // Type 1 = Tugboat, Type 2 = Barge, Type 3 = Cargo
+            /*// Type 1 = Tugboat, Type 2 = Barge, Type 3 = Cargo
             var show_machinery  = false;
             var show_tank       = false;
             var show_dimension  = false;
@@ -802,7 +803,7 @@ var app = {
             if (firstActive) {
                 $('#nav-tab-' + firstActive).addClass('active');
                 $('#nav-' + firstActive).addClass('show active');
-            }
+            }*/
         },
     },
 
