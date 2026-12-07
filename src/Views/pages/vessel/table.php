@@ -7,6 +7,7 @@
                 <!-- Kolom tunggal (rowspan 2) -->
                 <th rowspan="2"></th>
                 <th rowspan="2">ID</th>
+                <th rowspan="2">Owner Name</th>
                 <th rowspan="2">Type</th>
                 <th rowspan="2">Kode</th>
                 <th rowspan="2">Name</th>
