@@ -101,84 +101,105 @@ class VesselController extends ResourceController
         return $this->respond($builder, 200);
     }
 
-    private function payload()
+    private function payload(): array
     {
-        $type = $this->request->getVar("type");
-        $kode = $this->request->getVar("kode");
-        $name = $this->request->getVar("name");
-        $flag_registry = $this->request->getVar("flag_registry");
-        $classification = $this->request->getVar("classification");
-        $yearBuild_place = $this->request->getVar("yearBuild_place");//
-        $MainEngines = $this->request->getVar("MainEngines");
-        $BrandMainEngines = $this->request->getVar("BrandMainEngines");
-        $AuxiliaryEngines = $this->request->getVar("AuxiliaryEngines");
-        $BrandAuxiliaryEngines = $this->request->getVar("BrandAuxiliaryEngines");
-        $HorsePower = $this->request->getVar("HorsePower");
-        $lightship = $this->request->getVar("lightship");
-        $propulsion = $this->request->getVar("propulsion");
-        $ServiceSpeed = $this->request->getVar("ServiceSpeed");//
-        $fot = $this->request->getVar("fot");
-        $fwt = $this->request->getVar("fwt");//
-        $loa = $this->request->getVar("loa");
-        $breadth = $this->request->getVar("breadth");
-        $depth = $this->request->getVar("depth");
-        $MaxDraft = $this->request->getVar("MaxDraft");
-        $Sideboard = $this->request->getVar("Sideboard");
-        $GrossTonnage = $this->request->getVar("GrossTonnage");
-        $Deadweight = $this->request->getVar("Deadweight");
-        $DeckStrength = $this->request->getVar("DeckStrength");
-        $NetTonnage = $this->request->getVar("NetTonnage");//
-        $fuelConsumtion_laden_river = $this->request->getVar("fuelConsumtion_laden_river");
-        $fuelConsumtion_laden_sea = $this->request->getVar("fuelConsumtion_laden_sea");
-        $fuelConsumtion_ballast_river = $this->request->getVar("fuelConsumtion_ballast_river");
-        $fuelConsumtion_ballast_sea = $this->request->getVar("fuelConsumtion_ballast_sea");
-        $fuelConsumtion_runningfree = $this->request->getVar("fuelConsumtion_runningfree");
-        $fuelConsumtion_standby = $this->request->getVar("fuelConsumtion_standby");//
-        $speed_laden_river = $this->request->getVar("speed_laden_river");
-        $speed_laden_sea = $this->request->getVar("speed_laden_sea");
-        $speed_ballast_river = $this->request->getVar("speed_ballast_river");
-        $speed_ballast_sea = $this->request->getVar("speed_ballast_sea");
-        $speed_runningfree = $this->request->getVar("speed_runningfree");
+        // 1) Baca dari JSON body (primary) — karena JS kirim application/json
+        $json = $this->request->getJSON(true);
+        
+        // 2) Fallback ke POST (form-urlencoded)
+        if (empty($json)) {
+            $json = $this->request->getPost();
+        }
+        
+        // 3) Fallback ke getVar() (GET/POST/route)
+        if (empty($json)) {
+            $json = [];
+            // cek beberapa field kunci untuk deteksi
+            foreach (['type', 'type_id', 'kode', 'name'] as $test) {
+                $val = $this->request->getVar($test);
+                if ($val !== null) {
+                    $json[$test] = $val;
+                }
+            }
+        }
+        
+        // 4) Kalau masih kosong, log & return
+        if (empty($json)) {
+            log_message('error', '[Dorbitt\VesselController::payload] Semua sumber kosong! Cek JS Content-Type & data format.');
+            return [];
+        }
+        
+        log_message('debug', '[Dorbitt\VesselController::payload] source: ' . 
+            (!empty($json) ? 'OK' : 'EMPTY') . ' | keys: ' . json_encode(array_keys($json)));
+        
+        // 5) Daftar field yang dikenal (whitelist)
+        $fields = [
+            // GENERAL
+            'type', 'type_id', 'kode', 'name', 'flag_registry', 'classification', 'yearBuild_place',
+            'vessel_status', 'operational_status', 'imo_number', 'call_sign', 'mmsi', 'owner', 'operator',
 
-        $payload = [
-            "type_id" => $type,
-            "kode" => $kode,
-            "name" => $name,
-            "flag_registry" => $flag_registry,
-            "classification" => $classification,
-            "yearBuild_place" => $yearBuild_place,
-            "MainEngines" => $MainEngines,
-            "BrandMainEngines" => $BrandMainEngines,
-            "AuxiliaryEngines" => $AuxiliaryEngines,
-            "BrandAuxiliaryEngines" => $BrandAuxiliaryEngines,
-            "HorsePower" => $HorsePower,
-            "lightship" => $lightship,
-            "propulsion" => $propulsion,
-            "ServiceSpeed" => $ServiceSpeed,
-            "fot" => $fot,
-            "fwt" => $fwt,
-            "loa" => $loa,
-            "breadth" => $breadth,
-            "depth" => $depth,
-            "MaxDraft" => $MaxDraft,
-            "Sideboard" => $Sideboard,
-            "GrossTonnage" => $GrossTonnage,
-            "Deadweight" => $Deadweight,
-            "DeckStrength" => $DeckStrength,
-            "NetTonnage" => $NetTonnage,
-            "fuelConsumtion_laden_river" => $fuelConsumtion_laden_river,
-            "fuelConsumtion_laden_sea" => $fuelConsumtion_laden_sea,
-            "fuelConsumtion_ballast_river" => $fuelConsumtion_ballast_river,
-            "fuelConsumtion_ballast_sea" => $fuelConsumtion_ballast_sea,
-            "fuelConsumtion_runningfree" => $fuelConsumtion_runningfree,
-            "fuelConsumtion_standby" => $fuelConsumtion_standby,
-            "speed_laden_river" => $speed_laden_river,
-            "speed_laden_sea" => $speed_laden_sea,
-            "speed_ballast_river" => $speed_ballast_river,
-            "speed_ballast_sea" => $speed_ballast_sea,
-            "speed_runningfree" => $speed_runningfree,
+            // MACHINERY
+            'MainEngines', 'BrandMainEngines', 'AuxiliaryEngines', 'BrandAuxiliaryEngines',
+            'HorsePower', 'lightship', 'propulsion', 'ServiceSpeed',
+            'me_serial_number', 'ae_serial_number', 'me_running_hours', 'ae_running_hours',
+            'generator_running_hours', 'last_rh_update', 'propeller_type', 'propeller_diameter',
+            'bow_thruster', 'bow_thruster_hp',
+
+            // TANK
+            'fot', 'fwt', 'lot', 'ballast_tank_capacity', 'fuel_type',
+
+            // DIMENSION
+            'loa', 'breadth', 'depth', 'MaxDraft', 'Sideboard', 'GrossTonnage',
+            'Deadweight', 'DeckStrength', 'NetTonnage',
+            'air_draft', 'light_displacement', 'crew_capacity', 'hull_number',
+
+            // FUEL
+            'fuelConsumtion_laden_river', 'fuelConsumtion_laden_sea',
+            'fuelConsumtion_ballast_river', 'fuelConsumtion_ballast_sea',
+            'fuelConsumtion_runningfree', 'fuelConsumtion_standby',
+            'lube_oil_consumption', 'fuel_consumption_unit',
+
+            // SPEED
+            'speed_laden_river', 'speed_laden_sea', 'speed_ballast_river',
+            'speed_ballast_sea', 'speed_runningfree',
+
+            // SERVICE
+            'me_service_interval', 'me_service_interval_month',
+            'me_last_service_date', 'me_last_service_rh',
+            'me_next_service_date', 'me_next_service_rh', 'me_overhaul_interval',
+            'ae_service_interval', 'ae_service_interval_month',
+            'ae_last_service_date', 'ae_last_service_rh',
+            'ae_next_service_date', 'ae_next_service_rh',
+            'oil_change_interval', 'last_oil_change_date', 'next_oil_change_date', 'lube_oil_type',
+            'last_dry_docking_date', 'last_dry_docking_place',
+            'next_dry_docking_date', 'dry_docking_interval_month',
+
+            // CERTIFICATE
+            'class_cert_number', 'class_issue_date', 'class_expiry_date', 'class_surveyor',
+            'safety_cert_expiry', 'loadline_cert_expiry', 'tonnage_cert_expiry', 'iopp_cert_expiry',
+            'last_special_survey', 'next_special_survey',
+            'last_annual_survey', 'next_annual_survey',
+            'insurance_company', 'insurance_policy_no', 'insurance_expiry',
         ];
-
+        
+        $payload = [];
+        foreach ($fields as $field) {
+            // Ambil dari $json (hasil getJSON/getPost/getVar)
+            $value = $json[$field] ?? null;
+            
+            /*// Rename: type → type_id
+            if ($field === 'type') {
+                // Kalau di JSON sudah ada 'type_id', jangan overwrite
+                if (!isset($json['type_id'])) {
+                    $payload['type_id'] = $value;
+                }
+                // skip 'type' — jangan masukkan ke payload
+            } else {
+                $payload[$field] = $value;
+            }*/
+            $payload[$field] = $value;
+        }
+        
         return $payload;
     }
 
