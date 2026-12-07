@@ -55,10 +55,10 @@ var app = {
             //     $("#form_input #vessel_status, #form_input #operational_status, #form_input #fuel_type, #form_input #fuel_consumption_unit, #form_input #bow_thruster").select2({ theme: 'bootstrap4', width: '100%' });
             // }
 
-            $("#form_input #type").on("change", function(){
-                let type_id = $(this).val();
-                // app.views.showHide_form(type_id);   // <-- aktifkan kembali
-            })
+            // $("#form_input #type").on("change", function(){
+            //     let type_id = $(this).val();
+            //     // app.views.showHide_form(type_id);   // <-- aktifkan kembali
+            // })
 
             // $(".barge-spec").removeClass("collapse");
             // $(".boat-spec").removeClass("collapse");
@@ -66,7 +66,7 @@ var app = {
             $ummu.dt.modal_list.register("owner_id", {
                 url: "show_owner",
                 inputId: "owner_id",
-                inputValueField: "name",
+                inputValueField: "nama_owner",
                 columns: [
                     {
                         title: "ID",
@@ -79,7 +79,7 @@ var app = {
                             );
                         },
                     },
-                    { title: "Name", data: "name" },
+                    { title: "Nama Owner", data: "nama_owner" },
                 ],
                 onSelect: function (row) {
                     console.log("owner_id dipilih:", row);
@@ -93,77 +93,77 @@ var app = {
         runing_id: null,
         init: null,
 
-        general_information: function() {
-            return {
-                "type": $("#form_input #type").val(),
-                "kode": $("#form_input #kode").val(),
-                "name": $("#form_input #name").val(),
-                "flag_registry": $("#form_input #flag_registry").val(),
-                "classification": $("#form_input #classification").val(),
-                "yearBuild_place": $("#form_input #yearBuild_place").val(),
-            }
-        },
+        // general_information: function() {
+        //     return {
+        //         "type": $("#form_input #type").val(),
+        //         "kode": $("#form_input #kode").val(),
+        //         "name": $("#form_input #name").val(),
+        //         "flag_registry": $("#form_input #flag_registry").val(),
+        //         "classification": $("#form_input #classification").val(),
+        //         "yearBuild_place": $("#form_input #yearBuild_place").val(),
+        //     }
+        // },
 
-        machinary_propulsion: function() {
-            return {
-                "MainEngines": $("#form_input #MainEngines").val(),
-                "BrandMainEngines": $("#form_input #BrandMainEngines").val(),
-                "AuxiliaryEngines": $("#form_input #AuxiliaryEngines").val(),
-                "BrandAuxiliaryEngines": $("#form_input #BrandAuxiliaryEngines").val(),
-                "HorsePower": $("#form_input #HorsePower").val(),
-                "lightship": $("#form_input #lightship").val(),
-                "propulsion": $("#form_input #propulsion").val(),
-                "ServiceSpeed": $("#form_input #ServiceSpeed").val(),
-            }
-        },
+        // machinary_propulsion: function() {
+        //     return {
+        //         "MainEngines": $("#form_input #MainEngines").val(),
+        //         "BrandMainEngines": $("#form_input #BrandMainEngines").val(),
+        //         "AuxiliaryEngines": $("#form_input #AuxiliaryEngines").val(),
+        //         "BrandAuxiliaryEngines": $("#form_input #BrandAuxiliaryEngines").val(),
+        //         "HorsePower": $("#form_input #HorsePower").val(),
+        //         "lightship": $("#form_input #lightship").val(),
+        //         "propulsion": $("#form_input #propulsion").val(),
+        //         "ServiceSpeed": $("#form_input #ServiceSpeed").val(),
+        //     }
+        // },
 
-        tank_capacity:function() {
-            return {
-                "fot": $("#form_input #fot").val(),
-                "fwt": $("#form_input #fwt").val(),
-            }
-        },
+        // tank_capacity:function() {
+        //     return {
+        //         "fot": $("#form_input #fot").val(),
+        //         "fwt": $("#form_input #fwt").val(),
+        //     }
+        // },
 
-        dimension_capacity:function() {
-            return {
-                "loa": $("#form_input #loa").val(),
-                "breadth": $("#form_input #breadth").val(),
-                "depth": $("#form_input #depth").val(),
-                "MaxDraft": $("#form_input #MaxDraft").val(),
-                "Sideboard": $("#form_input #Sideboard").val(),
-                "GrossTonnage": $("#form_input #GrossTonnage").val(),
-                "Deadweight": $("#form_input #Deadweight").val(),
-                "DeckStrength": $("#form_input #DeckStrength").val(),
-                "NetTonnage": $("#form_input #NetTonnage").val(),
-            }
-        },
+        // dimension_capacity:function() {
+        //     return {
+        //         "loa": $("#form_input #loa").val(),
+        //         "breadth": $("#form_input #breadth").val(),
+        //         "depth": $("#form_input #depth").val(),
+        //         "MaxDraft": $("#form_input #MaxDraft").val(),
+        //         "Sideboard": $("#form_input #Sideboard").val(),
+        //         "GrossTonnage": $("#form_input #GrossTonnage").val(),
+        //         "Deadweight": $("#form_input #Deadweight").val(),
+        //         "DeckStrength": $("#form_input #DeckStrength").val(),
+        //         "NetTonnage": $("#form_input #NetTonnage").val(),
+        //     }
+        // },
 
-        fuel_consumtion:function() {
-            return {
-                "fuelConsumtion_laden_river": $("#form_input #fuelConsumtion_laden_river").val(),
-                "fuelConsumtion_laden_sea": $("#form_input #fuelConsumtion_laden_sea").val(),
-                "fuelConsumtion_ballast_river": $("#form_input #fuelConsumtion_ballast_river").val(),
-                "fuelConsumtion_ballast_sea": $("#form_input #fuelConsumtion_ballast_sea").val(),
-                "fuelConsumtion_runningfree": $("#form_input #fuelConsumtion_runningfree").val(),
-                "fuelConsumtion_standby": $("#form_input #fuelConsumtion_standby").val(),
-            }
-        },
+        // fuel_consumtion:function() {
+        //     return {
+        //         "fuelConsumtion_laden_river": $("#form_input #fuelConsumtion_laden_river").val(),
+        //         "fuelConsumtion_laden_sea": $("#form_input #fuelConsumtion_laden_sea").val(),
+        //         "fuelConsumtion_ballast_river": $("#form_input #fuelConsumtion_ballast_river").val(),
+        //         "fuelConsumtion_ballast_sea": $("#form_input #fuelConsumtion_ballast_sea").val(),
+        //         "fuelConsumtion_runningfree": $("#form_input #fuelConsumtion_runningfree").val(),
+        //         "fuelConsumtion_standby": $("#form_input #fuelConsumtion_standby").val(),
+        //     }
+        // },
 
-        speed:function() {
-            return {
-                "speed_laden_river": $("#form_input #speed_laden_river").val(),
-                "speed_laden_sea": $("#form_input #speed_laden_sea").val(),
-                "speed_ballast_river": $("#form_input #speed_ballast_river").val(),
-                "speed_ballast_sea": $("#form_input #speed_ballast_sea").val(),
-                "speed_runningfree": $("#form_input #speed_runningfree").val(),
-            }
-        },
+        // speed:function() {
+        //     return {
+        //         "speed_laden_river": $("#form_input #speed_laden_river").val(),
+        //         "speed_laden_sea": $("#form_input #speed_laden_sea").val(),
+        //         "speed_ballast_river": $("#form_input #speed_ballast_river").val(),
+        //         "speed_ballast_sea": $("#form_input #speed_ballast_sea").val(),
+        //         "speed_runningfree": $("#form_input #speed_runningfree").val(),
+        //     }
+        // },
     },
 
     controllers: {
         index: function() {
             $ummu.dt.controllers.index();
-            app.controllers.restoreNavTab();   // BARU
+            // app.controllers.restoreNavTab();   // BARU
         },
 
         // BARU: Restore tab terakhir yang dibuka (setelah reload)

@@ -16542,10 +16542,10 @@ var $ummu = {
                 };
 
                 // Data lokal vs server
-                if (lcg && !params.forceServer) {
-                    dataTableConfig.data = JSON.parse(lcg).rows;
-                    delete dataTableConfig.ajax;
-                }
+                // if (lcg && !params.forceServer) {
+                //     dataTableConfig.data = JSON.parse(lcg).rows;
+                //     delete dataTableConfig.ajax;
+                // }
 
                 // // ==== INIT ====
                 // if ($ummu.dt.init_j[key] == null) {
@@ -16570,11 +16570,11 @@ var $ummu = {
                 if ($ummu.dt.init_j[key] == null) {
                     $ummu.dt.init_j[key] = new DataTable($tbListDataID, dataTableConfig);
                 } else {
-                    if (lcg && !params.forceServer) {
-                        $ummu.dt.init_j[key].clear().rows.add(JSON.parse(lcg).rows).draw();
-                    } else {
+                    // if (lcg && !params.forceServer) {
+                    //     $ummu.dt.init_j[key].clear().rows.add(JSON.parse(lcg).rows).draw();
+                    // } else {
                         $ummu.dt.init_j[key].ajax.reload();
-                    }
+                    // }
                 }
 
                 // ==== SAVE KE LOCALSTORAGE (selalu pasang) ====
