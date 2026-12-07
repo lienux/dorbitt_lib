@@ -59,5 +59,35 @@
     <div class="col-sm-3">
         <input type="text" name="NetTonnage" id="NetTonnage" class="form-control form-control-sm" required disabled>
         <span class="popup-text">[Sesuai Dokumen Ukur]</span>
+        <span class="unit">NT</span>
+    </div>
+
+    <!-- ================= BARU ================= -->
+
+    <label class="col-sm-3 col-form-label">Air Draft</label>
+    <div class="col-sm-3">
+        <input type="text" name="air_draft" id="air_draft" class="form-control form-control-sm meterKoma" disabled>
+        <span class="popup-text">Tinggi dari waterline ke titik tertinggi kapal (penting untuk navigasi & docking)</span>
+        <span class="unit">Meter</span>
+    </div>
+
+    <label class="col-sm-3 col-form-label">Light Displacement</label>
+    <div class="col-sm-3">
+        <input type="text" name="light_displacement" id="light_displacement" class="form-control form-control-sm" disabled>
+        <span class="popup-text">Berat kapal kosong (untuk perhitungan biaya docking)</span>
+        <span class="unit">Ton</span>
+    </div>
+
+    <label class="col-sm-3 col-form-label">Crew Capacity</label>
+    <div class="col-sm-3">
+        <input type="text" name="crew_capacity" id="crew_capacity" class="form-control form-control-sm inputAngka" disabled>
+        <span class="popup-text">Kapasitas maksimum ABK</span>
+        <span class="unit">Person</span>
+    </div>
+
+    <label class="col-sm-3 col-form-label">Hull Number</label>
+    <div class="col-sm-3">
+        <input type="text" name="hull_number" id="hull_number" class="form-control form-control-sm" disabled>
+        <span class="popup-text">Nomor hull dari galangan</span>
     </div>
 </div>
