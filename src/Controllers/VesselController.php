@@ -136,7 +136,7 @@ class VesselController extends ResourceController
         $fields = [
             // GENERAL
             'type', 'type_id', 'kode', 'name', 'flag_registry', 'classification', 'yearBuild_place',
-            'vessel_status', 'operational_status', 'imo_number', 'call_sign', 'mmsi', 'owner', 'operator',
+            'vessel_status', 'operational_status', 'imo_number', 'call_sign', 'mmsi', 'owner', 'owner_id', 'operator',
 
             // MACHINERY
             'MainEngines', 'BrandMainEngines', 'AuxiliaryEngines', 'BrandAuxiliaryEngines',
@@ -241,6 +241,29 @@ class VesselController extends ResourceController
             "path"      => "api/". $this->module_kode ."/delete/" . $id,
             "method" => 'DELETE',
             "payload" => [],
+            "headers" => $this->cH->headers3($this->module_kode)
+        ];
+
+        $builder = $this->cH->ummu2($params);
+
+        return $this->respond($builder, 200);
+    }
+
+    public function show_owner()
+    {
+        $payload = $this->umHelp->dt_payload2();
+        $payload = array_merge($payload, [
+            "date" => [
+                "from" => "",
+                "to" => ""
+            ],
+            "selects" => "*"
+        ]);
+
+        $params = [
+            "path"      => "api/". $this->module_kode ."/show_owner",
+            "method" => 'GET',
+            "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
         ];
 

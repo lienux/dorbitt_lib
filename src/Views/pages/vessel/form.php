@@ -120,8 +120,20 @@
             <div class="row">
                 <label class="col-sm-3 col-form-label">Owner</label>
                 <div class="col-sm-9">
-                    <input type="text" name="owner" id="owner" class="form-control form-control-sm" disabled>
-                    <span class="popup-text">Perusahaan pemilik kapal</span>
+                    <!-- <input type="text" name="owner" id="owner" class="form-control form-control-sm" disabled>
+                    <span class="popup-text">Perusahaan pemilik kapal</span> -->
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control is-data-id" id="owner_id" data-toggle="tooltip" data-placement="top" title="Master Owner" required disabled>
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary show-left-modal endis btn-endis" id="btn_show_owner" type="button" disabled
+                                data-inputid="owner_id" data-modaltitle="Master Data Owner">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button class="btn btn-outline-danger ummu-clear-input endis" type="button" data-inputid="owner_id" data-modaltitle="Clear Responsibility" for="owner_id" disabled>
+                                <i class="fas fa-backspace"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

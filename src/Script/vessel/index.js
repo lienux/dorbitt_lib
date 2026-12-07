@@ -62,6 +62,29 @@ var app = {
 
             // $(".barge-spec").removeClass("collapse");
             // $(".boat-spec").removeClass("collapse");
+
+            $ummu.dt.modal_list.register("owner_id", {
+                url: "show_owner",
+                inputId: "owner_id",
+                inputValueField: "name",
+                columns: [
+                    {
+                        title: "ID",
+                        data: "id",
+                        render: function (data, type, row) {
+                            return (
+                                '<a href="javascript:void(0);"><div><span class="">' +
+                                data +
+                                '</span> <i class="fas fa-external-link-alt ml-2"></i></div></a>'
+                            );
+                        },
+                    },
+                    { title: "Name", data: "name" },
+                ],
+                onSelect: function (row) {
+                    console.log("owner_id dipilih:", row);
+                }
+            });
         },
     },
 
@@ -385,7 +408,8 @@ var app = {
                 "imo_number": $("#form_input #imo_number").val(),
                 "call_sign": $("#form_input #call_sign").val(),
                 "mmsi": $("#form_input #mmsi").val(),
-                "owner": $("#form_input #owner").val(),
+                "owner": $("#form_input #owner_id").val(),
+                "owner_id": $("#form_input #owner_id").attr('data-id'),
                 "operator": $("#form_input #operator").val(),
 
                 // ============ MACHINERY ============
@@ -491,6 +515,18 @@ var app = {
                 "insurance_policy_no": $("#form_input #insurance_policy_no").val(),
                 "insurance_expiry": $("#form_input #insurance_expiry").val(),
             }
+        },
+
+        on_showLeftModal: function(id) {
+            console.log(id)
+            if (id == 'owner_id') {
+                $ummu.dt.modal_list.show("owner_id");
+            }
+        },
+
+        on_click_tbody_trtd_child_ms_owner: function(row) {
+            // console.log(row)
+            $("#owner_id").val(row.name).attr('data-id', row.id);
         },
     },
 
@@ -618,7 +654,7 @@ var app = {
 
     views: {
         formParams: function() {
-            return $("#form_input input, #form_input select");
+            return $("#form_input input, #form_input select, .endis");
         },
 
         setRow_toForm: function(row) {
@@ -636,6 +672,7 @@ var app = {
             $("#call_sign").val(row.call_sign)
             $("#mmsi").val(row.mmsi)
             $("#owner").val(row.owner)
+            $("#owner_id").val(row.owner_name).attr('data-id', row.owner_id)
             $("#operator").val(row.operator)
 
             // ============ MACHINERY ============
