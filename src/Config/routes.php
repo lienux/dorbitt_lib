@@ -145,6 +145,7 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->post('delete/(:num)', 'VesselController::delete/$1');
 
         $routes->get('show_data', 'VesselController::show_data');
+        $routes->get('show_owner', 'VesselController::show_owner');
     });
 
     $routes->group('master-data-pelabuhan', function ($routes) {
