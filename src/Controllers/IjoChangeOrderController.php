@@ -15,7 +15,7 @@ class IjoChangeOrderController extends ResourceController
 {
     public function __construct()
     {
-        $this->pathAPI = "api/ijo_change_orders";
+        $this->pathAPI = "api/ijo_change_order";
         $this->module_kode = 'ijo_change_order';
         $this->dir_view = 'pages/' . $this->module_kode . '/';
         $this->request = \Config\Services::request();
@@ -55,7 +55,7 @@ class IjoChangeOrderController extends ResourceController
 
     public function show($id = null)
     {
-        $tugboat_id = $this->request->getVar('vessel_id');
+        // $tugboat_id = $this->request->getVar('vessel_id');
         
         $payload = $this->umHelp->dt_payload2();
         $payload = array_merge($payload, [
@@ -64,13 +64,19 @@ class IjoChangeOrderController extends ResourceController
                 "to" => ""
             ],
             "selects" => "*",
-            "tugboat_id" => $tugboat_id,
+            // "tugboat_id" => $tugboat_id,
             // "type" => "fc",
-            "referensi_doc" => "manual",
+            // "referensi_doc" => "manual",
         ]);
 
+        if ($id) {
+            $path = $this->pathAPI . '/show/' . $id;
+        }else{
+            $path = $this->pathAPI;
+        }
+
         $params = [
-            "path"      => "api/ijo",
+            "path" => $path,
             "method" => 'GET',
             "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
@@ -84,57 +90,46 @@ class IjoChangeOrderController extends ResourceController
     public function create()
     {
         $payload = [
-            "type" => $this->request->getPost("type"),
-            "client_id" => $this->request->getPost("client_id"),
-            "tugboat_id" => $this->request->getPost("tugboat_id"),
-            "barge_id" => $this->request->getPost("barge_id"),
-
-            "rute_perjalanan" => $this->request->getPost("rute_perjalanan"),
-            "eta_loading_port" => $this->request->getPost("eta_loading_port"),
-            "eta_discharge_port" => $this->request->getPost("eta_discharge_port"),
-            "remark" => $this->request->getPost("remark"),
-            "referensi_doc" => "manual",
+            'ijo_id'         => $this->request->getJSON()->ijo_id,
+            'change_type'    => $this->request->getJSON()->change_type,
+            'old_vessel_id'  => $this->request->getJSON()->old_vessel_id,
+            'new_vessel_id'  => $this->request->getJSON()->new_vessel_id,
+            'reason'         => $this->request->getJSON()->reason ?? null,
+            'initiated_by'   => $this->request->getJSON()->initiated_by ?? null,
+            'request_source' => $this->request->getJSON()->request_source,
+            'status'         => 'DRAFT',
+            'effective_date' => $this->request->getJSON()->effective_date ?? null,
         ];
 
         $params = [
-            "path"      => $this->pathAPI,
+            "path" => $this->pathAPI,
             "method" => 'POST',
             "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
         ];
 
-        $builder = $this->cH->ummu2($params);
+        $response = $this->cH->ummu2($params);
+        // $response = $params;
 
-        return $this->respond($builder, 200);
+        return $this->respond($response, 200);
     }
 
     public function update($id = null)
     {
         $payload = [
-            "spal_id" => $this->request->getPost('spal_id'),
-            "spal_number" => $this->request->getPost('spal_number'),
-            "tgl" => $this->request->getPost('tgl'),
-            "number" => $this->request->getPost('number'),
-            "from_dept_id" => $this->request->getPost('from_dept_id'),
-            "to_dept_id" => $this->request->getPost('to_dept_id'),
-
-            "client_id" => $this->request->getPost("client_id"),
-            "tugboat_id" => $this->request->getPost("tugboat_id"),
-            "barge_id" => $this->request->getPost("barge_id"),
-            "barge_loa" => $this->request->getPost("barge_loa"),
-            "qty" => $this->request->getPost("tonnage"),
-            "uom_id" => $this->request->getPost("uom_id"),
-
-            "eta_loading_port" => $this->request->getPost("eta_loading_port"),
-            "eta_loading_port_to" => $this->request->getPost("eta_loading_port_to"),
-            "eta_discharge_port" => $this->request->getPost("eta_discharge_port"),
-            
-            "loading_port" => $this->request->getPost("loading_port"),
-            "discharge_port" => $this->request->getPost("discharge_port"),
+            'ijo_id'         => $this->request->getJSON()->ijo_id,
+            'change_type'    => $this->request->getJSON()->change_type,
+            'old_vessel_id'  => $this->request->getJSON()->old_vessel_id,
+            'new_vessel_id'  => $this->request->getJSON()->new_vessel_id,
+            'reason'         => $this->request->getJSON()->reason ?? null,
+            'initiated_by'   => $this->request->getJSON()->initiated_by ?? null,
+            'request_source' => $this->request->getJSON()->request_source,
+            'status'         => $this->request->getJSON()->status,
+            'effective_date' => $this->request->getJSON()->effective_date ?? null,
         ];
 
         $params = [
-            "path"      => "api/ijo/update/" . $id,
+            "path" => $this->pathAPI . '/' . $id,
             "method" => 'PUT',
             "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
@@ -148,7 +143,7 @@ class IjoChangeOrderController extends ResourceController
     public function delete($id = null)
     {
         $params = [
-            "path"      => "api/ijo/delete/" . $id,
+            "path" => $this->pathAPI . "/" . $id,
             "method" => 'DELETE',
             "payload" => [],
             "headers" => $this->cH->headers3($this->module_kode)
@@ -187,7 +182,7 @@ class IjoChangeOrderController extends ResourceController
         return $this->respond($builder, 200);
     }
 
-    public function show_tugboat()
+    public function show_vessel()
     {
         $payload = $this->umHelp->dt_payload2();
         $payload = array_merge($payload, [
@@ -200,7 +195,28 @@ class IjoChangeOrderController extends ResourceController
 
         $queryString = http_build_query($payload);
 
-        $path = $this->pathAPI . "/tugboat";
+        $path = $this->pathAPI . "/vessel";
+        $headers = $this->cH->headers3($this->module_kode);
+
+        $builder = $this->cH->ummuGet($path, $headers);
+
+        return $this->respond($builder, 200);
+    }
+
+    public function show_ijo()
+    {
+        $payload = $this->umHelp->dt_payload2();
+        $payload = array_merge($payload, [
+            "date" => [
+                "from" => "",
+                "to" => ""
+            ],
+            "selects" => "*",
+        ]);
+
+        $queryString = http_build_query($payload);
+
+        $path = $this->pathAPI . "/ijo";
         $headers = $this->cH->headers3($this->module_kode);
 
         $builder = $this->cH->ummuGet($path, $headers);
