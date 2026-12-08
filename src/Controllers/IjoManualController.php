@@ -15,7 +15,7 @@ class IjoManualController extends ResourceController
 {
     public function __construct()
     {
-        $this->pathAPI = "api/ijo";
+        $this->pathAPI = "api/ijo_manual";
         $this->module_kode = 'ijo_manual';
         $this->dir_view = 'pages/' . $this->module_kode . '/';
         $this->request = \Config\Services::request();
@@ -75,7 +75,7 @@ class IjoManualController extends ResourceController
         ]);
 
         $params = [
-            "path"      => "api/ijo",
+            "path"      => $this->pathAPI,
             "method" => 'GET',
             "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
@@ -139,7 +139,7 @@ class IjoManualController extends ResourceController
         ];
 
         $params = [
-            "path"      => "api/ijo/update/" . $id,
+            "path"      => $this->pathAPI ."/" . $id,
             "method" => 'PUT',
             "payload" => $payload,
             "headers" => $this->cH->headers3($this->module_kode)
@@ -153,7 +153,7 @@ class IjoManualController extends ResourceController
     public function delete($id = null)
     {
         $params = [
-            "path"      => "api/ijo/delete/" . $id,
+            "path"      => $this->pathAPI . "/" . $id,
             "method" => 'DELETE',
             "payload" => [],
             "headers" => $this->cH->headers3($this->module_kode)
@@ -181,7 +181,7 @@ class IjoManualController extends ResourceController
     public function release($id)
     {
         $params = [
-            "path"      => "api/ijo/release/" . $id,
+            "path"      => $this->pathAPI . "/release/" . $id,
             "method" => 'PUT',
             "payload" => [],
             "headers" => $this->cH->headers3($this->module_kode)
