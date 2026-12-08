@@ -350,6 +350,22 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->get('show_rute', 'IjoManualController::show_rute');
     });
 
+    $routes->group('ijo_change_order', function ($routes) {
+        $routes->get('/', 'IjoChangeOrderController::index');
+        $routes->get('show', 'IjoChangeOrderController::show');
+        $routes->get('show/(:num)', 'IjoChangeOrderController::show/$1');
+        $routes->post('create', 'IjoChangeOrderController::create');
+        $routes->put('update/(:num)', 'IjoChangeOrderController::update/$1');
+        $routes->delete('delete/(:num)', 'IjoChangeOrderController::delete/$1');
+        $routes->post('release/(:num)', 'IjoChangeOrderController::release/$1');
+
+        $routes->get('show_ijo', 'IjoChangeOrderController::ijo');
+        // $routes->get('show_clients', 'IjoManualController::show_clients');
+        $routes->get('show_tugboat', 'IjoManualController::show_tugboat');
+        $routes->get('show_barge', 'IjoManualController::show_barge');
+        // $routes->get('show_rute', 'IjoManualController::show_rute');
+    });
+
     $routes->group('gallery_photos', function ($routes) {
         $routes->get('/', 'MyGallery\PhotosController::index');
         $routes->get('show', 'MyGallery\PhotosController::show');
