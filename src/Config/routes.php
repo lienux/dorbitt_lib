@@ -359,10 +359,10 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->delete('delete/(:num)', 'IjoChangeOrderController::delete/$1');
         $routes->post('release/(:num)', 'IjoChangeOrderController::release/$1');
 
-        $routes->get('show_ijo', 'IjoChangeOrderController::ijo');
+        $routes->get('show_ijo', 'IjoChangeOrderController::show_ijo');
         // $routes->get('show_clients', 'IjoManualController::show_clients');
-        $routes->get('show_tugboat', 'IjoManualController::show_tugboat');
-        $routes->get('show_barge', 'IjoManualController::show_barge');
+        $routes->get('show_vessel', 'IjoChangeOrderController::show_vessel');
+        // $routes->get('show_barge', 'IjoManualController::show_barge');
         // $routes->get('show_rute', 'IjoManualController::show_rute');
     });
 
