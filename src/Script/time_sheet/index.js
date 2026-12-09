@@ -1077,6 +1077,7 @@ $(document).ready(function () {
         let dateTo   = $('#waDateTo').val();
         let clientName = $('#clientLabel').html();
         let ijo_type = $ummu.url.getParam('ijo_type');
+        let rute = $('#routeLabel').html();
 
         if (!dateFrom && !dateTo) {
             const today = new Date();
@@ -1095,7 +1096,7 @@ $(document).ready(function () {
         }
 
         $.ajax({
-            url: `${BASE_URL}/report-wa?ijo_id=${currentIjo.id}&date_from=${dateFrom}&date_to=${dateTo}&client_name=${clientName}&ijo_type=${ijo_type}`,
+            url: `${BASE_URL}/report-wa?ijo_id=${currentIjo.id}&date_from=${dateFrom}&date_to=${dateTo}&client_name=${clientName}&ijo_type=${ijo_type}&rute=${rute}`,
             type: 'GET',
             dataType: 'json',
             success: function(res) {
