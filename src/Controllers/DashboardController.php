@@ -36,6 +36,32 @@ class DashboardController extends ResourceController
         return view('pages/dashboard/index', $data);
     }
 
+    public function pms_dashboard()
+    {
+        $data = [
+            'page_title' => 'Planned Maintenance System',
+            'module_kode' => 'pms_dashboard',
+            'navlink' => 'pms_dashboard',
+            'group' => ['dashboard','pms_dashboard'],
+            'tmp' => $this->gHelp->tmp(),
+            'dir_views' => 'pages/pms_dashboard/',
+            'crud' => null,
+            'breadcrumb' => [
+                [
+                    "name" => "Dashboard",
+                    "page" => "#",
+                    "active" => ""
+                ],
+                [
+                    "name" => "Planned Maintenance System (PMS)",
+                    "page" => "#",
+                    "active" => "active"
+                ]
+            ]
+        ];
+        return view($this->vH->ummuViewPartialIndex(), $data);
+    }
+
     private function find_po_full_approve()
     {
         // Ambil Transaksi PO yang sudah full Approve

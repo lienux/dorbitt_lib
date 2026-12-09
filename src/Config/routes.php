@@ -41,6 +41,7 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
     # Dashboard ===========
     $routes->get('dash_vessel_monitoring', 'DashboardVesselController::index');
     $routes->get('dash_vessel_utilisasi', 'DashboardVesselController::utilisasi');
+    $routes->get('pms_dashboard', 'DashboardController::pms_dashboard');
 
     $routes->group('', ['namespace' => 'App\Controllers\Api\Admin'], function($r) {
         $r->get('utilization/summary',     'Utilization::summary');
@@ -565,6 +566,30 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->delete('delete/(:num)', 'UserCaptainController::delete/$1');
 
         $routes->get('captain', 'CrewController::show_captain');
+    });
+
+    $routes->group('pms', function ($routes) {
+        $routes->get('/', 'PmsController::index');
+        $routes->get('show', 'PmsController::show');
+        $routes->post('create', 'PmsController::create');
+        $routes->post('update/(:num)', 'PmsController::update/$1');
+        $routes->delete('delete/(:num)', 'PmsController::delete/$1');
+    });
+
+    $routes->group('ae_hour_meter', function ($routes) {
+        $routes->get('/', 'AeHourMeterController::index');
+        $routes->get('show', 'AeHourMeterController::show');
+        $routes->post('create', 'AeHourMeterController::create');
+        $routes->post('update/(:num)', 'AeHourMeterController::update/$1');
+        $routes->delete('delete/(:num)', 'AeHourMeterController::delete/$1');
+    });
+
+    $routes->group('damage_report', function ($routes) {
+        $routes->get('/', 'DamageReportController::index');
+        $routes->get('show', 'DamageReportController::show');
+        $routes->post('create', 'DamageReportController::create');
+        $routes->post('update/(:num)', 'DamageReportController::update/$1');
+        $routes->delete('delete/(:num)', 'DamageReportController::delete/$1');
     });
 
     // ============================================
