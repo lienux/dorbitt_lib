@@ -358,6 +358,7 @@ class TimeSheetController extends ResourceController
         $barge_name     = $this->request->getGet('barge_name');
         $client_name    = $this->request->getGet('client_name');
         $ijo_type       = $this->request->getGet('ijo_type');
+        $rute           = $this->request->getGet('rute');
         $rows           = [];
 
         $payload = $this->umHelp->dt_payload2();
@@ -392,6 +393,7 @@ class TimeSheetController extends ResourceController
             'barge_name'   => $barge_name ?? '',
             'client_name'  => $client_name ?? '',
             'ijo_type'     => $ijo_type ?? '',
+            'rute'         => $rute ?? '',
         ];
 
         $text = $this->umHelp->buildWaReport($meta, $rows);
