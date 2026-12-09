@@ -980,6 +980,7 @@ class UmmuHelper
         // $lines[] = '*Conditions: ' . ('-') . '*';
         $lines[] = '*POL: ' . ('-') . '*';
         $lines[] = '*POD: ' . ('-') . '*';
+        $lines[] = '*Rute: ' . ('-') . '*';
         $lines[] = '*Total Cargo: ' . ('-') . '*';
         $lines[] = '*'.strtoupper($meta['ijo_type']).': ' . ($meta['client_name']) . '*';
         $lines[] = '====================';
