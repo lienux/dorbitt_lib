@@ -407,7 +407,7 @@ var app = {
             $("#to_dept").val(row.to_dept_name).attr('data-id', row.to_dept_id)
 
             $("#client").val(row.client_name).attr('data-id', row.client_id)
-            $("#tugboat").val(row.tugboat_name).attr('data-id', row.tugboat_id)
+            $("#tugboat").val(row.active_tugboat_name).attr('data-id', row.active_tugboat_id)
             $("#barge").val(row.barge_name).attr('data-id', row.barge_id)
             $("#ukuran_barge").val(row.barge_loa)
             // $("#load_type").val(row.load_type)
@@ -537,7 +537,7 @@ var app = {
                     },
                     { 
                         title: "Tugboat",
-                        data: "tugboat_name"
+                        data: "active_tugboat_name"
                     },
                     { 
                         title: "Barge",
