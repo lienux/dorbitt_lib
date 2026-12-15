@@ -34,13 +34,13 @@ class PhotosController extends ResourceController
             'page_title' => 'Gallery Photos',
             'module_kode' => $this->module_kode,
             'navlink' => $this->module_kode,
-            'group' => ['mygallery'],
+            'group' => ['file_management'],
             'tmp' => $this->gHelp->tmp(),
             'dir_views' => $this->dir_view,
             'crud' => null,
             'breadcrumb' => [
                 [
-                    "name" => "MyGallery",
+                    "name" => "File Management",
                     "page" => "#",
                     "active" => ""
                 ],

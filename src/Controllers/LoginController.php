@@ -11,6 +11,7 @@ use Dorbitt\Helpers\ViewsHelper;
 use Dorbitt\Helpers\EncrypterHelper;
 use Sparkhizb\Builder\EmployeeBuilder;
 use Sparkhizb\Builder\SiteProjectBuilder;
+use Dorbitt\Models\UsersModel;
 
 class LoginController extends ResourceController
 {
@@ -22,6 +23,7 @@ class LoginController extends ResourceController
     protected $encrypter;
     protected $qbEmployee;
     protected $qbSite;
+    protected $mUser;
 
     public function __construct()
     {
@@ -33,6 +35,7 @@ class LoginController extends ResourceController
         $this->encrypter = new EncrypterHelper();
         $this->qbEmployee = new EmployeeBuilder();
         $this->qbSite = new SiteProjectBuilder();
+        $this->mUser = new UsersModel();
     }
 
     public function index()
@@ -153,6 +156,15 @@ class LoginController extends ResourceController
 
         if (isset($response->status)) {
             if ($response->status == true) {
+                $company_id = $response->data->company_id;
+                $identity_id = $response->data->identity_id;
+                $id = $response->data->id;
+                $name = $response->data->name;
+                $username = $response->data->username;
+                $username2 = $response->data->username2;
+                $email = $response->data->email;
+                $email2 = $response->data->email2;
+                
                 $token = $response->data->token;
                 $msdb_token = $response->data->employee->msdb_token;
                 $msdbTokenEmpl = $response->data->employee->msdb_token;
@@ -204,11 +216,11 @@ class LoginController extends ResourceController
                 }
 
                 $sessData = [
-                    "id" => $response->data->id,
+                    "id" => $id,
                     "nika" => $nika,
-                    "name" => $response->data->name,
-                    "username" => $response->data->username,
-                    "username2" => $response->data->username2,
+                    "name" => $name,
+                    "username" => $username,
+                    "username2" => $username2,
                     "email" => $response->data->email,
                     "email2" => $response->data->email2,
                     "company_id" => $response->data->company_id,
@@ -245,7 +257,27 @@ class LoginController extends ResourceController
                 ];
                 session()->set($sessData);
 
+                $payload_users = [
+                    "company_id" => $company_id,
+                    "account_id" => $id,
+                    "identity_id" => $identity_id,
+                    "username" => $username,
+                    "username2" => $username2,
+                    // "password" => $password,
+                    "email" => $email,
+                    "email2" => $email2,
+                    "name" => $name,
+                    "phone_number" => $phone_number,
+                    // "nik" => $nik,
+                ];
                 // return redirect()->to('admin');
+                if ($this->mUser->where('account_id', $id)->get()->getFirstRow()) {
+                    // Update table users on sparkcode4 db
+                    $this->mUser->where('account_id', $id)->set($payload_users)->update();
+                }else{
+                    // Insert new to table users on sparkcode4 db
+                    $this->mUser->insert($payload_users);
+                }
             }
         }
 
