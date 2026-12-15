@@ -14,26 +14,28 @@
 <!-- Content Section -->
 <?= (CLAYOUT == 'MPA') ? $this->section('content') : '' ?>
     <?php
-        $dir_views_path = ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views;
-        
-        if (is_file($dir_views_path . 'page_content.php')) {
-
-            echo $this->include(config('Vh')->ummuView($dir_views . 'page_content'));
-
-        }else if (is_file($dir_views_path . 'dashboard.php') AND isset($page) AND $page = 'dashboard') {
-
-            echo $this->include(config('Vh')->ummuView($dir_views . 'dashboard'));
-
+        if (isset($dir_views_path)) {
+            if (is_file(APPPATH . $dir_views_path . '.php')) {
+                echo $this->include($dir_views_path);
+            }
         }else{
+            $dir_views_path = ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views;
+            
+            if (is_file($dir_views_path . 'page_content.php')) {
+                echo $this->include(config('Vh')->ummuView($dir_views . 'page_content'));
+            }
 
-            echo $this->include(config('Ummu')->Views('partials/page_content'));
+            else if (is_file($dir_views_path . 'dashboard.php') AND isset($page) AND $page = 'dashboard') {
+                echo $this->include(config('Vh')->ummuView($dir_views . 'dashboard'));
+            }
 
-        }
-    ?>
+            else{
+                echo $this->include(config('Ummu')->Views('partials/page_content'));
+            }
 
-    <?php
-        if (is_file(ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views . 'content.php')) {
-            echo $this->include(config('Vh')->ummuView($dir_views . 'content'));
+            if (is_file(ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views . 'content.php')) {
+                echo $this->include(config('Vh')->ummuView($dir_views . 'content'));
+            }
         }
     ?>
 <?= (CLAYOUT == 'MPA') ? $this->endSection() : '' ?>

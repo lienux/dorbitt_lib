@@ -1,5 +1,6 @@
 <div class="d-flex justify-content-between mb-3">
     <h4>IJO Change Order</h4>
+    <small>Transaksi perubahan kapal pada IJO</small>
     <button class="btn btn-primary" id="btnAdd">+ Buat Change Order</button>
 </div>
 
