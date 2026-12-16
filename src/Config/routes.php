@@ -516,15 +516,61 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->get('bank', 'CrewController::show_bank');
     });
 
-    $routes->group('crew_payroll', function ($routes) {
-        $routes->get('/', 'CrewPayrollController::index');
-        $routes->get('show', 'CrewPayrollController::show');
-        $routes->post('create', 'CrewPayrollController::create');
-        $routes->post('update/(:num)', 'CrewPayrollController::update/$1');
-        $routes->delete('delete/(:num)', 'CrewPayrollController::delete/$1');
+    // $routes->group('crew_payroll', function ($routes) {
+    //     // $routes->get('/', 'CrewPayrollController::index');
+    //     // $routes->get('show', 'CrewPayrollController::show');
+    //     // $routes->post('create', 'CrewPayrollController::create');
+    //     // $routes->post('update/(:num)', 'CrewPayrollController::update/$1');
+    //     // $routes->delete('delete/(:num)', 'CrewPayrollController::delete/$1');
 
-        // $routes->get('crew-ranks', 'CrewController::show_ranks');
-        // $routes->get('show_tugboat', 'CrewController::show_vessel');
+    //     // $routes->get('crew-ranks', 'CrewController::show_ranks');
+    //     // $routes->get('show_tugboat', 'CrewController::show_vessel');
+
+    //     $routes->get('/', 'Payroll::index');
+    //     $routes->get('show', 'Payroll::show');
+    //     $routes->post('create', 'Payroll::create');
+    //     $routes->post('update/(:num)', 'Payroll::update/$1');
+    //     $routes->delete('delete/(:num)', 'Payroll::delete/$1');
+    // });
+
+    $routes->group('crew_payroll', ['namespace' => 'App\Controllers', 'filter' => 'auth'], function ($routes) {
+        // --- BASIC SALARY (jawaban pertama) ---
+        $routes->get('/',                'Payroll::index');           // GET  /payroll
+        $routes->get('data',             'Payroll::data');            // GET  /payroll/data
+        $routes->get('create',           'Payroll::create');          // GET  /payroll/create
+        $routes->post('store',           'Payroll::store');           // POST /payroll/store
+        $routes->get('edit/(:num)',      'Payroll::edit/$1');         // GET  /payroll/edit/1
+        $routes->post('update/(:num)',   'Payroll::update/$1');       // POST /payroll/update/1
+        $routes->post('delete/(:num)',   'Payroll::delete/$1');       // POST /payroll/delete/1
+        $routes->get('history/(:num)',   'Payroll::history/$1');      // GET  /payroll/history/1
+        $routes->get('history-data/(:num)','Payroll::historyData/$1');// GET  /payroll/history-data/1
+
+        // --- PERIODE PAYROLL & SHEET GAJI (jawaban kedua) ---
+        $routes->get('periods',            'Payroll::periods');       // GET  /payroll/periods
+        $routes->get('periods-data',       'Payroll::periodsData');   // GET  /payroll/periods-data
+        $routes->get('sheet/(:num)',       'Payroll::sheet/$1');      // GET  /payroll/sheet/1
+        $routes->get('sheet_bank/(:num)',  'Payroll::sheet_bank/$1'); // GET  /payroll/sheet/1
+        $routes->get('sheet_finance/(:num)',  'Payroll::sheet_finance/$1'); // GET  /payroll/sheet/1
+        $routes->get('sheet-data/(:num)',  'Payroll::sheetData/$1');  // GET  /payroll/sheet-data/1
+        $routes->get('generate/(:num)',   'Payroll::generate/$1');   // POST /payroll/generate/1
+        $routes->post('generate/(:num)',   'Payroll::generate/$1');   // POST /payroll/generate/1
+        $routes->post('finalize/(:num)',   'Payroll::finalize/$1');   // POST /payroll/finalize/1
+
+        // --- CRUD PERIODE (opsional, belum saya buat controller-nya) ---
+        $routes->get('period/create',      'Payroll::periodCreate');  // GET  /payroll/period/create
+        $routes->post('period/store',      'Payroll::periodStore');   // POST /payroll/period/store
+
+        $routes->get('crew/(:num)', 'Payroll::crewByVessel/$1');
+        $routes->get('debug-crew/(:num)', 'Payroll::debugCrew/$1');
+        $routes->get('search-vessel', 'Payroll::searchVessel');
+
+        // Adjustment per periode
+        $routes->get('adjustment/(:num)',              'Payroll::adjustment/$1');
+        $routes->get('adjustment-data/(:num)',         'Payroll::adjustmentData/$1');
+        $routes->post('adjustment/store',              'Payroll::adjustmentStore');
+        $routes->post('adjustment/delete/(:num)',      'Payroll::adjustmentDelete/$1');
+
+        $routes->post('sheet/update-keterangan/(:num)', 'Payroll::updateKeterangan/$1');
     });
 
     $routes->group('ops_ijo', function ($routes) {
