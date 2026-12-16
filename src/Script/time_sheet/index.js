@@ -649,16 +649,19 @@ $(document).ready(function () {
                     <td class="text-nowrap">${t.activity_date || '-'}</td>
                     <td>${t.activity_time ? String(t.activity_time).slice(0,5) : '-'}</td>
                     ${tdrute}
-                    <td><span class="badge badge-info">${escapeHtml(t.activity_name || '-')}</span></td>
+                    <td>
+                        <span class="badge badge-info">${escapeHtml(t.activity_name || '-')}</span><br>
+                        <span class="small text-muted">[${t.tcode_name}]</span>
+                    </td>
                     <td>${escapeHtml(t.location || '-')}</td>
                     <td>${escapeHtml(t.weather_condition || '-')}</td>
                     <td>${t.speed_knot ? parseFloat(t.speed_knot).toFixed(2)+' kn' : '-'}</td>
                     <td>${t.distance_nm ? parseFloat(t.distance_nm).toFixed(2)+' NM' : '-'}</td>
                     <td class="text-nowrap">${etaText}</td>
                     <td><small>${escapeHtml(t.remarks || '-')}</small></td>
-                    <td><small>${escapeHtml(formatCargoCell(t))}</small></td>
-                    <td><span class="badge badge-${badge} status-badge">${ucfirst(t.status || 'draft')}</span></td>
-                    <td class="text-center text-nowrap">
+                    <td><small>${escapeHtml(formatCargoCell(t))}</small></td>`+
+                    // <td><span class="badge badge-${badge} status-badge">${ucfirst(t.status || 'draft')}</span></td>
+                    `<td class="text-center text-nowrap">
                         <button class="btn btn-sm btn-outline-info btn-detail" data-id="${t.id}" title="Detail"><i class="fas fa-eye"></i></button>
                         <button class="btn btn-sm btn-outline-warning btn-edit" data-id="${t.id}" title="Edit"><i class="fas fa-edit"></i></button>
                         <button class="btn btn-sm btn-outline-danger btn-delete" data-id="${t.id}" title="Hapus"><i class="fas fa-trash"></i></button>

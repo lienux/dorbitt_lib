@@ -101,7 +101,8 @@ class TimeSheetController extends ResourceController
             "ijo_id"    => $ijo_id,
             "status"    => $status,
             "date_from" => $date_from,
-            "date_to"   => $date_to
+            "date_to"   => $date_to,
+            // "order"
         ]);
 
         $urlParams = $this->cH->payload_http_build_query($payload);
