@@ -16,7 +16,7 @@
                 <th rowspan="2">Year Build / Place</th>
 
                 <!-- General Identity (3) -->
-                <th colspan="3">General Identity</th>
+                <th colspan="6">General Identity</th>
 
                 <!-- Machinery & Propulsion (8 existing + 3 RH = 11) -->
                 <th colspan="11">Machinery & Propulsion</th>
@@ -49,6 +49,10 @@
                 <th>Vessel Status</th>
                 <th>IMO Number</th>
                 <th>Call Sign</th>
+
+                <th>Asset Ownership</th>
+                <th>Is Asset</th>
+                <th>IJO Eligible</th>
 
                 <!-- ============ Machinery & Propulsion ============ -->
                 <th>Number of Main Engines</th>

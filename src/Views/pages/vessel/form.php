@@ -148,6 +148,115 @@
         </div>
     </div>
 
+    <!-- ============ BARU: Asset & Ownership Classification ============ -->
+    <div class="row mt-2">
+        <div class="col-12">
+            <hr>
+            <h6 class="text-primary">Asset & Ownership Classification</h6>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 col-sm-12">
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Asset Ownership<span class="text-danger small"> *</span></label>
+                <div class="col-sm-9">
+                    <select name="asset_ownership" id="asset_ownership" class="form-control form-control-sm" required disabled>
+                        <option value="" selected disabled>Choose...</option>
+                        <option value="owned">Owned (Aset Perusahaan)</option>
+                        <option value="chartered">Chartered (Sewa)</option>
+                        <option value="towed_thirdparty">Towed Third Party (Hanya Ditarik)</option>
+                        <option value="leased">Leased (Sewa Guna Usaha)</option>
+                    </select>
+                    <span class="popup-text">Status kepemilikan kapal. Pilih "Towed Third Party" untuk tongkang yang hanya ditunda, bukan aset perusahaan.</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Is Asset</label>
+                <div class="col-sm-9">
+                    <select name="is_asset" id="is_asset" class="form-control form-control-sm" disabled>
+                        <option value="1">Yes (Buat kartu aset & penyusutan)</option>
+                        <option value="0">No (Hanya operasional)</option>
+                    </select>
+                    <span class="popup-text">Jika "No", kapal tidak akan muncul di laporan aset tetap dan tidak dihitung penyusutan.</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Is Third Party</label>
+                <div class="col-sm-9">
+                    <select name="is_third_party" id="is_third_party" class="form-control form-control-sm" disabled>
+                        <option value="0">No (Kapal Perusahaan)</option>
+                        <option value="1">Yes (Kapal Pihak Ketiga)</option>
+                    </select>
+                    <span class="popup-text">Tandai "Yes" jika kapal milik pihak lain (towing/charter).</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">IJO Eligible</label>
+                <div class="col-sm-9">
+                    <select name="ijo_eligible" id="ijo_eligible" class="form-control form-control-sm" disabled>
+                        <option value="1">Yes (Bisa dipilih di IJO)</option>
+                        <option value="0">No (Tidak bisa dipilih)</option>
+                    </select>
+                    <span class="popup-text">Set "No" jika kapal sudah sold/scrapped atau tidak boleh dipakai operasional.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-sm-12">
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Third Party Owner</label>
+                <div class="col-sm-9">
+                    <input type="text" name="third_party_owner_name" id="third_party_owner_name" class="form-control form-control-sm" disabled>
+                    <span class="popup-text">Nama pemilik pihak ketiga (jika bukan aset perusahaan)</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Contract No</label>
+                <div class="col-sm-9">
+                    <input type="text" name="contract_no" id="contract_no" class="form-control form-control-sm" disabled>
+                    <span class="popup-text">Nomor kontrak sewa/towing/perjanjian</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Contract Start</label>
+                <div class="col-sm-9">
+                    <input type="date" name="contract_start" id="contract_start" class="form-control form-control-sm" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Contract End</label>
+                <div class="col-sm-9">
+                    <input type="date" name="contract_end" id="contract_end" class="form-control form-control-sm" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <label class="col-sm-3 col-form-label">Hire Rate</label>
+                <div class="col-sm-9">
+                    <div class="input-group input-group-sm">
+                        <input type="text" name="hire_rate" id="hire_rate" class="form-control form-control-sm inputAngka" disabled>
+                        <div class="input-group-append">
+                            <select name="hire_rate_unit" id="hire_rate_unit" class="form-control form-control-sm" disabled>
+                                <option value="day" selected>Per Day</option>
+                                <option value="month">Per Month</option>
+                                <option value="trip">Per Trip</option>
+                            </select>
+                        </div>
+                    </div>
+                    <span class="popup-text">Tarif sewa/hire (jika chartered/leased)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="mt-4">
         <nav class="ummu-nav">
             <div class="nav nav-tabs">
