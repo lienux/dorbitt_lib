@@ -23,11 +23,9 @@ var app = {
             $ummu.formatter.number($("#form_input #MainEngines, #form_input #AuxiliaryEngines"), 1);
 
             // ============ BARU: Formatter untuk field baru ============
-            // Running hours — biasanya integer, 0 desimal
             $ummu.formatter.number($("#form_input #me_running_hours"), 9);
             $ummu.formatter.number($("#form_input #ae_running_hours"), 9);
             $ummu.formatter.number($("#form_input #generator_running_hours"), 9);
-            // Service interval — jam (integer) & bulan (integer)
             $ummu.formatter.number($("#form_input #me_service_interval"), 9);
             $ummu.formatter.number($("#form_input #me_service_interval_month"), 9);
             $ummu.formatter.number($("#form_input #ae_service_interval"), 9);
@@ -35,33 +33,61 @@ var app = {
             $ummu.formatter.number($("#form_input #me_overhaul_interval"), 9);
             $ummu.formatter.number($("#form_input #oil_change_interval"), 9);
             $ummu.formatter.number($("#form_input #dry_docking_interval_month"), 9);
-            // RH last/next service — integer
             $ummu.formatter.number($("#form_input #me_last_service_rh"), 9);
             $ummu.formatter.number($("#form_input #me_next_service_rh"), 9);
             $ummu.formatter.number($("#form_input #ae_last_service_rh"), 9);
             $ummu.formatter.number($("#form_input #ae_next_service_rh"), 9);
-            // Crew capacity — integer
             $ummu.formatter.number($("#form_input #crew_capacity"), 9);
-            // Bow thruster HP
             $ummu.formatter.number($("#form_input #bow_thruster_hp"), 9);
 
-            // ============ BARU: Init datepicker untuk semua field date baru ============
-            // Panggil ulang agar field baru (yang di-include via PHP) ter-init
+            // ============ BARU: Formatter hire rate ============
+            $ummu.formatter.number2($("#form_input #hire_rate"), 2);
+
+            // ============ BARU: Init datepicker ============
             $ummu.config.datepicker();
 
-            // ============ BARU: Init select2 (jika ada) untuk field status ============
-            // Kalau Anda pakai select2, aktifkan:
-            // if ($.fn.select2) {
-            //     $("#form_input #vessel_status, #form_input #operational_status, #form_input #fuel_type, #form_input #fuel_consumption_unit, #form_input #bow_thruster").select2({ theme: 'bootstrap4', width: '100%' });
-            // }
+            // ============ BARU: Handler asset_ownership ============
+            $('#asset_ownership').on('change', function() {
+                var val = $(this).val();
 
-            // $("#form_input #type").on("change", function(){
-            //     let type_id = $(this).val();
-            //     // app.views.showHide_form(type_id);   // <-- aktifkan kembali
-            // })
+                if (val === 'owned') {
+                    $('#is_asset').val('1');
+                    $('#is_third_party').val('0');
+                    $('#contract_no, #contract_start, #contract_end, #hire_rate, #hire_rate_unit, #third_party_owner_name, #third_party_owner_ref')
+                        .closest('.row').slideUp();
+                    $('#contract_no, #contract_start, #contract_end, #hire_rate, #third_party_owner_name, #third_party_owner_ref').val('');
+                } else if (val === 'towed_thirdparty' || val === 'chartered' || val === 'leased') {
+                    $('#is_asset').val('0');
+                    $('#is_third_party').val('1');
+                    $('#contract_no, #contract_start, #contract_end, #hire_rate, #hire_rate_unit, #third_party_owner_name, #third_party_owner_ref')
+                        .closest('.row').slideDown();
 
-            // $(".barge-spec").removeClass("collapse");
-            // $(".boat-spec").removeClass("collapse");
+                    if (val === 'towed_thirdparty') {
+                        $('#third_party_owner_name, #third_party_owner_ref').closest('.row').slideDown();
+                    } else {
+                        $('#third_party_owner_name, #third_party_owner_ref').closest('.row').slideUp();
+                    }
+                }
+            });
+
+            // ============ BARU: Handler is_third_party ============
+            $('#is_third_party').on('change', function() {
+                var val = $(this).val();
+                if (val === '1') {
+                    $('#third_party_owner_name, #third_party_owner_ref').closest('.row').slideDown();
+                } else {
+                    $('#third_party_owner_name, #third_party_owner_ref').closest('.row').slideUp();
+                    $('#third_party_owner_name, #third_party_owner_ref').val('');
+                }
+            });
+
+            // ============ BARU: Handler ijo_eligible ============
+            $('#ijo_eligible').on('change', function() {
+                var val = $(this).val();
+                if (val === '0') {
+                    console.warn('Kapal ini tidak akan muncul di pilihan IJO');
+                }
+            });
 
             $ummu.dt.modal_list.register("owner_id", {
                 url: "show_owner",
@@ -92,81 +118,13 @@ var app = {
         initTable2: null,
         runing_id: null,
         init: null,
-
-        // general_information: function() {
-        //     return {
-        //         "type": $("#form_input #type").val(),
-        //         "kode": $("#form_input #kode").val(),
-        //         "name": $("#form_input #name").val(),
-        //         "flag_registry": $("#form_input #flag_registry").val(),
-        //         "classification": $("#form_input #classification").val(),
-        //         "yearBuild_place": $("#form_input #yearBuild_place").val(),
-        //     }
-        // },
-
-        // machinary_propulsion: function() {
-        //     return {
-        //         "MainEngines": $("#form_input #MainEngines").val(),
-        //         "BrandMainEngines": $("#form_input #BrandMainEngines").val(),
-        //         "AuxiliaryEngines": $("#form_input #AuxiliaryEngines").val(),
-        //         "BrandAuxiliaryEngines": $("#form_input #BrandAuxiliaryEngines").val(),
-        //         "HorsePower": $("#form_input #HorsePower").val(),
-        //         "lightship": $("#form_input #lightship").val(),
-        //         "propulsion": $("#form_input #propulsion").val(),
-        //         "ServiceSpeed": $("#form_input #ServiceSpeed").val(),
-        //     }
-        // },
-
-        // tank_capacity:function() {
-        //     return {
-        //         "fot": $("#form_input #fot").val(),
-        //         "fwt": $("#form_input #fwt").val(),
-        //     }
-        // },
-
-        // dimension_capacity:function() {
-        //     return {
-        //         "loa": $("#form_input #loa").val(),
-        //         "breadth": $("#form_input #breadth").val(),
-        //         "depth": $("#form_input #depth").val(),
-        //         "MaxDraft": $("#form_input #MaxDraft").val(),
-        //         "Sideboard": $("#form_input #Sideboard").val(),
-        //         "GrossTonnage": $("#form_input #GrossTonnage").val(),
-        //         "Deadweight": $("#form_input #Deadweight").val(),
-        //         "DeckStrength": $("#form_input #DeckStrength").val(),
-        //         "NetTonnage": $("#form_input #NetTonnage").val(),
-        //     }
-        // },
-
-        // fuel_consumtion:function() {
-        //     return {
-        //         "fuelConsumtion_laden_river": $("#form_input #fuelConsumtion_laden_river").val(),
-        //         "fuelConsumtion_laden_sea": $("#form_input #fuelConsumtion_laden_sea").val(),
-        //         "fuelConsumtion_ballast_river": $("#form_input #fuelConsumtion_ballast_river").val(),
-        //         "fuelConsumtion_ballast_sea": $("#form_input #fuelConsumtion_ballast_sea").val(),
-        //         "fuelConsumtion_runningfree": $("#form_input #fuelConsumtion_runningfree").val(),
-        //         "fuelConsumtion_standby": $("#form_input #fuelConsumtion_standby").val(),
-        //     }
-        // },
-
-        // speed:function() {
-        //     return {
-        //         "speed_laden_river": $("#form_input #speed_laden_river").val(),
-        //         "speed_laden_sea": $("#form_input #speed_laden_sea").val(),
-        //         "speed_ballast_river": $("#form_input #speed_ballast_river").val(),
-        //         "speed_ballast_sea": $("#form_input #speed_ballast_sea").val(),
-        //         "speed_runningfree": $("#form_input #speed_runningfree").val(),
-        //     }
-        // },
     },
 
     controllers: {
         index: function() {
             $ummu.dt.controllers.index();
-            // app.controllers.restoreNavTab();   // BARU
         },
 
-        // BARU: Restore tab terakhir yang dibuka (setelah reload)
         restoreNavTab: function() {
             var lastTab = localStorage.getItem("nav_tab_id");
             if (lastTab) {
@@ -177,19 +135,14 @@ var app = {
             }
         },
 
-        // BARU: Handler wajib dari ummu.js
         on_navTab_click: function(nav_tab_id) {
-            // Sudah di-handle otomatis oleh Bootstrap tab,
-            // tapi bisa dipakai untuk logic tambahan (lazy load, dll)
             console.log('Tab clicked:', nav_tab_id);
 
-            // Contoh: kalau tab service dibuka, cek due date & kasih warning
             if (nav_tab_id === 'nav-tab-service') {
                 app.controllers.checkServiceDue();
             }
         },
 
-        // BARU: Cek service due (untuk highlight)
         checkServiceDue: function() {
             var me_next = $("#form_input #me_next_service_date").val();
             var next_dock = $("#form_input #next_dry_docking_date").val();
@@ -207,7 +160,6 @@ var app = {
             $ummu.dt.controllers.reload()
 
             $ummu.dt.init.on('xhr.dt', function (e, settings, json, xhr) {
-                // Gunakan parameter 'json' langsung, bukan .ajax.json()
                 if (json && json.status === true) {
                     if (localStorage.getItem('isDataLocalStorage') == 'true') {
                         localStorage.setItem($ummu.vars.module_kode, JSON.stringify(json));
@@ -224,28 +176,6 @@ var app = {
             $(".card-footer #created_at, .card-footer #created_by, .card-footer #updated_at, .card-footer #updated_by").html("")
             $ummu.views.after_sbToolbar_getData();
         },
-
-        /*show: function (params) {
-            if ($ummu.dt.is_init($table) == true) {
-                $ummu.dt.init_destroy();
-            }
-
-            $ummu.dt.init = new DataTable(
-                $table,
-               $ummu.dt.config.show()
-            );
-
-            $ummu.dt.layout.buttonAll($ummu.dt.init)
-
-            $ummu.dt.init.on('xhr', function () {
-                var response = $ummu.dt.init.ajax.json();
-                if (response.status == true) {
-                    localStorage.setItem($localStrgKey, JSON.stringify(response));
-                }else{
-                    $ummu.modal.ummu_msg(response.message)
-                }
-            });
-        },*/
 
         show_data: function() {
             var payload = {};
@@ -272,17 +202,6 @@ var app = {
         },
 
         sbNew: function () {
-            // $("#nav-tab-machinery").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-tank").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-dimension").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-fuelconsum").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-speed").prop("disabled", true).removeClass("active");
-
-            // $("#nav-machinery").removeClass("show active");
-            // $("#nav-tank").removeClass("show active");
-            // $("#nav-dimension").removeClass("show active");
-            // $("#nav-fuelconsum").removeClass("show active");
-            // $("#nav-speed").removeClass("show active");
         },
 
         sbSave: function () {
@@ -296,14 +215,6 @@ var app = {
             }
 
             if (type_id ) {
-                /*if (type_id == 1) {
-                    var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
-                }else if (type_id == 2) {
-                    var payload = {...app.vars.general_information(), ...app.vars.dimension_capacity()}
-                }else if (type_id == 3) {
-                    var payload = {...app.vars.general_information(), ...app.vars.machinary_propulsion(), ...app.vars.tank_capacity(), ...app.vars.dimension_capacity(), ...app.vars.fuel_consumtion(), ...app.vars.speed()}
-                }*/
-
                 var payload = app.controllers.payload();
 
                 var params = {
@@ -316,18 +227,13 @@ var app = {
                     "loader": true,
                 };
 
-                // console.log(params)
-
                 if (app.validation.save().length > 0) {
-                    // console.log('ada validation')
                     $("#ummu_modal_message").modal('show')
                 }else{
-                    // console.log('tidak ada validation')
                     var ummu = $ummu.ajax.ummu8(params);   
                     ummu.done(function(result) {
                         $ummu.views.after_sbToolbar_save(result, func, id, payload);
                     }).fail(function() {
-                        // An error occurred
                         console.log(ummu)
                     });
                 }
@@ -340,17 +246,7 @@ var app = {
             if ($ummu.url.getParam('id')) {
                 //
             }else{
-                // $("#nav-tab-machinery").prop("disabled", true).removeClass("active");
-                // $("#nav-tab-tank").prop("disabled", true).removeClass("active");
-                // $("#nav-tab-dimension").prop("disabled", true).removeClass("active");
-                // $("#nav-tab-fuelconsum").prop("disabled", true).removeClass("active");
-                // $("#nav-tab-speed").prop("disabled", true).removeClass("active");
-
-                // $("#nav-machinery").removeClass("show active");
-                // $("#nav-tank").removeClass("show active");
-                // $("#nav-dimension").removeClass("show active");
-                // $("#nav-fuelconsum").removeClass("show active");
-                // $("#nav-speed").removeClass("show active");
+                //
             }
         },
 
@@ -374,23 +270,11 @@ var app = {
                 $ummu.views.after_sbToolbar_delete(id, result);
 
             }).fail(function() {
-                // An error occurred
                 console.log(ummu)
             });
         },
 
         sbClear: function() {
-            // $("#nav-tab-machinery").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-tank").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-dimension").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-fuelconsum").prop("disabled", true).removeClass("active");
-            // $("#nav-tab-speed").prop("disabled", true).removeClass("active");
-
-            // $("#nav-machinery").removeClass("show active");
-            // $("#nav-tank").removeClass("show active");
-            // $("#nav-dimension").removeClass("show active");
-            // $("#nav-fuelconsum").removeClass("show active");
-            // $("#nav-speed").removeClass("show active");
         },
 
         payload: function() {
@@ -411,6 +295,19 @@ var app = {
                 "owner": $("#form_input #owner_id").val(),
                 "owner_id": $("#form_input #owner_id").attr('data-id'),
                 "operator": $("#form_input #operator").val(),
+
+                // ============ BARU: ASSET & OWNERSHIP CLASSIFICATION ============
+                "asset_ownership": $("#form_input #asset_ownership").val(),
+                "is_asset": $("#form_input #is_asset").val(),
+                "is_third_party": $("#form_input #is_third_party").val(),
+                "ijo_eligible": $("#form_input #ijo_eligible").val(),
+                "contract_no": $("#form_input #contract_no").val(),
+                "contract_start": $("#form_input #contract_start").val() || null,
+                "contract_end": $("#form_input #contract_end").val() || null,
+                "hire_rate": $("#form_input #hire_rate").val() || null,
+                "hire_rate_unit": $("#form_input #hire_rate_unit").val() || 'day',
+                "third_party_owner_name": $("#form_input #third_party_owner_name").val(),
+                "third_party_owner_ref": $("#form_input #third_party_owner_ref").val(),
 
                 // ============ MACHINERY ============
                 "MainEngines": $("#form_input #MainEngines").val(),
@@ -525,7 +422,6 @@ var app = {
         },
 
         on_click_tbody_trtd_child_ms_owner: function(row) {
-            // console.log(row)
             $("#owner_id").val(row.name).attr('data-id', row.id);
         },
     },
@@ -537,13 +433,11 @@ var app = {
             var flag_registry = $("#form_input #flag_registry").val();
             var classification = $("#form_input #classification").val();
             var yearBuild_place = $("#form_input #yearBuild_place").val();
-            // BARU
             var type_id = $("#form_input #type").val();
             var vessel_status = $("#form_input #vessel_status").val();
 
             var $var = [];
 
-            // Existing validations...
             if (name == '' || name == null || name == 'undefined') {
                 $("#ummu_modal_message #alert").append(
                     '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
@@ -580,7 +474,6 @@ var app = {
                 $var.push('yearBuild_place');
             }
 
-            // ============ BARU ============
             if (vessel_status == '' || vessel_status == null || vessel_status == 'undefined') {
                 $("#ummu_modal_message #alert").append(
                     '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
@@ -590,7 +483,6 @@ var app = {
                 $var.push('vessel_status');
             }
 
-            // Validasi IMO format (jika diisi) — 7 digit angka
             var imo_number = $("#form_input #imo_number").val();
             if (imo_number && !/^\d{7}$/.test(imo_number)) {
                 $("#ummu_modal_message #alert").append(
@@ -601,7 +493,6 @@ var app = {
                 $var.push('imo_number');
             }
 
-            // Validasi MMSI format (jika diisi) — 9 digit angka
             var mmsi = $("#form_input #mmsi").val();
             if (mmsi && !/^\d{9}$/.test(mmsi)) {
                 $("#ummu_modal_message #alert").append(
@@ -612,8 +503,6 @@ var app = {
                 $var.push('mmsi');
             }
 
-            // ============ BARU: Validasi Service Interval Logic ============
-            // Next service date tidak boleh lebih kecil dari last service date
             var me_last = $("#form_input #me_last_service_date").val();
             var me_next = $("#form_input #me_next_service_date").val();
             if (me_last && me_next && me_next < me_last) {
@@ -636,7 +525,6 @@ var app = {
                 $var.push('ae_next_service_date');
             }
 
-            // ============ BARU: Validasi Next RH >= Last RH ============
             var me_last_rh = parseFloat($("#form_input #me_last_service_rh").val()) || 0;
             var me_next_rh = parseFloat($("#form_input #me_next_service_rh").val()) || 0;
             if (me_last_rh && me_next_rh && me_next_rh <= me_last_rh) {
@@ -646,6 +534,65 @@ var app = {
                     '</div>'
                 )
                 $var.push('me_next_service_rh');
+            }
+
+            // ============ BARU: Validasi Asset Ownership ============
+            var asset_ownership = $("#form_input #asset_ownership").val();
+            if (asset_ownership == '' || asset_ownership == null || asset_ownership == 'undefined') {
+                $("#ummu_modal_message #alert").append(
+                    '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
+                        '<i class="bi bi-exclamation-octagon me-1"></i> The Asset Ownership field is required.'+
+                    '</div>'
+                )
+                $var.push('asset_ownership');
+            }
+
+            if (asset_ownership && asset_ownership !== 'owned') {
+                var contract_no = $("#form_input #contract_no").val();
+                if (contract_no == '' || contract_no == null) {
+                    $("#ummu_modal_message #alert").append(
+                        '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
+                            '<i class="bi bi-exclamation-octagon me-1"></i> Contract No is required for non-owned vessels.'+
+                        '</div>'
+                    )
+                    $var.push('contract_no');
+                }
+
+                var contract_start = $("#form_input #contract_start").val();
+                var contract_end = $("#form_input #contract_end").val();
+                if (contract_start && contract_end && contract_end < contract_start) {
+                    $("#ummu_modal_message #alert").append(
+                        '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
+                            '<i class="bi bi-exclamation-octagon me-1"></i> Contract End Date cannot be earlier than Contract Start Date.'+
+                        '</div>'
+                    )
+                    $var.push('contract_end');
+                }
+
+                var is_third_party = $("#form_input #is_third_party").val();
+                if (is_third_party == '1') {
+                    var third_party_owner_name = $("#form_input #third_party_owner_name").val();
+                    if (third_party_owner_name == '' || third_party_owner_name == null) {
+                        $("#ummu_modal_message #alert").append(
+                            '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
+                                '<i class="bi bi-exclamation-octagon me-1"></i> Third Party Owner Name is required when Is Third Party = Yes.'+
+                            '</div>'
+                        )
+                        $var.push('third_party_owner_name');
+                    }
+                }
+
+                if (asset_ownership === 'chartered' || asset_ownership === 'leased') {
+                    var hire_rate = $("#form_input #hire_rate").val();
+                    if (hire_rate == '' || hire_rate == null) {
+                        $("#ummu_modal_message #alert").append(
+                            '<div class="alert alert-danger alert-dismissible fade show" role="alert">'+
+                                '<i class="bi bi-exclamation-octagon me-1"></i> Hire Rate is required for chartered/leased vessels.'+
+                            '</div>'
+                        )
+                        $var.push('hire_rate');
+                    }
+                }
             }
 
             return $var;
@@ -674,6 +621,20 @@ var app = {
             $("#owner").val(row.owner)
             $("#owner_id").val(row.owner_name).attr('data-id', row.owner_id)
             $("#operator").val(row.operator)
+
+            // ============ BARU: ASSET & OWNERSHIP CLASSIFICATION ============
+            $("#asset_ownership").val(row.asset_ownership || 'owned');
+            $("#is_asset").val(row.is_asset != null ? String(row.is_asset) : '1');
+            $("#is_third_party").val(row.is_third_party != null ? String(row.is_third_party) : '0');
+            $("#ijo_eligible").val(row.ijo_eligible != null ? String(row.ijo_eligible) : '1');
+            $("#contract_no").val(row.contract_no);
+            $("#contract_start").val(row.contract_start);
+            $("#contract_end").val(row.contract_end);
+            $("#hire_rate").val(row.hire_rate);
+            $("#hire_rate_unit").val(row.hire_rate_unit || 'day');
+            $("#third_party_owner_name").val(row.third_party_owner_name);
+            $("#third_party_owner_ref").val(row.third_party_owner_ref);
+            $("#asset_ownership").trigger('change');
 
             // ============ MACHINERY ============
             $("#MainEngines").val(row.MainEngines)
@@ -780,67 +741,10 @@ var app = {
 
             $ummu.views.setIdentitiyToForm(row)
             $ummu.button.sbBtn_on_showData()
-
-            // app.views.showHide_form(row.type_id)
         },
 
         showHide_form: function(type_id)
         {
-            /*// Type 1 = Tugboat, Type 2 = Barge, Type 3 = Cargo
-            var show_machinery  = false;
-            var show_tank       = false;
-            var show_dimension  = false;
-            var show_fuel       = false;
-            var show_speed      = false;
-            var show_service    = false;
-            var show_cert       = false;
-
-            if (type_id == "1") {
-                // Tugboat — mesin lengkap
-                show_machinery = show_tank = show_fuel = show_speed = show_service = show_cert = true;
-                show_dimension = false;
-            } else if (type_id == "2") {
-                // Barge — tidak ada mesin, tapi tetap punya sertifikat & docking
-                show_dimension = true;
-                show_service   = true;   // docking tetap relevan
-                show_cert      = true;
-                show_machinery = show_tank = show_fuel = show_speed = false;
-            } else if (type_id == "3") {
-                // Cargo — semua
-                show_machinery = show_tank = show_dimension = show_fuel = show_speed = show_service = show_cert = true;
-            }
-
-            // Tab list
-            var tabs = [
-                { id: 'machinery',  show: show_machinery },
-                { id: 'tank',       show: show_tank },
-                { id: 'dimension',  show: show_dimension },
-                { id: 'fuelconsum', show: show_fuel },
-                { id: 'speed',      show: show_speed },
-                { id: 'service',    show: show_service },
-                { id: 'certificate',show: show_cert },
-            ];
-
-            var firstActive = null;
-
-            tabs.forEach(function(t) {
-                var $btn  = $('#nav-tab-' + t.id);
-                var $pane = $('#nav-' + t.id);
-
-                $btn.prop('disabled', !t.show);
-                $btn.removeClass('active');
-                $pane.removeClass('show active');
-
-                if (t.show && firstActive === null) {
-                    firstActive = t.id;
-                }
-            });
-
-            // Aktifkan tab pertama yang valid
-            if (firstActive) {
-                $('#nav-tab-' + firstActive).addClass('active');
-                $('#nav-' + firstActive).addClass('show active');
-            }*/
         },
     },
 
@@ -874,6 +778,27 @@ var app = {
                     }},
                     { data: "imo_number", render: function(data) { return data || '-'; }},
                     { data: "call_sign",  render: function(data) { return data || '-'; }},
+
+                    // ============ BARU: Asset & Ownership ============
+                    { data: "asset_ownership", render: function(data) {
+                        var map = {
+                            owned:            '<span class="badge badge-primary">Owned</span>',
+                            chartered:        '<span class="badge badge-warning">Chartered</span>',
+                            towed_thirdparty: '<span class="badge badge-info">Towed 3rd Party</span>',
+                            leased:           '<span class="badge badge-secondary">Leased</span>',
+                        };
+                        return map[data] || data || '-';
+                    }},
+                    { data: "is_asset", render: function(data) {
+                        return data == 1
+                            ? '<span class="badge badge-success">Yes</span>'
+                            : '<span class="badge badge-danger">No</span>';
+                    }},
+                    { data: "ijo_eligible", render: function(data) {
+                        return data == 1
+                            ? '<span class="badge badge-success">Eligible</span>'
+                            : '<span class="badge badge-danger">Not Eligible</span>';
+                    }},
 
                     // ============ Machinery ============
                     { data: "MainEngines"},

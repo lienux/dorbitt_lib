@@ -138,6 +138,13 @@ class VesselController extends ResourceController
             'type', 'type_id', 'kode', 'name', 'flag_registry', 'classification', 'yearBuild_place',
             'vessel_status', 'operational_status', 'imo_number', 'call_sign', 'mmsi', 'owner', 'owner_id', 'operator',
 
+            // BARU: ASSET & OWNERSHIP CLASSIFICATION
+            'asset_ownership', 'is_asset', 'is_third_party', 'ijo_eligible',
+            'contract_no', 'contract_start', 'contract_end',
+            'hire_rate', 'hire_rate_unit',
+            'third_party_owner_name', 'third_party_owner_ref',
+            'external_ref',
+
             // MACHINERY
             'MainEngines', 'BrandMainEngines', 'AuxiliaryEngines', 'BrandAuxiliaryEngines',
             'HorsePower', 'lightship', 'propulsion', 'ServiceSpeed',
@@ -187,16 +194,6 @@ class VesselController extends ResourceController
             // Ambil dari $json (hasil getJSON/getPost/getVar)
             $value = $json[$field] ?? null;
             
-            /*// Rename: type → type_id
-            if ($field === 'type') {
-                // Kalau di JSON sudah ada 'type_id', jangan overwrite
-                if (!isset($json['type_id'])) {
-                    $payload['type_id'] = $value;
-                }
-                // skip 'type' — jangan masukkan ke payload
-            } else {
-                $payload[$field] = $value;
-            }*/
             $payload[$field] = $value;
         }
         
