@@ -10987,6 +10987,12 @@ var $ummu = {
         initTable: function ($tableID) {
             $tableID.bootstrapTable({
                 locale: "en-US",
+                // showToggle: true,
+                // clickToSelect: true,
+                // fixedColumns: true,
+                // fixedNumber: "2",
+                // fixedRightNumber: "2",
+                // showFooter: true
             });
 
             var table_id = $tableID[0].id;
