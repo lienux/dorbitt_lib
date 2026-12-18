@@ -122,7 +122,7 @@
                         <th>ETA</th>
                         <th>Remarks</th>
                         <th>Cargo</th>
-                        <!-- <th>Status</th> -->
+                        <th>Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
