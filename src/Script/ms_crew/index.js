@@ -27,9 +27,9 @@ var app = {
             $ummu.formatter.input_rupiah.load(jQuery('#basic_salary'));
             $ummu.formatter.input_rupiah.load(jQuery('#tunjangan'));
 
-            $ummu.dt.modal_list.register("vessel_id", {
+            $ummu.dt.modal_list.register("tugboat", {
                 url: "show_tugboat",
-                inputId: "vessel_id",
+                inputId: "tugboat",
                 inputValueField: "name",
                 columns: [
                     {
@@ -46,13 +46,14 @@ var app = {
                     { title: "Name", data: "name" },
                 ],
                 onSelect: function (row) {
-                    console.log("vessel_id dipilih:", row);
+                    console.log("tugboat dipilih:", row);
+                    $("#tugboat").val(row.name).attr('data-id', row.id)
                 }
             });
 
-            $ummu.dt.modal_list.register("rank_id", {
+            $ummu.dt.modal_list.register("crew_ranks", {
                 url: "crew-ranks",
-                inputId: "rank_id",
+                inputId: "crew_ranks",
                 inputValueField: "rank_name_en",
                 columns: [
                     {
@@ -71,7 +72,8 @@ var app = {
                     { title: "Name ID", data: "rank_name_id" },
                 ],
                 onSelect: function (row) {
-                    console.log("rank_id dipilih:", row);
+                    console.log("crew_ranks dipilih:", row);
+                    $("#crew_ranks").val(row.rank_name_en).attr('data-id', row.id)
                 }
             });
 
@@ -97,6 +99,58 @@ var app = {
                 ],
                 onSelect: function (row) {
                     console.log("bank_id dipilih:", row);
+                    $("#bank_id").val(row.nama_singkat).attr('data-id', row.id)
+                }
+            });
+
+            /*Filters*/
+            $ummu.dt.modal_list.register("filter_vessel_id", {
+                url: "show_tugboat",
+                inputId: "filter_vessel_id",
+                inputValueField: "name",
+                columns: [
+                    {
+                        title: "ID",
+                        data: "id",
+                        render: function (data, type, row) {
+                            return (
+                                '<a href="javascript:void(0);"><div><span class="">' +
+                                data +
+                                '</span> <i class="fas fa-external-link-alt ml-2"></i></div></a>'
+                            );
+                        },
+                    },
+                    { title: "Name", data: "name" },
+                ],
+                onSelect: function (row) {
+                    console.log("filter_vessel_id dipilih:", row);
+                    $("#filter_vessel_id").val(row.name).attr('data-id', row.id)
+                }
+            });
+
+            $ummu.dt.modal_list.register("filter_rank_id", {
+                url: "crew-ranks",
+                inputId: "filter_rank_id",
+                inputValueField: "rank_name_en",
+                columns: [
+                    {
+                        title: "ID",
+                        data: "id",
+                        render: function (data, type, row) {
+                            return (
+                                '<a href="javascript:void(0);"><div><span class="">' +
+                                data +
+                                '</span> <i class="fas fa-external-link-alt ml-2"></i></div></a>'
+                            );
+                        },
+                    },
+                    { title: "Code", data: "rank_code" },
+                    { title: "Name EN", data: "rank_name_en" },
+                    { title: "Name ID", data: "rank_name_id" },
+                ],
+                onSelect: function (row) {
+                    console.log("filter_rank_id dipilih:", row);
+                    $("#filter_rank_id").val(row.rank_name_en).attr('data-id', row.id)
                 }
             });
 
@@ -435,14 +489,26 @@ var app = {
             // $ummu.controllers.show_data_link(id)
             if (id == 'crew_ranks') {
                 // $ummu.controllers.show_crew_ranks(id);
-            }else if (id == 'tugboat') {
+                $ummu.dt.modal_list.show("crew_ranks");
+            }
+            else if (id == 'tugboat') {
                 // $ummu.controllers.show_tugboat(id);
-            }else if (id == 'vessel_id') {
-                $ummu.dt.modal_list.show("vessel_id");
-            }else if (id == 'rank_id') {
-                $ummu.dt.modal_list.show("rank_id");
-            }else if (id == 'bank_id') {
+                $ummu.dt.modal_list.show("tugboat");
+            }
+            // else if (id == 'vessel_id') {
+            //     $ummu.dt.modal_list.show("vessel_id");
+            // }
+            // else if (id == 'rank_id') {
+            //     $ummu.dt.modal_list.show("rank_id");
+            // }
+            else if (id == 'bank_id') {
                 $ummu.dt.modal_list.show("bank_id");
+            }
+            else if (id == 'filter_vessel_id') {
+                $ummu.dt.modal_list.show("filter_vessel_id");
+            }
+            else if (id == 'filter_rank_id') {
+                $ummu.dt.modal_list.show("filter_rank_id");
             }
         },
 
@@ -803,7 +869,7 @@ var app = {
         },
 
         forClear: function() {
-            $ummu.views.clearForm();
+            // $ummu.views.clearForm();
             $("#form_input input")
             // .not('#fixed_cost, #variable_cost')
             .val('');
@@ -1337,10 +1403,10 @@ var app = {
                 // d.date_to   = $("#date_to").val()   || "";
 
                 // filter opsional
-                var vessel_id = $("#form_filter #vessel_id").data('id');
+                var vessel_id = $("#filter_vessel_id").data('id');
                 if (vessel_id) d.vessel_id = vessel_id;
 
-                var rank_id = $("#form_filter #rank_id").data('id');
+                var rank_id = $("#filter_rank_id").data('id');
                 if (rank_id) d.rank_id = rank_id;
 
                 // // filter dari modal_filter (via localStorage)
