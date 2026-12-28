@@ -15,14 +15,14 @@ var $ummu = {
 
     config: {
         autoload: function () {
+            $ummu.url.load()
+            $ummu.formatter.load()
             $ummu.events.onClick.dorbittButton()
             $ummu.events.onChange.dorbittCheckBox()
             $ummu.events.onChange.dorbittRadio()
             $ummu.events.onChange.selectOption()
             $ummu.events.onChangeFileGalleryUpload()
             $ummu.events.onChange.inputFile_onChange_fileUpload()
-            $ummu.url.load()
-            $ummu.formatter.load()
 
             $("#modal_filter").on("shown.bs.modal", function () {
                 let date_from = localStorage.getItem("date_from");
@@ -4519,7 +4519,7 @@ var $ummu = {
         // * */
         ummuBTshow: function (payload) {
             var jqXHR = $.ajax({
-                url: $ummu.vars.page_url + "show",
+                url: `${$ummu.vars.page_url}show`,
                 method: payload.type,
                 timeout: 0,
                 headers: {
@@ -10171,65 +10171,6 @@ var $ummu = {
             // return USDollar.format(data);
         },
 
-        date: {
-            dateToYmd: function (data) {
-                var d = new Date(data),
-                    month = "" + (d.getMonth() + 1),
-                    day = "" + d.getDate(),
-                    year = d.getFullYear();
-
-                if (month.length < 2) month = "0" + month;
-                if (day.length < 2) day = "0" + day;
-
-                return [year, month, day].join("-");
-            },
-            dmyToYmd: function (dmy) {
-                const myArray = dmy.split("-");
-
-                var d = myArray[0];
-                var m = myArray[1];
-                var y = myArray[2];
-
-                var new_dmy = y + "-" + m + "-" + d;
-
-                var dt = new Date(new_dmy),
-                    month = "" + (dt.getMonth() + 1),
-                    day = "" + dt.getDate(),
-                    year = dt.getFullYear();
-
-                if (month.length < 2) month = "0" + month;
-                if (day.length < 2) day = "0" + day;
-
-                return [year, month, day].join("-");
-            },
-            formatMicrosoftJSONDate: function (microsoftDate) {
-                var timestamp = parseInt(microsoftDate.replace(/[^0-9]/g, ''), 10);
-                var date = new Date(timestamp);
-
-                var year = date.getFullYear();
-                var month = (date.getMonth() + 1).toString().padStart(2, '0');
-                var day = date.getDate().toString().padStart(2, '0');
-                var hours = date.getHours().toString().padStart(2, '0');
-                var minutes = date.getMinutes().toString().padStart(2, '0');
-                var seconds = date.getSeconds().toString().padStart(2, '0');
-
-                return `${year}-${month}-${day}`;
-            },
-            MsJsonDate: function (microsoftDate) {
-                var timestamp = parseInt(microsoftDate.replace(/[^0-9]/g, ''), 10);
-                var date = new Date(timestamp);
-
-                var year = date.getFullYear();
-                var month = (date.getMonth() + 1).toString().padStart(2, '0');
-                var day = date.getDate().toString().padStart(2, '0');
-                var hours = date.getHours().toString().padStart(2, '0');
-                var minutes = date.getMinutes().toString().padStart(2, '0');
-                var seconds = date.getSeconds().toString().padStart(2, '0');
-
-                return `${year}-${month}-${day}`;
-            }
-        },
-
         duration_menit: function (data) {
             return data + " menit";
         },
@@ -10248,14 +10189,6 @@ var $ummu = {
             } else {
                 return "";
             }
-        },
-
-        sap: {
-            operation: function (index, row) {
-                if (row) {
-                    return row.operation_kode + " | " + row.operation_name;
-                }
-            },
         },
 
         checked_if_value: function (data) {
@@ -10323,6 +10256,91 @@ var $ummu = {
             );
         },
 
+        iconFormatter: function (value, row, index) {
+            if (!value) return '-';
+
+            const decoded = new DOMParser()
+                .parseFromString(value, 'text/html')
+                .documentElement.textContent;
+
+            return decoded;
+        },
+
+        btID: function (index, row) {
+            return '<a href="javascript:void(0)" title="Detail" id="dorbitt_btn_id">' +
+                '<div class="d-flex justify-content-between align-items-center">' +
+                row.id + '<i class="bi bi-link-45deg"></i>' +
+                '</div>' +
+                '</a>';
+        },
+
+        date: {
+            dateToYmd: function (data) {
+                var d = new Date(data),
+                    month = "" + (d.getMonth() + 1),
+                    day = "" + d.getDate(),
+                    year = d.getFullYear();
+
+                if (month.length < 2) month = "0" + month;
+                if (day.length < 2) day = "0" + day;
+
+                return [year, month, day].join("-");
+            },
+            dmyToYmd: function (dmy) {
+                const myArray = dmy.split("-");
+
+                var d = myArray[0];
+                var m = myArray[1];
+                var y = myArray[2];
+
+                var new_dmy = y + "-" + m + "-" + d;
+
+                var dt = new Date(new_dmy),
+                    month = "" + (dt.getMonth() + 1),
+                    day = "" + dt.getDate(),
+                    year = dt.getFullYear();
+
+                if (month.length < 2) month = "0" + month;
+                if (day.length < 2) day = "0" + day;
+
+                return [year, month, day].join("-");
+            },
+            formatMicrosoftJSONDate: function (microsoftDate) {
+                var timestamp = parseInt(microsoftDate.replace(/[^0-9]/g, ''), 10);
+                var date = new Date(timestamp);
+
+                var year = date.getFullYear();
+                var month = (date.getMonth() + 1).toString().padStart(2, '0');
+                var day = date.getDate().toString().padStart(2, '0');
+                var hours = date.getHours().toString().padStart(2, '0');
+                var minutes = date.getMinutes().toString().padStart(2, '0');
+                var seconds = date.getSeconds().toString().padStart(2, '0');
+
+                return `${year}-${month}-${day}`;
+            },
+            MsJsonDate: function (microsoftDate) {
+                var timestamp = parseInt(microsoftDate.replace(/[^0-9]/g, ''), 10);
+                var date = new Date(timestamp);
+
+                var year = date.getFullYear();
+                var month = (date.getMonth() + 1).toString().padStart(2, '0');
+                var day = date.getDate().toString().padStart(2, '0');
+                var hours = date.getHours().toString().padStart(2, '0');
+                var minutes = date.getMinutes().toString().padStart(2, '0');
+                var seconds = date.getSeconds().toString().padStart(2, '0');
+
+                return `${year}-${month}-${day}`;
+            }
+        },
+
+        sap: {
+            operation: function (index, row) {
+                if (row) {
+                    return row.operation_kode + " | " + row.operation_name;
+                }
+            },
+        },
+
         goods_evaluation: {
             status: function (row) {
                 if (row.status_id == 2) {
@@ -10338,14 +10356,6 @@ var $ummu = {
                     return '<span class="badge badge-secondary">' + row.fekb_number + '</span>';
                 }
             }
-        },
-
-        btID: function (index, row) {
-            return '<a href="javascript:void(0)" title="Detail" id="dorbitt_btn_id">' +
-                '<div class="d-flex justify-content-between align-items-center">' +
-                row.id + '<i class="bi bi-link-45deg"></i>' +
-                '</div>' +
-                '</a>';
         },
 
         /**
@@ -11081,6 +11091,49 @@ var $ummu = {
 
             $('div[data-tableid=' + table_id + ']' + ' button[name=bt_btn_new]').removeClass('btn-secondary')
             $('div[data-tableid=' + table_id + ']' + ' button[name=bt_btn_edit]').removeClass('btn-primary')
+        },
+
+        init: function (tb) {
+            if (tb) {
+                $tableID = tb
+            }else{
+                $tableID = $table;
+            }
+
+            const baseUrl = $tableID.data('base-url') || window.$base_url || '';
+            window.$base_url = baseUrl; // pastikan global tersedia untuk events
+
+            // Safety check
+            if (typeof $.fn.bootstrapTable !== 'function') {
+                console.error('[$ummu.bt.init] bootstrapTable plugin belum terpasang.');
+                return;
+            }
+
+            $tableID.bootstrapTable({
+                ajax: app.controllers.show,
+                toolbar: '#toolbar',
+                search: true,
+                searchHighlight: true,
+                showRefresh: true,
+                showToggle: true,
+                showFullscreen: true,
+                showColumns: true,
+                showColumnsToggleAll: true,
+                showPaginationSwitch: true,
+                pagination: true,
+                pageSize: 10,
+                pageList: [10, 25, 50, 100, 'all'],
+                idField: 'id',
+                checkboxHeader: true,
+                clickToSelect: true,
+                filterControl: true,
+                fixedColumns: true,
+                fixedNumber: 3,
+                fixedRightNumber: 1,
+                height: 560,
+                classes: 'table table-bordered table-sm text-nowrap',
+                columns: app.bt.config.columns()
+            });
         },
 
         remove: function ($table_id) {
@@ -16618,32 +16671,33 @@ var $ummu = {
 
                     var row = $ummu.dt.init_j[key].row(this).data();
 
-                    // 1. Set value default ke input target (jika didefinisikan)
-                    if (cfg.inputId) {
-                        $("#" + cfg.inputId).val(row[cfg.inputValueField || "name"]).attr("data-id", row.id);
-                    }
-                    if (cfg.inputKodeField && cfg.inputId) {
-                        $ummu.vars.listData.selectKode = row[cfg.inputKodeField];
-                    } else {
-                        $ummu.vars.listData.selectKode = row.id;
-                    }
+                    // // 1. Set value default ke input target (jika didefinisikan)
+                    // if (cfg.inputId) {
+                    //     $("#" + cfg.inputId).val(row[cfg.inputValueField || "name"]).attr("data-id", row.id);
+                    // }
+                    // if (cfg.inputKodeField && cfg.inputId) {
+                    //     $ummu.vars.listData.selectKode = row[cfg.inputKodeField];
+                    // } else {
+                    //     $ummu.vars.listData.selectKode = row.id;
+                    // }
 
-                    // 2. Tutup modal
-                    $("#modal_listData").modal("hide");
+                    // // 2. Tutup modal
+                    // $("#modal_listData").modal("hide");
 
-                    // 3. Callback custom dari config
-                    if (cfg.onSelect && typeof cfg.onSelect === "function") {
-                        cfg.onSelect(row, key, params);
-                    }
+                    // // 3. Callback custom dari config
+                    // if (cfg.onSelect && typeof cfg.onSelect === "function") {
+                    //     cfg.onSelect(row, key, params);
+                    // }
 
-                    // 4. Backward compat: callback di app.controllers
-                    var handlerName = cfg.onSelectName || ('on_click_tbody_trtd_child_' + key);
-                    if (app && app.controllers && typeof app.controllers[handlerName] !== "undefined") {
-                        console.log('function app.controllers.' + handlerName + ' is OK.');
-                        app.controllers[handlerName](row);
-                    } else if (!cfg.onSelect) {
-                        console.log('plese create function app.controllers.' + handlerName + '.');
-                    }
+                    // // 4. Backward compat: callback di app.controllers
+                    // var handlerName = cfg.onSelectName || ('on_click_tbody_trtd_child_' + key);
+                    // if (app && app.controllers && typeof app.controllers[handlerName] !== "undefined") {
+                    //     console.log('function app.controllers.' + handlerName + ' is OK.');
+                    //     app.controllers[handlerName](row);
+                    // } else if (!cfg.onSelect) {
+                    //     console.log('plese create function app.controllers.' + handlerName + '.');
+                    // }
+                    console.log(row)
                 });
             },
         },

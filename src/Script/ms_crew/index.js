@@ -96,7 +96,7 @@ var app = {
                     { title: "Nama Singkat", data: "nama_singkat" },
                 ],
                 onSelect: function (row) {
-                    console.log("rank_id dipilih:", row);
+                    console.log("bank_id dipilih:", row);
                 }
             });
 
@@ -434,9 +434,9 @@ var app = {
             console.log(id)
             // $ummu.controllers.show_data_link(id)
             if (id == 'crew_ranks') {
-                $ummu.controllers.show_crew_ranks(id);
+                // $ummu.controllers.show_crew_ranks(id);
             }else if (id == 'tugboat') {
-                $ummu.controllers.show_tugboat(id);
+                // $ummu.controllers.show_tugboat(id);
             }else if (id == 'vessel_id') {
                 $ummu.dt.modal_list.show("vessel_id");
             }else if (id == 'rank_id') {
@@ -459,20 +459,20 @@ var app = {
             app.views.form_tr_perubahan_data()
         },
 
-        on_click_tbody_trtd_child_vessel_id: function(row) {
-            // console.log(row)
-            $("#vessel_id").val(row.name).attr('data-id', row.id)
-        },
+        // on_click_tbody_trtd_child_vessel_id: function(row) {
+        //     // console.log(row)
+        //     $("#vessel_id").val(row.name).attr('data-id', row.id)
+        // },
 
-        on_click_tbody_trtd_child_rank_id: function(row) {
-            // console.log(row)
-            $("#rank_id").val(row.rank_name_en).attr('data-id', row.id)
-        },
+        // on_click_tbody_trtd_child_rank_id: function(row) {
+        //     // console.log(row)
+        //     $("#rank_id").val(row.rank_name_en).attr('data-id', row.id)
+        // },
 
-        on_click_tbody_trtd_child_bank_id: function(row) {
-            // console.log(row)
-            $("#bank_id").val(row.nama_singkat).attr('data-id', row.id)
-        },
+        // on_click_tbody_trtd_child_bank_id: function(row) {
+        //     // console.log(row)
+        //     $("#bank_id").val(row.nama_singkat).attr('data-id', row.id)
+        // },
 
         tr_sign_crew: function () {
             const id = $ummu.url.getParam('id');
