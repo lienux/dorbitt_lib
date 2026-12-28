@@ -571,6 +571,7 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
         $routes->post('adjustment/delete/(:num)',      'Payroll::adjustmentDelete/$1');
 
         $routes->post('sheet/update-keterangan/(:num)', 'Payroll::updateKeterangan/$1');
+        $routes->get('export-pdf/(:num)', 'Payroll::exportPdf/$1');
     });
 
     $routes->group('ops_ijo', function ($routes) {
