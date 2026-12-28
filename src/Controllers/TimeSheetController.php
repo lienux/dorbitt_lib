@@ -102,7 +102,8 @@ class TimeSheetController extends ResourceController
             "status"    => $status,
             "date_from" => $date_from,
             "date_to"   => $date_to,
-            // "order"
+            "order"     => 'activity_datetime',
+            "sort"      => 'ASC'
         ]);
 
         $urlParams = $this->cH->payload_http_build_query($payload);
@@ -477,6 +478,8 @@ class TimeSheetController extends ResourceController
             "ijo_id"    => $ijoId,
             "date_from" => $dateFrom,
             "date_to"   => $dateTo,
+            "order"     => 'activity_datetime',
+            "sort"      => 'ASC'
         ]);
 
         $urlParams = $this->cH->payload_http_build_query($payload);
@@ -505,24 +508,24 @@ class TimeSheetController extends ResourceController
         $sheet->setTitle('Timesheet');
 
         // ✅ UPDATE: range merge diperluas ke K (tambah kolom Cargo)
-        $sheet->mergeCells('A1:K1');
+        $sheet->mergeCells('A1:M1');
         $sheet->setCellValue('A1', 'LAPORAN TIMESHEET');
-        $sheet->mergeCells('A2:K2');
+        $sheet->mergeCells('A2:M2');
         $sheet->setCellValue('A2', 'IJO: ' . ($rows[0]->ijo_number ?? '-') . ' | Client: ' . ($rows[0]->j_client_name ?? '-'));
-        $sheet->mergeCells('A3:K3');
+        $sheet->mergeCells('A3:M3');
         $sheet->setCellValue('A3', 'Tugboat: ' . ($rows[0]->j_tugboat_name ?? '-') . ' | Barge: ' . ($rows[0]->j_barge_name ?? '-'));
 
-        $sheet->getStyle('A1:K1')->getFont()->setBold(true)->setSize(14);
-        $sheet->getStyle('A1:K3')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
+        $sheet->getStyle('A1:M1')->getFont()->setBold(true)->setSize(14);
+        $sheet->getStyle('A1:M3')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
 
         // ✅ UPDATE: tambah header "Cargo", Status geser ke K
-        $headers = ['No','Tanggal','Jam','Activity','Lokasi / Posisi','Koordinat','Speed (Knot)','Jarak (NM)','ETA','Cargo','Status'];
+        $headers = ['No','Tanggal','Jam','Durasi','Activity','Lokasi / Posisi','Cuaca','Koordinat','Speed (Knot)','Jarak (NM)','ETA','Cargo','Remark'];
         $col = 'A';
         foreach ($headers as $h) {
             $sheet->setCellValue($col . '5', $h);
             $col++;
         }
-        $sheet->getStyle('A5:K5')->applyFromArray([
+        $sheet->getStyle('A5:M5')->applyFromArray([
             'font'      => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
             'fill'      => ['fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID, 'startColor' => ['rgb' => '4472C4']],
             'alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER],
@@ -533,31 +536,33 @@ class TimeSheetController extends ResourceController
         foreach ($rows as $r) {
             $coord = (!empty($r->latitude) && !empty($r->longitude))
                    ? $r->latitude . ', ' . $r->longitude : '-';
-            $eta  = !empty($r->eta_time) ? date('d/m/Y H:i', strtotime($r->eta_time)) : '-';
+            $eta  = !empty($r->eta_time) ? date('Y-m-d H:i', strtotime($r->eta_time)) : '-';
             $time = !empty($r->activity_time) ? substr($r->activity_time, 0, 5) : '-';
-            $date = !empty($r->activity_date) ? date('d/m/Y', strtotime($r->activity_date)) : '-';
+            $date = !empty($r->activity_date) ? date('Y-m-d', strtotime($r->activity_date)) : '-';
 
             $sheet->setCellValue('A'.$rowNum, $no++);
             $sheet->setCellValue('B'.$rowNum, $date);
             $sheet->setCellValue('C'.$rowNum, $time);
-            $sheet->setCellValue('D'.$rowNum, $r->activity_master ?? $r->activity_name ?? '-');
-            $sheet->setCellValue('E'.$rowNum, $r->location ?? '-');
-            $sheet->setCellValue('F'.$rowNum, $coord);
-            $sheet->setCellValue('G'.$rowNum, $r->speed_knot ?? 0);
-            $sheet->setCellValue('H'.$rowNum, $r->distance_nm ?? 0);
-            $sheet->setCellValue('I'.$rowNum, $eta);
-            $sheet->setCellValue('J'.$rowNum, $this->formatCargoCell($r));   // ✅ Cargo
-            $sheet->setCellValue('K'.$rowNum, ucfirst($r->status ?? '-'));    // ✅ Status geser ke K
+            $sheet->setCellValue('D'.$rowNum, $r->duration_hhmm ?? '00:00');
+            $sheet->setCellValue('E'.$rowNum, $r->activity_master ?? $r->activity_name ?? '-');
+            $sheet->setCellValue('F'.$rowNum, $r->location ?? '-');
+            $sheet->setCellValue('G'.$rowNum, $r->weather_condition);
+            $sheet->setCellValue('H'.$rowNum, $coord);
+            $sheet->setCellValue('I'.$rowNum, $r->speed_knot ?? 0);
+            $sheet->setCellValue('J'.$rowNum, $r->distance_nm ?? 0);
+            $sheet->setCellValue('K'.$rowNum, $eta);
+            $sheet->setCellValue('L'.$rowNum, $this->formatCargoCell($r));   // ✅ Cargo
+            $sheet->setCellValue('M'.$rowNum, $r->remarks);    // ✅ Status geser ke K
             $rowNum++;
         }
 
         $lastRow = $rowNum - 1;
-        // ✅ UPDATE: border A5:K
-        $sheet->getStyle("A5:K{$lastRow}")->applyFromArray([
+        // ✅ UPDATE: border A5:M
+        $sheet->getStyle("A5:M{$lastRow}")->applyFromArray([
             'borders' => ['allBorders' => ['borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN]],
         ]);
-        // ✅ UPDATE: autosize A..K
-        foreach (range('A','K') as $c) $sheet->getColumnDimension($c)->setAutoSize(true);
+        // ✅ UPDATE: autosize A...M
+        foreach (range('A','M') as $c) $sheet->getColumnDimension($c)->setAutoSize(true);
         $sheet->freezePane('A6');
 
         // ============ SAVE KE TEMP FILE (untuk AJAX download) ============

@@ -174,7 +174,7 @@ class QueryHelper
             $sortCount = count($sort);
             $sort = $sort[$sortCount-1];
         }
-        $order      = $this->request->getJsonVar('order');
+        $order = $this->request->getJsonVar('order');
 
         if ($sort && $order) {
             if ($allowedFields) {
