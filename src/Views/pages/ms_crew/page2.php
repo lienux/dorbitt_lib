@@ -3,6 +3,7 @@
         <div class="card-header bg-purple">
             <i class="fas fa-toggle-off"></i> Transaksi Perubahan Data <span id="header_tr_perubahan_data"></span>
         </div>
+        
         <div class="card-body">
             <!-- <h5 class="card-title">Transaksi Perubahan Data</h5> -->
             <!-- <h6 class="card-subtitle mb-2 text-muted">Card subtitle</h6> -->
@@ -100,7 +101,7 @@
                 </div>
             </div>
 
-            <div class="card mb-3">
+            <div class="card mb-3 collapse">
                 <div class="card-body">
                     <div class="row">
                         <div class="col-lg-6 col-sm-12">

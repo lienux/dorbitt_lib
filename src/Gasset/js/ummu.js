@@ -16671,33 +16671,33 @@ var $ummu = {
 
                     var row = $ummu.dt.init_j[key].row(this).data();
 
-                    // // 1. Set value default ke input target (jika didefinisikan)
-                    // if (cfg.inputId) {
-                    //     $("#" + cfg.inputId).val(row[cfg.inputValueField || "name"]).attr("data-id", row.id);
-                    // }
-                    // if (cfg.inputKodeField && cfg.inputId) {
-                    //     $ummu.vars.listData.selectKode = row[cfg.inputKodeField];
-                    // } else {
-                    //     $ummu.vars.listData.selectKode = row.id;
-                    // }
+                    // 1. Set value default ke input target (jika didefinisikan)
+                    if (cfg.inputId) {
+                        $("#" + cfg.inputId).val(row[cfg.inputValueField || "name"]).attr("data-id", row.id);
+                    }
+                    if (cfg.inputKodeField && cfg.inputId) {
+                        $ummu.vars.listData.selectKode = row[cfg.inputKodeField];
+                    } else {
+                        $ummu.vars.listData.selectKode = row.id;
+                    }
 
-                    // // 2. Tutup modal
-                    // $("#modal_listData").modal("hide");
+                    // 2. Tutup modal
+                    $("#modal_listData").modal("hide");
 
-                    // // 3. Callback custom dari config
-                    // if (cfg.onSelect && typeof cfg.onSelect === "function") {
-                    //     cfg.onSelect(row, key, params);
-                    // }
+                    // 3. Callback custom dari config
+                    if (cfg.onSelect && typeof cfg.onSelect === "function") {
+                        cfg.onSelect(row, key, params);
+                    }
 
-                    // // 4. Backward compat: callback di app.controllers
-                    // var handlerName = cfg.onSelectName || ('on_click_tbody_trtd_child_' + key);
-                    // if (app && app.controllers && typeof app.controllers[handlerName] !== "undefined") {
-                    //     console.log('function app.controllers.' + handlerName + ' is OK.');
-                    //     app.controllers[handlerName](row);
-                    // } else if (!cfg.onSelect) {
-                    //     console.log('plese create function app.controllers.' + handlerName + '.');
-                    // }
-                    console.log(row)
+                    // 4. Backward compat: callback di app.controllers
+                    var handlerName = cfg.onSelectName || ('on_click_tbody_trtd_child_' + key);
+                    if (app && app.controllers && typeof app.controllers[handlerName] !== "undefined") {
+                        console.log('function app.controllers.' + handlerName + ' is OK.');
+                        app.controllers[handlerName](row);
+                    } else if (!cfg.onSelect) {
+                        console.log('plese create function app.controllers.' + handlerName + '.');
+                    }
+                    // console.log(row)
                 });
             },
         },
