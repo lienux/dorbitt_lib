@@ -113,6 +113,7 @@
                     <tr>
                         <th>Tanggal</th>
                         <th>Jam</th>
+                        <th>Durasi</th>
                         <th class="collapse" id="kolom_rute">Rute</th>
                         <th>Activity</th>
                         <th>Lokasi / Posisi</th>

@@ -649,6 +649,7 @@ $(document).ready(function () {
                     <td class="text-nowrap">${t.activity_date || '-'}</td>
                     <td>${t.activity_time ? String(t.activity_time).slice(0,5) : '-'}</td>
                     ${tdrute}
+                    <td class="text-nowrap">${t.duration_hhmm || '00:00'}</td>
                     <td>
                         <span class="badge badge-info">${escapeHtml(t.activity_name || '-')}</span><br>
                         <span class="small text-muted">[${t.tcode_name}]</span>
