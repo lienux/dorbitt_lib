@@ -1,10 +1,9 @@
 <div id="form_filter">
-    <div class="card mb-2">
-        <div class="card-body">
-            <label class="filter-label-header"><i class="fas fa-filter mr-1"></i>FILTER DATA</label>
+    <div class="card mb-2 rounded">
+        <div class="card-body pt-2">
             <div class="row">
-                <div class="col-md-4">
-                    <label class="font-weight-bold small mb-0" for="vessel_id">Tugboat</label>
+                <div class="col-md-3">
+                    <label class="text-muted mb-0" for="vessel_id">Filter Tugboat</label>
                     <div class="input-group input-group-sm">
                         <input type="text" class="form-control form-control-sm text-info is-data-id" id="vessel_id" placeholder="Pilih Tugboat" data-label="Tugboat" disabled>
                         <div class="input-group-append">

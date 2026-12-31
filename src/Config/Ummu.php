@@ -95,6 +95,16 @@ class Ummu extends BaseConfig
         return '../../vendor/dorbitt/lib/src/Views/'.$filename.'.php';
     }
 
+    public function view(string $filename)
+    {
+        return '../../vendor/dorbitt/lib/src/Views/'.$filename.'.php';
+    }
+
+    public function in_view(string $filename)
+    {
+        return '../../vendor/dorbitt/lib/src/Views/'.$filename.'.php';
+    }
+
     public function Helpers(string $filename)
     {
         return '../../vendor/dorbitt/lib/src/Helpers/'.$filename.'.php';
