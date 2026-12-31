@@ -1,13 +1,19 @@
+<style>
+    .badge-fc { background: #0d6efd; color: #fff; }
+    .badge-tc { background: #6f42c1; color: #fff; }
+</style>
+
 <?= (isset($page_content_title)) ? $page_content_title : '' ?>
 
 <div id="ummuPageContent">
+    <?php
+        if (is_file(ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views . 'filters.php')) {
+            echo $this->include(config('Ummu')->Views($dir_views . 'filters'));
+        }
+    ?>
     <div class="card mb-3 rounded-0 rounded-bottom">
         <div class="card-body pt-2">
-            <?php
-                if (is_file(ROOTPATH . 'vendor/dorbitt/lib/src/Views/' . $dir_views . 'filters.php')) {
-                    echo $this->include(config('Ummu')->Views($dir_views . 'filters'));
-                }
-                            
+            <?php            
                 if (is_file(VENDORPATH . 'dorbitt/lib/src/Views/' . $dir_views . 'table.php')) {
                     echo $this->include(config('Ummu')->Views($dir_views . 'table'));
                 }else{

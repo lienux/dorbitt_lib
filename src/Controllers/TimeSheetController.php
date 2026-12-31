@@ -71,7 +71,12 @@ class TimeSheetController extends ResourceController
                     "active" => ""
                 ],
                 [
-                    "name" => "Time Sheet",
+                    "name" => "Timesheet",
+                    "page" => "#",
+                    "active" => ""
+                ],
+                [
+                    "name" => "IJO",
                     "page" => "#",
                     "active" => "active"
                 ]
@@ -124,6 +129,48 @@ class TimeSheetController extends ResourceController
         $builder = $this->cH->ummu2($params);
 
         return $this->respond($builder, 200);
+    }
+
+    public function new()
+    {
+        $timesheets = [];
+        $show_ijo = [];
+        $ijo_id = '';
+
+        $filters = [
+            'status' => $this->request->getGet('status'),
+        ];
+
+        $employee_id = session()->get('oa2_employee')->id;
+
+        $data = [
+            'page_title'    => '<i class="fas fa-users-cog text-info mr-2"></i> Time Sheet',
+            'module_kode'   => $this->module_kode,
+            'navlink'       => $this->module_kode,
+            'group'         => ['operations','time_sheet'],
+            'tmp'           => $this->gHelp->tmp(),
+            'dir_views'     => $this->dir_view,
+            'crud'          => null,
+            'breadcrumb'    => [
+                [
+                    "name" => "Operations",
+                    "page" => "#",
+                    "active" => ""
+                ],
+                [
+                    "name" => "Timesheet",
+                    "page" => "#",
+                    "active" => "active"
+                ]
+            ],
+            'pager'         => [],
+            'filters'       => $filters,
+            'cuaca'         => $this->dorbitt->table('voyage_condition')->where('category', 'Cuaca')->get()->getResultArray(),
+            'ummu_file_views_path'   => 'pages/time_sheet/form',
+            'ummu_script_path'       => config('Ummu')->script($this->module_kode . '/form'),
+        ];
+        return view($this->vH->ummuViewPartialIndex(), $data);
+        // var_dump($data);
     }
 
     /**

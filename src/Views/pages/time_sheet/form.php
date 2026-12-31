@@ -3,6 +3,9 @@
     $pic_phone = $crew->pic_phone ?? '';
     $pic_email = $crew->pic_email ?? '';
     $client_name = $crew->client_name ?? '';
+
+    $is_release = isset($_GET['is_release']) ? (int) $_GET['is_release'] : null;
+    $allowed = [1, 2, 3];
 ?>
 <?php echo $this->include(config('Ummu')->Views($dir_views . 'style')); ?>
 
@@ -14,31 +17,13 @@
     <div class="alert alert-success"><?= session()->getFlashdata('success') ?></div>
 <?php endif; ?>
 
-<!-- PILIH IJO -->
-<div class="card mb-2">
-    <div class="card-body">
-        <div class="form-row align-items-end">
-            <div class="col-md-9">
-                <label for="ijoSelect"><i class="fas fa-file-contract mr-1"></i>Pilih IJO</label>
-                <select id="ijoSelect" class="form-control"></select>
-                <small class="text-muted" id="ijoHint">Pilih IJO untuk menampilkan Tugboat, Barge, dan daftar timesheet.</small>
-                <!-- <div class="ijo-meta-badges" id="ijoMetaBadges"></div> -->
-            </div>
-            <div class="col-md-3 text-right">
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnReloadIjo">
-                    <i class="fas fa-sync-alt mr-1"></i>Get IJO per PIC
-                </button>
-                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnGetAllIjo">
-                    <i class="fas fa-sync-alt mr-1"></i>Get All IJO
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- STATUS IJO -->
-<div class="card mb-2" id="ijoInfoCard" style="display:none;">
+<div class="card mb-2" id="ijoInfoCard">
     <div class="card-body vessel-info">
+        <div class="item">
+            <span class="lbl">IJO Number</span>
+            <span class="val"><span id="ijoNumberLabel">-</span></span>
+        </div>
         <div class="item">
             <span class="lbl">Tugboat</span>
             <span class="val"><i class="fas fa-anchor"></i> <span id="tugboatLabel">-</span></span>
@@ -55,19 +40,19 @@
             <span class="lbl">Client</span>
             <span class="val"><i class="fas fa-building"></i> <span id="clientLabel">-</span></span>
         </div>
-        <div class="item">
+        <!-- <div class="item">
             <span class="lbl">SPAL</span>
             <span class="val"><i class="fas fa-file-alt"></i> <span id="spalLabel">-</span></span>
-        </div>
-        <div class="item">
+        </div> -->
+        <!-- <div class="item">
             <span class="lbl">ETA Loading</span>
             <span class="val"><i class="fas fa-calendar-check"></i> <span id="etaLoadingLabel">-</span></span>
-        </div>
+        </div> -->
     </div>
 </div>
 
 <!-- LIST DATA -->
-<div class="card" id="listCard" style="display:none;">
+<div class="card" id="listCard">
     <div class="card-header d-flex flex-wrap justify-content-between align-items-center">
         <span class="mb-2 mb-sm-0"><i class="fas fa-list text-primary mr-1"></i> Daftar Timesheet</span>
         <div class="d-flex flex-wrap align-items-center" style="gap:.5rem;">
@@ -83,22 +68,27 @@
             <button type="button" class="btn btn-sm btn-wa" id="btnCopyWA">
                 <i class="fab fa-whatsapp mr-1"></i>Copy ke WA
             </button>
-            <button type="button" class="btn btn-sm btn-primary font-weight-bold" id="btnTambahData">
-                <i class="fas fa-plus mr-1"></i> Tambah Timesheet
-            </button>
+            <?php if (in_array($is_release, $allowed, true)): ?>
+                <button type="button" class="btn btn-sm btn-primary font-weight-bold" id="btnTambahData">
+                    <i class="fas fa-plus mr-1"></i> Tambah Timesheet
+                </button>
+            <?php endif; ?>
+            <a href="<?=base_url('admin/' . $module_kode)?>" class="btn btn-sm btn-secondary">
+                <i class="fas fa-arrow-left"></i> Daftar IJO
+            </a>
         </div>
     </div>
 
     <div class="card-body pb-0 pt-2">
         <div class="filter-toolbar mb-2">
             <label class="mb-0 font-weight-bold" style="font-size:.8rem;">Filter:</label>
-            <select class="form-control form-control-sm" id="filterStatus">
+            <!-- <select class="form-control form-control-sm" id="filterStatus">
                 <option value="">Semua Status</option>
                 <option value="draft">Draft</option>
                 <option value="submitted">Submitted</option>
                 <option value="approved">Approved</option>
                 <option value="rejected">Rejected</option>
-            </select>
+            </select> -->
             <input type="date" class="form-control form-control-sm" id="filterDateFrom" title="Dari tanggal">
             <input type="date" class="form-control form-control-sm" id="filterDateTo" title="Sampai tanggal">
             <button class="btn btn-sm btn-outline-primary" id="btnFilter"><i class="fas fa-filter mr-1"></i>Terapkan</button>
@@ -123,7 +113,7 @@
                         <th>ETA</th>
                         <th>Remarks</th>
                         <th>Cargo</th>
-                        <th>Status</th>
+                        <!-- <th>Status</th> -->
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>

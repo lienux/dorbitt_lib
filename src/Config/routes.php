@@ -402,6 +402,7 @@ $routes->group('admin', ['namespace' => 'Dorbitt\Controllers', 'filter' => 'auth
 
     $routes->group('time_sheet', function ($routes) {
         $routes->get('/', 'TimeSheetController::index');
+        $routes->get('new', 'TimeSheetController::new');
         $routes->get('show', 'TimeSheetController::show');
         $routes->get('show/(:num)', 'TimeSheetController::show/$1');
         $routes->post('create', 'TimeSheetController::create');

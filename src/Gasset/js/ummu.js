@@ -9435,6 +9435,15 @@ var $ummu = {
             return (val === "1" || val === 1 || val === true) ? 1 : 0;
         },
 
+        escapeHtml: function (str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+        },
+
         images: {
             default_dorbitt_avatar: function () {
                 var dorbitt_avatar = $("#dorbitt_avatar img").data("origin");
@@ -13007,6 +13016,10 @@ var $ummu = {
                     className: "py-1 dt-btn-ummu",
                     attr: { id: "btn_csv" },
                     text: '<i class="fas fa-file-csv text-info fa-lg"></i>',
+                    exportOptions: {
+                        orthogonal: "myExport",
+                        columns: ':visible:not(:first-child)'
+                    },
                 });
 
                 // excel
@@ -13017,7 +13030,35 @@ var $ummu = {
                     text: '<i class="fas fa-file-excel text-success fa-lg"></i>',
                     exportOptions: {
                         orthogonal: "myExport",
+                        columns: ':visible:not(:first-child)'
                     },
+                    customize: function (xlsx, config, dt) {
+                        var customFn = window.app &&
+                            app.dt &&
+                            app.dt.config &&
+                            app.dt.config.customizeMyExport;
+
+                        if (typeof customFn !== "function") {
+                            return;
+                        }
+
+                        // Ambil instance DataTable (fallback aman jika argumen dt kosong)
+                        var dtApi = dt;
+                        if (!dtApi && node && typeof $.fn.DataTable === "function") {
+                            var $tbl = $(node).closest(".dataTables_wrapper").find("table").first();
+                            if ($tbl.length) {
+                                dtApi = $tbl.DataTable();
+                            }
+                        }
+
+                        var settings   = dtApi && dtApi.settings ? dtApi.settings()[0] : null;
+                        var tableEl    = dtApi && dtApi.table ? $(dtApi.table().node()) : $();
+                        var initOpts   = (settings && settings.oInit && settings.oInit.excelExport) || {};
+                        var dataOpts   = tableEl.data("excelExport") || {};
+                        var moduleOpts = $.extend(true, {}, initOpts, dataOpts);
+
+                        return customFn.call(app.dt.config, xlsx, moduleOpts, dtApi, config);
+                    }
                 });
 
                 // pdf
@@ -13026,6 +13067,17 @@ var $ummu = {
                     className: "py-1 dt-btn-ummu",
                     attr: { id: "btn_pdf" },
                     text: '<i class="fas fa-file-pdf text-danger fa-lg"></i>',
+                    exportOptions: {
+                        orthogonal: "myExport",
+                        columns: ':visible:not(:first-child)'
+                    },
+                    customize: function (doc) {
+                        // Paksa orientasi landscape langsung di dokumen pdfMake
+                        doc.pageOrientation = "landscape";
+                        doc.pageMargins = [14, 18, 14, 18];
+                        doc.defaultStyle.fontSize = 7.5;
+                        doc.styles.tableHeader.fontSize = 8;
+                    }
                 });
 
                 // print
@@ -13034,6 +13086,77 @@ var $ummu = {
                     className: "py-1 dt-btn-ummu",
                     attr: { id: "btn_print" },
                     text: '<i class="fas fa-print text-primary fa-lg"></i>',
+                    exportOptions: {
+                        orthogonal: "myExport",
+                        columns: ':visible:not(:first-child)'
+                    },
+                    customize: function (win, config, dt) {
+                        var $doc = $(win.document);
+                        var $body = $doc.find("body");
+
+                        // 1. Samakan orientasi & margin halaman dengan PDF ([14, 18, 14, 18] pt)
+                        $doc.find("head").append(`
+                            <style>
+                                @page {
+                                    size: A4 landscape;
+                                    margin: 18pt 14pt;
+                                }
+                                body {
+                                    font-size: 7.5pt;
+                                    color: #111827;
+                                    margin: 0;
+                                }
+                                table.dataTable {
+                                    width: 100% !important;
+                                    border-collapse: collapse !important;
+                                }
+                                table.dataTable thead th {
+                                    background-color: #1E3A8A !important;
+                                    color: #FFFFFF !important;
+                                    font-size: 8pt !important;
+                                    padding: 4pt 5pt !important;
+                                    border: 0.5pt solid #CBD5E1 !important;
+                                    text-align: left !important;
+                                    -webkit-print-color-adjust: exact;
+                                    print-color-adjust: exact;
+                                }
+                                table.dataTable tbody td {
+                                    font-size: 7.5pt !important;
+                                    padding: 3pt 5pt !important;
+                                    border: 0.5pt solid #CBD5E1 !important;
+                                    vertical-align: top !important;
+                                    white-space: pre-line !important;
+                                    word-break: break-word;
+                                }
+                                .dt-print-muted {
+                                    color: #6C757D !important;
+                                }
+                            </style>
+                        `);
+
+                        // 2. Ubah newline (\n / \r\n) pada sel hasil myExport agar baris ke-2 jadi muted
+                        $body.find("table tbody td").each(function () {
+                            var $td = $(this);
+                            var raw = ($td.text() || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+                            if (raw.indexOf("\n") === -1) return;
+
+                            var parts = raw.split("\n");
+                            var first = $("<div>").text(parts[0]).html();
+                            var rest  = $("<div>").text(parts.slice(1).join("\n")).html();
+
+                            $td.html(`${first}\n<span class="dt-print-muted">${rest}</span>`);
+                        });
+
+                        // 3. Hook opsional per-modul (selaras dengan pola customizeMyExport)
+                        var customPrintFn = window.app &&
+                            app.dt &&
+                            app.dt.config &&
+                            app.dt.config.customizeMyPrint;
+
+                        if (typeof customPrintFn === "function") {
+                            customPrintFn.call(app.dt.config, win, config, dt);
+                        }
+                    }
                 });
 
                 // setting
