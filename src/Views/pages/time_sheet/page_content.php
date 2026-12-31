@@ -101,7 +101,7 @@
                 <th>
                     Last Activity,<br> 
                     <i class="fas fa-clock"></i> Last Time,<br> 
-                    <i class="fas fa-location"></i> Last Location)</th>
+                    <i class="fas fa-location"></i> Last Location</th>
                 <th>ETA Loading</th>
                 <th>Status</th>
                 <th class="text-center" style="width:120px">Aksi</th>
